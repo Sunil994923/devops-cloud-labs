@@ -1,0 +1,13 @@
+# ConfigMap = non-secret configuration, injected as environment variables.
+# Values here are defaults; each overlay patches them for its environment.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: devops-poc-config
+data:
+  APP_ENV: dev
+  LOG_LEVEL: INFO
+  LOG_FORMAT: json
+  FEATURE_NEW_GREETING: "false"
+  ENABLE_DEBUG_ENDPOINTS: "false"
+  MAX_TASKS: "100"

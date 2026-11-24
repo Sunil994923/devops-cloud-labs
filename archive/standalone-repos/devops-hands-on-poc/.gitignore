@@ -1,0 +1,33 @@
+# Secrets & real environment files (only *.example files are committed)
+.env
+*.env
+!*.env.example
+*.pem
+*.key
+kubeconfig*
+secret*.yaml
+
+# Build/deploy artifacts
+.last-build-tag
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.coverage
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

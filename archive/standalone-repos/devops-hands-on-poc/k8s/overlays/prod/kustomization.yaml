@@ -1,0 +1,31 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: devops-prod
+resources:
+  - namespace.yaml
+  - ../../base
+images:
+  - name: devops-poc-app
+    newTag: 1.0.0
+labels:
+  - pairs: { environment: prod }
+replicas:
+  - name: devops-poc-app
+    count: 3
+patches:
+  - target: { kind: ConfigMap, name: devops-poc-config }
+    patch: |-
+      - op: replace
+        path: /data/APP_ENV
+        value: prod
+      - op: replace
+        path: /data/LOG_LEVEL
+        value: WARNING
+  - target: { kind: Service, name: devops-poc-app }
+    patch: |-
+      - op: add
+        path: /spec/ports/0/nodePort
+        value: 30083
+# The prod Secret is NOT in Git. Create it before applying (see docs/08-kubernetes-fundamentals.md):
+#   kubectl create secret generic devops-poc-secrets -n devops-prod \
+#     --from-literal=SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"

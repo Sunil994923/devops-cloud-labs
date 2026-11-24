@@ -1,0 +1,45 @@
+# Monitoring stack: Prometheus (metrics database + alert rules) and Grafana (dashboards).
+#
+#   docker network create devops-net    # once (deploy.sh also does this)
+#   docker compose -f monitoring/docker-compose.monitoring.yml up -d
+#
+#   Prometheus: http://localhost:9090   (Status -> Targets shows app-dev/qa/prod)
+#   Grafana:    http://localhost:3000   (login from monitoring/.env, default admin/admin -> change on first login)
+
+name: devops-monitoring
+
+services:
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=7d       # keep disk usage small
+    ports: ["9090:9090"]
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/alert-rules.yml:/etc/prometheus/alert-rules.yml:ro
+      - prometheus-data:/prometheus
+    networks: [devops-net]
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana-oss:11.3.0
+    ports: ["3000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    networks: [devops-net]
+    depends_on: [prometheus]
+    restart: unless-stopped
+
+networks:
+  devops-net:
+    external: true
+
+volumes:
+  prometheus-data:
+  grafana-data:

@@ -1,0 +1,60 @@
+# Continuous Integration with GitHub Actions.
+# Runs on every push / pull request to main or develop:
+#   lint -> unit tests -> Docker image build (not pushed)
+#
+# 💰 Cost: private repos on the GitHub Free plan include 2,000 Actions minutes/month.
+#   This workflow takes ~1-2 minutes. With the default $0 spending limit GitHub
+#   stops running workflows instead of charging you when the quota is used up.
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:              # cancel older runs of the same branch to save minutes
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: app/requirements-dev.txt
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Lint (flake8)
+        run: flake8 --max-line-length 120 .
+      - name: Unit tests
+        run: python -m pytest -v
+
+  docker-build:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image (tests run again inside the multi-stage build)
+        run: |
+          docker build \
+            --build-arg APP_VERSION="$(cat VERSION)" \
+            --build-arg GIT_COMMIT="${GITHUB_SHA::7}" \
+            -t devops-poc-app:ci app
+      - name: Smoke test the image
+        run: |
+          docker run -d --name app -p 5000:5000 -e APP_ENV=qa devops-poc-app:ci
+          ./scripts/smoke_test.sh http://localhost:5000

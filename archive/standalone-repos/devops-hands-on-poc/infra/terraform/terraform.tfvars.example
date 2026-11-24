@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars (git-ignored) and adjust.
+# docker_host = "npipe:////./pipe/docker_engine"   # Windows Docker Desktop
+environment = "dev"
+image_tag   = "1.0.0"
+replicas    = 2
+base_port   = 9101
