@@ -56,4 +56,4 @@ flowchart TD
 - Back up `jenkins_home` (Module 01, Step 6) before upgrades.
 - Rotate the GitHub token before it expires (Module 04).
 
-➡️ Finished! Review the [interview questions](interview-questions.md), then go to **Repo 4 – `end-to-end-cicd-pipeline-poc`**.
+➡️ Finished! Review the [interview questions](interview-questions.md), then go to **POC 4 – `04-cicd-poc` in the monorepo**.

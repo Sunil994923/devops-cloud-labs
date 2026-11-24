@@ -3,10 +3,10 @@
 ## 1. The four repositories as one learning journey
 ```mermaid
 flowchart LR
-    A["💻 Application<br/>Development"] --> B["🐳 Dockerization<br/><i>docker-hands-on-poc</i>"]
-    B --> C["⚙️ DevOps Practices<br/><i>devops-hands-on-poc</i>"]
-    C --> D["🔧 Jenkins + GitHub<br/><i>jenkins-github-integration-poc</i>"]
-    D --> E["🚀 Automated CI/CD<br/><b>end-to-end-cicd-pipeline-poc</b>"]
+    A["💻 Application<br/>Development"] --> B["🐳 Dockerization<br/><i>01-docker-poc</i>"]
+    B --> C["⚙️ DevOps Practices<br/><i>02-devops-poc</i>"]
+    C --> D["🔧 Jenkins + GitHub<br/><i>03-jenkins-poc</i>"]
+    D --> E["🚀 Automated CI/CD<br/><b>04-cicd-poc</b>"]
     E --> F["📦 Deployment<br/>Docker / Kubernetes"]
     F --> G["📈 Monitoring<br/>health checks · Prometheus"]
     style E fill:#27ae60,color:#fff
@@ -64,7 +64,7 @@ flowchart LR
 
 ## 4. Repository layout
 ```
-end-to-end-cicd-pipeline-poc/
+04-cicd-poc/
 ├── Jenkinsfile                       # the 12-stage pipeline
 ├── VERSION                           # semantic version → image tag prefix
 ├── app/                              # Inventory API, tests, Dockerfile, setup.cfg (tool config)

@@ -122,4 +122,4 @@ docker volume rm app-data
 | Health check never passes | App crashes on start | `docker logs docker-poc-app` |
 | `--build-arg` ignored | `ARG` declared before `FROM` but not re-declared in the stage | Declare `ARG` inside the stage that uses it |
 
-🎓 **Repository complete.** Continue with the interview questions in [docs/interview-questions.md](../../docs/interview-questions.md), then move on to Repo 2 – `devops-hands-on-poc`.
+🎓 **Repository complete.** Continue with the interview questions in [docs/interview-questions.md](../../docs/interview-questions.md), then move on to POC 2 – `02-devops-poc` in the monorepo.

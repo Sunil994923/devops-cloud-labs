@@ -29,7 +29,7 @@ Generate traffic: `for i in $(seq 50); do curl -s localhost:8000/api/items >/dev
 Run Demo B from Module 06 and watch `up` and the `/health` 500s appear, then recover after the rollback.
 
 ## 3. Going further
-Use the full stack from **devops-hands-on-poc** (Prometheus + Grafana dashboard + alert rules): add `host.docker.internal:8000` as a target in its `monitoring/prometheus/prometheus.yml`. In production, a pipeline can also *query* metrics after deployment (automated canary analysis) and roll back if error rates rise.
+Use the full stack from **02-devops-poc** (Prometheus + Grafana dashboard + alert rules): add `host.docker.internal:8000` as a target in its `monitoring/prometheus/prometheus.yml`. In production, a pipeline can also *query* metrics after deployment (automated canary analysis) and roll back if error rates rise.
 
 ```bash
 docker compose -f monitoring/docker-compose.monitoring.yml down

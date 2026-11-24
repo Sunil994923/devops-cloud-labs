@@ -44,7 +44,7 @@ GitHub → **Settings → Developer settings → Personal access tokens → Fine
 |---|---|
 | Name | `jenkins-local-lab` |
 | Expiration | 30–90 days |
-| Repository access | **Only select repositories** → `jenkins-github-integration-poc` (and later `end-to-end-cicd-pipeline-poc`) |
+| Repository access | **Only select repositories** → `devops-learning-series` |
 | Repository permissions | **Contents: Read-only** · **Metadata: Read-only** (automatic) · **Commit statuses: Read and write** · **Pull requests: Read-only** |
 
 Copy the token (`github_pat_...`) – it is shown only once. **Don't paste it anywhere except Jenkins.**

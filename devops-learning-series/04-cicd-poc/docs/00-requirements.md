@@ -11,7 +11,7 @@
 | Tool | Needed for | Free? |
 |---|---|---|
 | Docker Desktop / Docker Engine + Compose v2 | Everything | ✅ (Docker Desktop: free for personal/education/small business – see Repo 1 licensing note) |
-| Jenkins from **jenkins-github-integration-poc** | Runs the pipeline | ✅ |
+| Jenkins from **03-jenkins-poc** | Runs the pipeline | ✅ |
 | Git + Git Bash | Pushing code | ✅ |
 | GitHub account | Private repo, webhooks | ✅ Free plan |
 | Local Kubernetes (Docker Desktop Kubernetes or kind) | Only for `DEPLOY_TARGET=kubernetes` | ✅ |
