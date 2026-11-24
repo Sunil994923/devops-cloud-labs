@@ -34,7 +34,7 @@ Install Jenkins locally in Docker, connect it to a bare Git repository on disk, 
 | Document | Location | Purpose |
 |---|---|---|
 | Guide PDF | [`docs/POC-3-Jenkins-and-Git-Integration.pdf`](docs/POC-3-Jenkins-and-Git-Integration.pdf) | Architecture, Freestyle + Pipeline, GitHub Part B (~27 pages) |
-| Runbook PDF | `docs/Runbook-POC-3-Jenkins-Freestyle-Jobs-HandsOn.pdf` (added after runbook capture) | Command-by-command Freestyle chain with Jenkins screenshots |
+| Runbook PDF | [`docs/Runbook-POC-3-Jenkins-Freestyle-Jobs-HandsOn.pdf`](docs/Runbook-POC-3-Jenkins-Freestyle-Jobs-HandsOn.pdf) | End-to-end Freestyle chain: install → local Git hook → six jobs → push trigger (~7 pages) |
 | Local source of truth | `C:\Sunil\devops-poc-guides\` | Generator + `reference-solution\03-jenkins-poc` |
 
 Modules: [`docs/00-requirements.md`](docs/00-requirements.md) … [`docs/09-build-history-logs-troubleshooting.md`](docs/09-build-history-logs-troubleshooting.md).
