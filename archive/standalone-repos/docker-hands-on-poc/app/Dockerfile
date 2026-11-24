@@ -42,7 +42,7 @@ EXPOSE 5000
 
 # 8) Docker marks the container healthy/unhealthy based on this command.
 HEALTHCHECK --interval=15s --timeout=3s --start-period=5s --retries=3 \
-  CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:5000/health').status==200 else 1)"
+  CMD python -c "import urllib.request as u; u.urlopen('http://127.0.0.1:5000/health', timeout=2)"
 
 # 9) Exec form (JSON array) -> gunicorn is PID 1 and receives SIGTERM on `docker stop`.
 CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--access-logfile", "-", "app:app"]
