@@ -28,7 +28,7 @@ if [[ "$ENVIRONMENT" == "prod" ]] && grep -q "SECRET_KEY=change-me" "$ENV_FILE";
 fi
 
 if ! docker image inspect "devops-poc-app:${TAG}" >/dev/null 2>&1; then
-  echo "Image devops-poc-app:${TAG} not found. Run ./scripts/build.sh first." >&2
+  echo "Image devops-poc-app:${TAG} not found. Run bash scripts/build.sh first." >&2
   exit 1
 fi
 
@@ -39,4 +39,4 @@ IMAGE_TAG="$TAG" APP_VERSION="${TAG%%-*}" \
   docker compose -p "devops-${ENVIRONMENT}" --env-file "$ENV_FILE" up -d --no-build
 
 PORT="$(grep -E '^HOST_PORT=' "$ENV_FILE" | cut -d= -f2)"
-./scripts/smoke_test.sh "http://localhost:${PORT}"
+bash scripts/smoke_test.sh "http://localhost:${PORT}"

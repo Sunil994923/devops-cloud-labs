@@ -52,10 +52,13 @@ resource "docker_container" "app" {
   }
 
   healthcheck {
-    test     = ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health')"]
+    test = ["CMD", "python", "-c",
+    "import urllib.request as u; u.urlopen('http://127.0.0.1:5000/health', timeout=2)"]
     interval = "15s"
     timeout  = "3s"
     retries  = 3
+    # must match the image HEALTHCHECK, otherwise every plan shows a change (drift)
+    start_period = "5s"
   }
 
   restart = "unless-stopped"

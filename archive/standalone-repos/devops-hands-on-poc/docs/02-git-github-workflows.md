@@ -2,10 +2,12 @@
 
 **Level:** Beginner→Intermediate · **Time:** ~60 min
 
+> **Part A (PDFs / local path):** use a bare repository under `../git-server/` as the remote and the pre-push CI hook from Module 03. **Part B (optional):** push to GitHub and open pull requests there — same Git commands, different remote URL.
+
 ## Learning objectives
 - Use the everyday Git commands confidently and explain what they do internally.
 - Compare branching strategies (GitHub Flow, Git Flow, trunk-based).
-- Run a complete feature-branch → pull request → merge → release-tag cycle.
+- Run a complete feature-branch → review → merge → release-tag cycle (local remote or GitHub).
 - Resolve a merge conflict and undo mistakes safely.
 
 ---

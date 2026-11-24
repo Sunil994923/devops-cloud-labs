@@ -2,7 +2,7 @@
 # Runs on every push / pull request to main or develop:
 #   lint -> unit tests -> Docker image build (not pushed)
 #
-# 💰 Cost: private repos on the GitHub Free plan include 2,000 Actions minutes/month.
+# Cost: private repos on the GitHub Free plan include 2,000 Actions minutes/month.
 #   This workflow takes ~1-2 minutes. With the default $0 spending limit GitHub
 #   stops running workflows instead of charging you when the quota is used up.
 name: CI

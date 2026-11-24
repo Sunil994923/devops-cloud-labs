@@ -1,11 +1,11 @@
 # Module 03 – Build & Deployment Automation
 
-**Level:** Intermediate · **Time:** ~45 min · **Files:** [`scripts/build.sh`](../scripts/build.sh), [`scripts/deploy.sh`](../scripts/deploy.sh), [`scripts/smoke_test.sh`](../scripts/smoke_test.sh), [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)
+**Level:** Intermediate · **Time:** ~45 min · **Files:** [`scripts/build.sh`](../scripts/build.sh), [`scripts/deploy.sh`](../scripts/deploy.sh), [`scripts/smoke_test.sh`](../scripts/smoke_test.sh), [`scripts/ci.sh`](../scripts/ci.sh), [`scripts/install-git-hooks.sh`](../scripts/install-git-hooks.sh), [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)
 
 ## Learning objectives
 - Automate build → test → package → deploy → verify with scripts.
 - Apply **"build once, deploy many"** with immutable, traceable image tags.
-- Understand Continuous Integration with GitHub Actions.
+- Run **local CI** (`scripts/ci.sh`) and block bad pushes with a pre-push hook; treat GitHub Actions as optional Part B.
 
 ---
 
@@ -35,9 +35,16 @@ flowchart LR
 ### CI vs CD
 | Term | Meaning | Here |
 |---|---|---|
-| **Continuous Integration** | Every push is built and tested automatically | GitHub Actions `ci.yml` |
+| **Continuous Integration** | Every push is built and tested automatically | **Part A:** `scripts/ci.sh` + `install-git-hooks.sh` (pre-push). **Part B:** GitHub Actions `ci.yml` |
 | **Continuous Delivery** | Every green build *can* be released with one click/command | `deploy.sh` |
 | **Continuous Deployment** | Every green build *is* released automatically | Jenkins pipeline in Repo 4 |
+
+### Local CI gate (Part A)
+```bash
+bash scripts/ci.sh                      # lint + tests + throwaway smoke container
+bash scripts/install-git-hooks.sh       # installs .git/hooks/pre-push → scripts/ci.sh
+# A failing ci.sh blocks git push (use git push --no-verify only in emergencies).
+```
 
 ## 4. Real-world usage
 Exactly this pattern (immutable artifact + environment-specific config + automated verification) is used with Jenkins, GitLab CI, GitHub Actions, Azure DevOps or ArgoCD. Repos 3 and 4 run these steps from Jenkins.

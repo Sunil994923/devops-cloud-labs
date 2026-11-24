@@ -1,119 +1,104 @@
-# ⚙️ DevOps Hands-On POC
+# DevOps Hands-On POC
 
-> **Repo 2 of 4** in a practical learning journey from Docker basics to a complete automated CI/CD workflow.
-> Learn how development and operations work together – by doing it. Local-only, free tools.
+> **Repo 2 of 4** · Git workflows with a local remote, local CI gate, build once / deploy many, config and secrets, Terraform, Prometheus + Grafana, troubleshooting, Kubernetes.
+> Fully local · free tools only · no cloud account required.
 
-```mermaid
-flowchart LR
-    A[App Development] --> B[Dockerization] --> C["⚙️ DevOps Practices<br/><b>THIS REPO</b>"] --> D[Jenkins + GitHub] --> E[Automated CI/CD] --> F[Deployment] --> G[Monitoring]
-    style C fill:#f39c12,color:#fff
-```
+**Previous:** [docker-hands-on-poc](https://github.com/Sunil994923/docker-hands-on-poc) · **Next:** [jenkins-github-integration-poc](https://github.com/Sunil994923/jenkins-github-integration-poc)
+
+## Learning path
 
 | # | Repository | Focus |
 |---|---|---|
-| 1 | docker-hands-on-poc | Images, containers, volumes, networks, Compose, registries |
-| **2** | **devops-hands-on-poc** (you are here) | Git workflows, environments, config, IaC, monitoring, troubleshooting, Kubernetes |
-| 3 | jenkins-github-integration-poc | Jenkins, webhooks, PR builds, Jenkinsfile |
-| 4 | end-to-end-cicd-pipeline-poc | Push → test → image → registry → deploy → health check → rollback |
+| 1 | [docker-hands-on-poc](https://github.com/Sunil994923/docker-hands-on-poc) | Images, containers, volumes, networks, Compose, registries |
+| **2** | **[devops-hands-on-poc](https://github.com/Sunil994923/devops-hands-on-poc)** (you are here) | Git, environments, IaC, monitoring, troubleshooting, Kubernetes |
+| 3 | [jenkins-github-integration-poc](https://github.com/Sunil994923/jenkins-github-integration-poc) | Jenkins + local Git server (GitHub optional Part B) |
+| 4 | [end-to-end-cicd-pipeline-poc](https://github.com/Sunil994923/end-to-end-cicd-pipeline-poc) | 12-stage CI/CD with health checks and rollback |
 
----
+## Overview
 
-## 🎯 Learning objectives
-1. Explain the DevOps lifecycle, CALMS and DORA metrics, and map each phase to real files.
-2. Work with Git like a team: branching strategies, PRs, conflicts, tags, safe undo.
-3. Automate build → test → deploy → verify with "build once, deploy many".
-4. Run **dev, QA and prod** from one image using environment-based configuration, secrets and feature flags.
-5. Manage infrastructure as code with Terraform (locally, no cloud).
-6. Monitor with Prometheus + Grafana, use alerts, and trace requests through JSON logs.
-7. Troubleshoot realistic incidents and write a blameless post-mortem.
-8. Deploy to Kubernetes: clusters, nodes, Pods, Deployments, Services, probes, scaling, rollback.
+Practice how development and operations work together on one laptop: a local bare Git remote, a pre-push CI gate (`scripts/ci.sh`), one image deployed to dev/qa/prod, Terraform, monitoring and optional Kubernetes.
 
-## 🧩 The sample application – "Task Tracker" API
-[`app/`](app) is a Flask API designed for operations practice:
+## Project scope
 
-| Feature | Endpoint / file | Used in |
+- Task Tracker Flask API with env-based config, feature flags, `/metrics`, JSON logs
+- Local Git remote + `scripts/install-git-hooks.sh` (pre-push runs `scripts/ci.sh`)
+- `scripts/build.sh` / `scripts/deploy.sh` / smoke tests — build once, deploy many
+- `environments/{dev,qa,prod}.env.example` and fail-fast production config
+- Terraform (Docker provider, local) under `infra/terraform/`
+- Prometheus + Grafana under `monitoring/`
+- Kubernetes manifests (`k8s/base` + overlays); validate with kustomize/kubeconform (live cluster optional)
+- GitHub Actions CI under `.github/workflows/` as an optional cloud-free alternative when you push to GitHub
+
+## Documents
+
+| Document | Location | Purpose |
 |---|---|---|
-| Env-based config with fail-fast validation | [`config.py`](app/config.py) | Module 04 |
-| Feature flag | `FEATURE_NEW_GREETING` → `GET /` | Module 04 |
-| Liveness / readiness | `GET /health`, `GET /ready` | Modules 03, 07, 08 |
-| Prometheus metrics (RED) | `GET /metrics` – [`metrics.py`](app/metrics.py) | Module 06 |
-| JSON logs with request IDs | [`logging_config.py`](app/logging_config.py), header `X-Request-ID` | Modules 06, 07 |
-| Business API | `GET/POST /api/tasks` | all |
-| Failure simulation (non-prod only) | `/api/simulate/error`, `/slow`, `/not-ready` | Module 07 |
+| Guide PDF | [`docs/POC-2-DevOps-Practices-and-Kubernetes.pdf`](docs/POC-2-DevOps-Practices-and-Kubernetes.pdf) | Theory, every file, validation, interview questions (~41 pages) |
+| Runbook PDF | [`docs/Runbook-POC-2-DevOps-HandsOn.pdf`](docs/Runbook-POC-2-DevOps-HandsOn.pdf) | Step-by-step with real terminal output (~11 pages) |
+| Local source of truth | `C:\Sunil\devops-poc-guides\` | Generator + `reference-solution\02-devops-poc` |
 
-## 🗺️ Modules (in order)
-| # | Module | Hands-on |
-|---|---|---|
-| 00 | [Requirements & cost](docs/00-requirements.md) | Check your machine first |
-| 01 | [DevOps fundamentals & lifecycle](docs/01-devops-fundamentals.md) | One change from developer to operations |
-| 02 | [Git & GitHub workflows, branching](docs/02-git-github-workflows.md) | Feature branch, PR, conflict, release tag |
-| 03 | [Build & deployment automation](docs/03-build-and-deploy-automation.md) | `build.sh`, `deploy.sh`, smoke tests, GitHub Actions CI |
-| 04 | [Environments & configuration management](docs/04-environments-and-configuration.md) | dev/qa/prod side by side, fail-fast prod config |
-| 05 | [Infrastructure as Code](docs/05-infrastructure-as-code.md) | Terraform plan/apply/drift/destroy |
-| 06 | [Monitoring & logging](docs/06-monitoring-and-logging.md) | Prometheus, Grafana dashboard, alerts, log tracing |
-| 07 | [Application troubleshooting](docs/07-application-troubleshooting.md) | Six incident drills + post-mortem |
-| 08 | [Kubernetes fundamentals](docs/08-kubernetes-fundamentals.md) | Pods, Deployments, Services, probes, scaling, rollback |
+Module write-ups: [`docs/00-requirements.md`](docs/00-requirements.md) … [`docs/08-kubernetes-fundamentals.md`](docs/08-kubernetes-fundamentals.md).
 
----
+## Prerequisites
 
-## ⚡ Quick start (Git Bash / Linux / macOS)
+- POC 1 completed (Docker basics)
+- Docker Desktop and Git Bash
+- Working folder in the PDFs: `C:\Sunil\devops-labs\02-devops-poc` (+ `C:\Sunil\devops-labs\git-server`)
+
+## Quick start
+
 ```bash
 git clone https://github.com/Sunil994923/devops-hands-on-poc.git
 cd devops-hands-on-poc
 
-./scripts/build.sh            # lint + tests inside the Docker build -> devops-poc-app:1.0.0-<sha>
-./scripts/deploy.sh dev       # http://localhost:8001
-./scripts/deploy.sh qa        # http://localhost:8002 - same image, different config
-./scripts/status.sh
+bash scripts/build.sh                 # lint + tests in Docker -> devops-poc-app:1.0.0-<sha>
+bash scripts/deploy.sh dev            # http://localhost:8001
+bash scripts/deploy.sh qa             # http://localhost:8002 — same image, different config
+bash scripts/status.sh
+
+# local CI gate (also installed as pre-push via scripts/install-git-hooks.sh)
+bash scripts/ci.sh
 
 docker compose -f monitoring/docker-compose.monitoring.yml up -d
-#   Prometheus http://localhost:9090   Grafana http://localhost:3000
-```
-**Expected:**
-```
-==> Smoke testing http://localhost:8001
-  PASS  /health -> 200
-  PASS  /ready -> 200
-  PASS  /api/tasks -> 200
-  PASS  /metrics -> 200
-==> Smoke test PASSED
-```
-Run unit tests without Docker: `cd app && pip install -r requirements-dev.txt && python -m pytest -v`
-
-## 🏗️ Architecture
-```mermaid
-flowchart LR
-    DEV["Developer"] -->|"branch + PR"| GH[("GitHub")] -->|push| CI["GitHub Actions CI"]
-    CI -->|"green main"| B["build.sh<br/>image 1.0.0-sha"]
-    B --> E1["dev :8001"] & E2["qa :8002"] & E3["prod :8003"]
-    B --> K["Kubernetes<br/>k8s/overlays/*"]
-    E1 & E2 & E3 -->|/metrics| P["Prometheus"] --> G["Grafana"]
-    P -. alerts .-> DEV
-```
-Details and more diagrams: [docs/architecture.md](docs/architecture.md)
-
-## 📁 Structure
-```
-.github/workflows/ci.yml   GitHub Actions CI          k8s/base + k8s/overlays/{dev,qa,prod}   Kustomize
-app/                       Flask app, tests, Dockerfile  monitoring/                          Prometheus + Grafana
-environments/*.env.example per-environment config     infra/terraform/                        IaC (Docker provider)
-docker-compose.yml         one file, 3 environments   scripts/                                build, deploy, smoke test, status
-docs/                      modules 00-08, architecture, troubleshooting, interview questions
+# Prometheus http://localhost:9090   Grafana http://localhost:3000 (admin/admin)
 ```
 
-## 🔐 Security practices
-- Real `environments/*.env`, `monitoring/.env`, `terraform.tfvars`, Terraform state and kubeconfigs are **git-ignored**; only `*.example` files are committed.
-- Prod refuses to start without a real `SECRET_KEY`; the API never returns secret values.
-- Kubernetes: non-root containers, resource limits, Secrets created with `kubectl` (never in Git).
-- CI token has `contents: read` only. In later repos credentials live in **Jenkins Credentials / GitHub Secrets**.
+**GitHub is optional.** The primary path in the PDFs uses a local bare repository and the pre-push hook. Pushing to GitHub and using Actions is Part B when you want it.
 
-## 💰 Cost
-All local and free. The only GitHub feature used is **Actions on the free plan** (2,000 min/month for private repos; this CI uses ~2 min/run). No cloud resources. See [docs/00-requirements.md](docs/00-requirements.md).
+## Step-by-step
 
-## 🛠️ Troubleshooting & interview prep
-- [docs/07-application-troubleshooting.md](docs/07-application-troubleshooting.md) – incident drills
-- [docs/troubleshooting.md](docs/troubleshooting.md) – tooling problems
-- [docs/interview-questions.md](docs/interview-questions.md) – 36 questions with answers
+Follow the **guide PDF** and **runbook PDF** in [`docs/`](docs/). Module index:
 
-## ➡️ Next step
-**Repo 3 – `jenkins-github-integration-poc`**: run Jenkins locally and trigger pipelines automatically from GitHub pushes and pull requests.
+| # | Module |
+|---|---|
+| 00 | [Requirements](docs/00-requirements.md) |
+| 01 | [DevOps fundamentals](docs/01-devops-fundamentals.md) |
+| 02 | [Git workflows](docs/02-git-github-workflows.md) (local remote first; GitHub optional) |
+| 03 | [Build & deploy automation](docs/03-build-and-deploy-automation.md) |
+| 04 | [Environments & configuration](docs/04-environments-and-configuration.md) |
+| 05 | [Infrastructure as Code](docs/05-infrastructure-as-code.md) |
+| 06 | [Monitoring & logging](docs/06-monitoring-and-logging.md) |
+| 07 | [Troubleshooting drills](docs/07-application-troubleshooting.md) |
+| 08 | [Kubernetes fundamentals](docs/08-kubernetes-fundamentals.md) |
+
+## Validation
+
+```bash
+bash scripts/build.sh && bash scripts/deploy.sh dev
+bash scripts/smoke_test.sh http://localhost:8001
+bash scripts/ci.sh
+bash scripts/install-git-hooks.sh    # then a broken change should block git push
+# Terraform (from infra/terraform, via the guide's dockerized workflow)
+# Prometheus: promtool check config / rules (see guide §6)
+```
+
+## Troubleshooting
+
+- [docs/troubleshooting.md](docs/troubleshooting.md)
+- Guide PDF §7 and incident drills in module 07
+
+## Next
+
+Continue with **Repo 3**: [jenkins-github-integration-poc](https://github.com/Sunil994923/jenkins-github-integration-poc) — Jenkins as code, local Git push trigger, Freestyle job chain; GitHub webhooks optional Part B.
+
+**Previous:** [docker-hands-on-poc](https://github.com/Sunil994923/docker-hands-on-poc) · **Next:** [jenkins-github-integration-poc](https://github.com/Sunil994923/jenkins-github-integration-poc)

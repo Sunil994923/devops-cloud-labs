@@ -26,4 +26,4 @@ docker build \
 
 echo "${TAG}" > .last-build-tag
 echo "==> Built ${IMAGE}:${TAG}"
-echo "    Deploy it with:  ./scripts/deploy.sh dev ${TAG}"
+echo "    Deploy it with:  bash scripts/deploy.sh dev ${TAG}"

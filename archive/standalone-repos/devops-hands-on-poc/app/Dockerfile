@@ -22,7 +22,7 @@ COPY --from=test --chown=appuser:appuser /src/app.py /src/config.py /src/logging
 USER appuser
 EXPOSE 5000
 HEALTHCHECK --interval=15s --timeout=3s --start-period=5s --retries=3 \
-  CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:5000/health').status==200 else 1)"
+  CMD python -c "import urllib.request as u; u.urlopen('http://127.0.0.1:5000/health', timeout=2)"
 # 1 worker + threads: prometheus_client keeps metrics in process memory, so a single
 # process keeps /metrics consistent (multi-process needs PROMETHEUS_MULTIPROC_DIR).
 CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "1", "--threads", "4", "app:create_app()"]
