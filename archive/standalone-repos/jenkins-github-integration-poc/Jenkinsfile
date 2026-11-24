@@ -22,6 +22,11 @@ def isDeployable() {
 pipeline {
     agent any                               // run on any available executor (controller or agent)
 
+    triggers {
+        pollSCM('')      // no schedule: poll only when notified (local hook -> /git/notifyCommit)
+        githubPush()     // GitHub mode: webhook -> /github-webhook/
+    }
+
     options {
         skipDefaultCheckout()               // we check out explicitly in the first stage
         timestamps()                        // timestamp every console line
@@ -101,14 +106,14 @@ pipeline {
         stage('Deploy') {
             when { expression { isDeployable() } }
             steps {
-                sh "./scripts/deploy_local.sh ${APP_NAME}:${env.IMAGE_TAG}"
+                sh "bash scripts/deploy_local.sh ${APP_NAME}:${env.IMAGE_TAG}"
             }
         }
 
         stage('Verify') {
             when { expression { isDeployable() } }
             steps {
-                sh "./scripts/health_check.sh http://host.docker.internal:${APP_PORT}/health"
+                sh "bash scripts/health_check.sh http://host.docker.internal:${APP_PORT}/health"
                 sh "curl -s http://host.docker.internal:${APP_PORT}/"
             }
         }
@@ -116,10 +121,10 @@ pipeline {
 
     post {
         success {
-            echo "✅ ${currentBranch()} build #${env.BUILD_NUMBER} succeeded (image ${APP_NAME}:${env.IMAGE_TAG})"
+            echo "[SUCCESS] ${currentBranch()} build #${env.BUILD_NUMBER} (image ${APP_NAME}:${env.IMAGE_TAG})"
         }
         failure {
-            echo "❌ ${currentBranch()} build #${env.BUILD_NUMBER} failed - open 'Console Output' and find the first red stage"
+            echo "[FAILED] ${currentBranch()} build #${env.BUILD_NUMBER} - find the first red stage in the log"
         }
         always {
             // keep the workspace small; the .venv is rebuilt next time

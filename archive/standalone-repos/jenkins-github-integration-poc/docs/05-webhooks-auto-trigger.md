@@ -1,11 +1,15 @@
-# Module 05 – GitHub Webhooks: Jenkins Builds Automatically on Every Push
+# Module 05 – GitHub Webhooks: Jenkins Builds Automatically on Every Push (Part B · optional)
 
-**Level:** Intermediate · **Time:** ~40 min · **Prerequisite:** Modules 01 and 04 (job `jenkins-github-integration-poc` exists)
+> **Part A (default):** `scripts/create-local-repo.sh` installs a `post-receive` hook that calls Jenkins `git/notifyCommit`. Job 01 uses **Poll SCM** with an empty schedule — no smee or GitHub required.
+>
+> **This module is Part B** for real GitHub webhooks into local Jenkins.
+
+**Level:** Intermediate · **Time:** ~40 min · **Prerequisite:** Modules 01 and 04 (Part B job exists)
 
 ## Learning objectives
 - Explain push-based (webhook) vs pull-based (polling) triggering.
-- Expose a local Jenkins to GitHub safely with a free relay.
-- Demonstrate the full flow: `git push` → GitHub → webhook → Jenkins pipeline → deployed app.
+- Expose a local Jenkins to GitHub safely with a free relay (optional).
+- Demonstrate: `git push` → GitHub → webhook → Jenkins pipeline → deployed app.
 
 ---
 

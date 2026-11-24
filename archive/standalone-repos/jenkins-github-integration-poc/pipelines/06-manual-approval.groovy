@@ -19,7 +19,8 @@ pipeline {
                     input message: 'Deploy to PRODUCTION?',
                           ok: 'Deploy',
                           submitter: 'admin',             // only these users may approve
-                          parameters: [string(name: 'REASON', defaultValue: 'Release 1.0', description: 'Change reason')]
+                          parameters: [string(name: 'REASON', defaultValue: 'Release 1.0',
+                                              description: 'Change reason')]
                 }
             }
         }

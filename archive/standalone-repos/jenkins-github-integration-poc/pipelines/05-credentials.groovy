@@ -19,7 +19,10 @@ pipeline {
                 sh 'echo "GitHub user is $GITHUB_USR"'
                 sh 'echo "Token is $GITHUB_PSW"'                     // printed as ****
                 // Real use: call the GitHub API with the token (single quotes -> no Groovy interpolation)
-                sh 'curl -s -o /dev/null -w "GitHub API: HTTP %{http_code}\\n" -H "Authorization: Bearer $GITHUB_PSW" https://api.github.com/user'
+                sh '''
+                    curl -s -o /dev/null -w "GitHub API: HTTP %{http_code}\\n" \\
+                      -H "Authorization: Bearer $GITHUB_PSW" https://api.github.com/user
+                '''
             }
         }
         stage('withCredentials block') {
@@ -34,7 +37,7 @@ pipeline {
     }
 }
 
-// ❌ Anti-patterns:
+// Anti-patterns (do NOT do this):
 //   sh "echo ${GITHUB_PSW}"   -> Groovy interpolation puts the secret into the command line
 //                                (Jenkins warns: "A secret was passed to sh using Groovy String interpolation")
 //   writeFile text: GITHUB_PSW  -> secret ends up in the workspace

@@ -1,11 +1,29 @@
 # Module 03 – Jobs, Agents, Build Triggers & Pipelines
 
-**Level:** Beginner→Intermediate · **Time:** ~60 min · **Files:** [`pipelines/`](../pipelines)
+**Level:** Beginner→Intermediate · **Time:** ~60 min · **Files:** [`pipelines/`](../pipelines), [`freestyle-jobs/`](../freestyle-jobs), [`scripts/create-local-repo.sh`](../scripts/create-local-repo.sh)
 
 ## Learning objectives
 - Create Freestyle and Pipeline jobs and compare them.
+- Wire a **local Git push** (post-receive → `notifyCommit` + Poll SCM) to a Freestyle job chain.
 - Connect an agent and route stages to it with labels.
-- Use every common trigger: manual, cron, poll SCM, upstream, webhook.
+- Use every common trigger: manual, cron, poll SCM, upstream, webhook (webhook = Part B).
+
+---
+
+## 0. Freestyle job chain (Part A — matches the guide PDF)
+
+Shell scripts live in [`freestyle-jobs/`](../freestyle-jobs) — copy each into **Execute shell**:
+
+| Job | Script | Post-build |
+|---|---|---|
+| `01-Validate-and-Lint` | `01-validate-and-lint.sh` | Build other projects → `02-UnitTesting` |
+| `02-UnitTesting` | `02-unit-testing.sh` | Publish JUnit `app/reports/junit.xml` → trigger `03-CodeCoverage` |
+| `03-CodeCoverage` | `03-code-coverage.sh` | Cobertura / coverage report → trigger `04-Documentation` |
+| `04-Documentation` | `04-documentation.sh` | Archive docs → trigger `05-BuildImage` |
+| `05-BuildImage` | `05-build-image.sh` | Trigger `06-DeployAndVerify` |
+| `06-DeployAndVerify` | `06-deploy-and-verify.sh` | App on `:5001` |
+
+Job **01** only: **Source Code Management** → Git → `file:///git/jenkins-poc.git`, **Build Triggers** → Poll SCM with **empty** schedule. Create the bare repo with `bash scripts/create-local-repo.sh jenkins-poc` (see README Part A). Exact UI fields and screenshots: guide + runbook PDFs in `docs/`.
 
 ---
 

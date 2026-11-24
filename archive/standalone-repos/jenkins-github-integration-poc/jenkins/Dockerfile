@@ -14,13 +14,20 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends \
       python3 python3-venv python3-pip curl ca-certificates gnupg \
  && install -m 0755 -d /etc/apt/keyrings \
- && curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc \
+ && DOCKER_APT=https://download.docker.com/linux/debian \
+ && curl -fsSL "${DOCKER_APT}/gpg" -o /etc/apt/keyrings/docker.asc \
  && chmod a+r /etc/apt/keyrings/docker.asc \
- && echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/debian $(. /etc/os-release && echo "$VERSION_CODENAME") stable" \
+ && ARCH="$(dpkg --print-architecture)" \
+ && CODENAME="$(. /etc/os-release && echo "$VERSION_CODENAME")" \
+ && echo "deb [arch=${ARCH} signed-by=/etc/apt/keyrings/docker.asc] ${DOCKER_APT} ${CODENAME} stable" \
       > /etc/apt/sources.list.d/docker.list \
  && apt-get update \
  && apt-get install -y --no-install-recommends docker-ce-cli docker-buildx-plugin \
  && rm -rf /var/lib/apt/lists/*
+
+# Repositories in the mounted local Git server (/git) belong to another user ID;
+# trust them so `git clone file:///git/...` works (lab setting).
+RUN git config --system --add safe.directory '*'
 
 ARG KUBECTL_VERSION=v1.31.2
 RUN curl -fsSLo /usr/local/bin/kubectl \
