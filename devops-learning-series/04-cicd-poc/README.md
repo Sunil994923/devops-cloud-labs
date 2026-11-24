@@ -78,6 +78,11 @@ cd app && pip install -r requirements-dev.txt && pytest -v
 - Wrong working directory in Jenkins when using monorepo SCM — add `dir('04-cicd-poc')`
 - Registry not reachable from Jenkins agent — confirm `infra/docker-compose.registry.yml` and network
 
+
+## Markdown modules
+
+All learning notes for this POC also appear in the series hub: [../docs/modules/04-cicd/](../docs/modules/04-cicd/) — full index: [../docs/README.md](../docs/README.md).
+
 ## Next
 
 Series complete. Review interview questions in the POC 4 guide, revisit weak areas in POCs 1–3, or extend Part B (GitHub Actions, Kubernetes deploy).

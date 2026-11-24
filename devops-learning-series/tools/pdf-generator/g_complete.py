@@ -96,27 +96,36 @@ mkdir -p /c/Sunil/devops-labs   # Git Bash
        "**POC 3 Jenkins** stays up and becomes the CI engine for **POC 4**.",
        "**Local Git server** (`../git-server/*.git` + post-receive hook) is the free local stand-in for GitHub webhooks."]),
 
-    H1("5. Document map (click every PDF)"),
-    T(["POC", "Code folder", "Guide (theory)", "Runbook (do it)"],
+    H1("5. Document map (PDFs + Markdown modules)"),
+    P(f"Full hub on GitHub: {alink('docs/README.md', GH_BLOB + '/docs/README.md')} — lists every PDF and every "
+      f"Markdown module. Browse notes under {alink('docs/modules/', GH_TREE + '/docs/modules')} "
+      "(same content as each POC’s `docs/` folder, gathered in one place)."),
+    T(["POC", "Code folder", "Guide (theory)", "Runbook (do it)", "Markdown modules"],
       [["1 Docker",
         alink(POCS[1], f"{GH_TREE}/{POCS[1]}"),
         alink(GUIDES[1], f"guides/{GUIDES[1]}"),
-        alink(RUNBOOKS[1], f"runbooks/{RUNBOOKS[1]}")],
+        alink(RUNBOOKS[1], f"runbooks/{RUNBOOKS[1]}"),
+        alink("01-docker/", f"{GH_TREE}/docs/modules/01-docker")],
        ["2 DevOps",
         alink(POCS[2], f"{GH_TREE}/{POCS[2]}"),
         alink(GUIDES[2], f"guides/{GUIDES[2]}"),
-        alink(RUNBOOKS[2], f"runbooks/{RUNBOOKS[2]}")],
+        alink(RUNBOOKS[2], f"runbooks/{RUNBOOKS[2]}"),
+        alink("02-devops/", f"{GH_TREE}/docs/modules/02-devops")],
        ["3 Jenkins",
         alink(POCS[3], f"{GH_TREE}/{POCS[3]}"),
         alink(GUIDES[3], f"guides/{GUIDES[3]}"),
-        alink(RUNBOOKS[3], f"runbooks/{RUNBOOKS[3]}")],
+        alink(RUNBOOKS[3], f"runbooks/{RUNBOOKS[3]}"),
+        alink("03-jenkins/", f"{GH_TREE}/docs/modules/03-jenkins")],
        ["4 CI/CD",
         alink(POCS[4], f"{GH_TREE}/{POCS[4]}"),
         alink(GUIDES[4], f"guides/{GUIDES[4]}"),
-        alink(RUNBOOKS[4], f"runbooks/{RUNBOOKS[4]}")]],
-      [0.14, 0.28, 0.29, 0.29]),
-    P(f"Short index: {alink(START_HERE, START_HERE)}. "
-      f"GitHub copies of the same files under {alink('docs/', GH_TREE + '/docs')}."),
+        alink(RUNBOOKS[4], f"runbooks/{RUNBOOKS[4]}"),
+        alink("04-cicd/", f"{GH_TREE}/docs/modules/04-cicd")]],
+      [0.12, 0.2, 0.24, 0.24, 0.2]),
+    P(f"Short PDF index: {alink(START_HERE, START_HERE)}. "
+      f"Example — the POC 4 notes you saw in the archived repo "
+      f"(`00-requirements.md` … `08-github-actions-and-secrets.md`) are here: "
+      f"{alink('docs/modules/04-cicd/', GH_TREE + '/docs/modules/04-cicd')}."),
 
     # ---------- POC 1 ----------
     H1("6. POC 1 · Docker — what was implemented"),

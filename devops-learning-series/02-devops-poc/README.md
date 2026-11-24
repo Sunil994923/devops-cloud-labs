@@ -60,6 +60,11 @@ Terraform plan/apply and monitoring dashboards are validated in the runbook; see
 - Guide PDF and [docs/](docs/) modules 06–07 (observability & troubleshooting)
 - `scripts/ci.sh` output and smoke test failures (wrong `APP_ENV` or port)
 
+
+## Markdown modules
+
+All learning notes for this POC also appear in the series hub: [../docs/modules/02-devops/](../docs/modules/02-devops/) — full index: [../docs/README.md](../docs/README.md).
+
 ## Next
 
 Continue with [03-jenkins-poc](../03-jenkins-poc/README.md) — Jenkins with a **local Git server** by default; GitHub integration is optional Part B.

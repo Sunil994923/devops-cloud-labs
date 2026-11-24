@@ -70,6 +70,11 @@ Use the guide PDF for architecture and job configuration, then the runbook for e
 - Guide PDF § Jenkins agents, credentials, and hook URL (`notifyCommit`)
 - Confirm Jenkins container can reach `file://` or mounted bare repo path
 
+
+## Markdown modules
+
+All learning notes for this POC also appear in the series hub: [../docs/modules/03-jenkins/](../docs/modules/03-jenkins/) — full index: [../docs/README.md](../docs/README.md).
+
 ## Next
 
 **POC 4 depends on this Jenkins.** Continue with [04-cicd-poc](../04-cicd-poc/README.md) while Jenkins from this POC stays running.

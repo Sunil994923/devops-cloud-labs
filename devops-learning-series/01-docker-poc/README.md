@@ -75,6 +75,11 @@ Confirm rollback by deploying a bad image; see guide § validation and runbook e
 - Guide PDF troubleshooting section
 - Runbook “expected output” blocks after each step
 
+
+## Markdown modules
+
+All learning notes for this POC also appear in the series hub: [../docs/modules/01-docker/](../docs/modules/01-docker/) — full index: [../docs/README.md](../docs/README.md).
+
 ## Next
 
 Continue with [02-devops-poc](../02-devops-poc/README.md) — Git workflows, environments, IaC, monitoring, and Kubernetes fundamentals.

@@ -9,10 +9,10 @@ Four hands-on proof-of-concepts in one monorepo: Docker → DevOps practices →
 
 ## Start here
 
-1. **Beginners — start with the consolidated guide:** [docs/00-Complete-Implementation-Guide.pdf](docs/00-Complete-Implementation-Guide.pdf)  
-   (clone → local setup → every POC step-by-step → validation → troubleshooting → links to all Guides/Runbooks).
-2. Optional short map: [docs/00-Start-Here.pdf](docs/00-Start-Here.pdf).
-3. Work through POCs **1 → 4** in order (POC 4 needs Jenkins from POC 3).
+1. **Documentation hub:** [docs/README.md](docs/README.md) — every PDF **and** every Markdown module from all four POCs.  
+2. **Beginners — consolidated how-to:** [docs/00-Complete-Implementation-Guide.pdf](docs/00-Complete-Implementation-Guide.pdf)  
+3. Optional short map: [docs/00-Start-Here.pdf](docs/00-Start-Here.pdf).  
+4. Work through POCs **1 → 4** in order (POC 4 needs Jenkins from POC 3).
 
 ## Learning path
 
@@ -47,24 +47,32 @@ cd C:\Sunil\devops-labs\01-docker-poc
 
 | Topic | Location |
 |-------|----------|
+| **All docs index** | [docs/README.md](docs/README.md) |
 | Full series how-to | [docs/00-Complete-Implementation-Guide.pdf](docs/00-Complete-Implementation-Guide.pdf) |
-| Setup & prerequisites | Complete guide §2; each POC **guide PDF**; `NN-*-poc/docs/` where present |
-| Step-by-step commands | Complete guide §6–9; each POC **runbook PDF** under [docs/runbooks/](docs/runbooks/) |
-| Troubleshooting | Guide PDF troubleshooting sections; `NN-*-poc/docs/troubleshooting.md` or module 09 (Jenkins) |
-| Interview questions | Guide PDFs; `01-docker-poc/docs/interview-questions.md`, `02-devops-poc/docs/`, POC 4 guide modules |
-| Jenkins for POC 4 | Run POC 3 first — [03-jenkins-poc](03-jenkins-poc/README.md); keep that stack on `http://localhost:8080` while doing POC 4 |
+| Markdown modules (all 4 POCs) | [docs/modules/](docs/modules/) — Docker, DevOps, Jenkins, CI/CD notes |
+| Setup & prerequisites | Complete guide §2; module `00-requirements.md` / `requirements.md` under [docs/modules/](docs/modules/) |
+| Step-by-step commands | Complete guide §6–9; [docs/runbooks/](docs/runbooks/) |
+| Troubleshooting | [docs/modules/](docs/modules/) `troubleshooting.md` / Jenkins module 09 |
+| Interview questions | [docs/modules/*/interview-questions.md](docs/modules/) |
+| Jenkins for POC 4 | [03-jenkins-poc](03-jenkins-poc/README.md); keep Jenkins on `:8080` |
 
 ## Repository layout
 
 ```text
 devops-learning-series/
-├── 01-docker-poc/ … 04-cicd-poc/   # Four POC projects
+├── 01-docker-poc/ … 04-cicd-poc/   # Code + docs/ next to each POC
 ├── docs/
-│   ├── 00-Complete-Implementation-Guide.pdf   ← consolidated how-to (start here)
-│   ├── 00-Start-Here.pdf                      ← short learning-path index
+│   ├── README.md                   ← documentation hub (PDFs + Markdown)
+│   ├── 00-Complete-Implementation-Guide.pdf
+│   ├── 00-Start-Here.pdf
 │   ├── guides/                     # POC-N-Guide-*.pdf
-│   └── runbooks/                   # POC-N-Runbook-*.pdf
-└── tools/pdf-generator/            # Build PDFs from content + captures
+│   ├── runbooks/                   # POC-N-Runbook-*.pdf
+│   └── modules/                    # All Markdown notes from all 4 POCs
+│       ├── 01-docker/
+│       ├── 02-devops/
+│       ├── 03-jenkins/
+│       └── 04-cicd/
+└── tools/pdf-generator/
 ```
 
 ## CI (optional)
