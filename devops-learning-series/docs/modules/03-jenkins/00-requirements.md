@@ -16,7 +16,7 @@
 | GitHub account | Hosts this repo, sends webhooks | ✅ Free plan |
 | Python 3.11+ (optional) | Run tests locally before pushing | ✅ |
 
-Everything else (Java, Jenkins, plugins, Python for builds, Docker CLI, kubectl) is **inside the Jenkins image** built from [`jenkins/Dockerfile`](../jenkins/Dockerfile).
+Everything else (Java, Jenkins, plugins, Python for builds, Docker CLI, kubectl) is **inside the Jenkins image** built from [`jenkins/Dockerfile`](../../../03-jenkins-poc/jenkins/Dockerfile).
 
 ## External services
 | Service | Required? | Cost | Why |

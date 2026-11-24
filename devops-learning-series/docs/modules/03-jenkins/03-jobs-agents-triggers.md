@@ -1,6 +1,6 @@
 # Module 03 – Jobs, Agents, Build Triggers & Pipelines
 
-**Level:** Beginner→Intermediate · **Time:** ~60 min · **Files:** [`pipelines/`](../pipelines), [`freestyle-jobs/`](../freestyle-jobs), [`scripts/create-local-repo.sh`](../scripts/create-local-repo.sh)
+**Level:** Beginner→Intermediate · **Time:** ~60 min · **Files:** [`pipelines/`](../../../03-jenkins-poc/pipelines), [`freestyle-jobs/`](../../../03-jenkins-poc/freestyle-jobs), [`scripts/create-local-repo.sh`](../../../03-jenkins-poc/scripts/create-local-repo.sh)
 
 ## Learning objectives
 - Create Freestyle and Pipeline jobs and compare them.
@@ -12,7 +12,7 @@
 
 ## 0. Freestyle job chain (Part A — matches the guide PDF)
 
-Shell scripts live in [`freestyle-jobs/`](../freestyle-jobs) — copy each into **Execute shell**:
+Shell scripts live in [`freestyle-jobs/`](../../../03-jenkins-poc/freestyle-jobs) — copy each into **Execute shell**:
 
 | Job | Script | Post-build |
 |---|---|---|
@@ -41,16 +41,16 @@ Job **01** only: **Source Code Management** → Git → `file:///git/jenkins-poc
 Notice: the configuration lives only in Jenkins' UI – not versioned, not reviewable. Pipelines fix that.
 
 ### Step 2 – Pipeline jobs from the examples
-For each file in [`pipelines/`](../pipelines): **New Item** → name it like the file → **Pipeline** → *Definition: Pipeline script* → paste the file → **Save → Build Now**.
+For each file in [`pipelines/`](../../../03-jenkins-poc/pipelines): **New Item** → name it like the file → **Pipeline** → *Definition: Pipeline script* → paste the file → **Save → Build Now**.
 
 | File | Teaches |
 |---|---|
-| [`01-hello-world.groovy`](../pipelines/01-hello-world.groovy) | Structure, `echo` vs `sh`, built-in env vars |
-| [`02-parameters-and-environment.groovy`](../pipelines/02-parameters-and-environment.groovy) | Parameters, environment, `when`, quoting rules |
-| [`03-agents-and-labels.groovy`](../pipelines/03-agents-and-labels.groovy) | Per-stage agents, labels, `stash`/`unstash`, artifacts *(needs Step 3)* |
-| [`04-parallel-retry-post.groovy`](../pipelines/04-parallel-retry-post.groovy) | `parallel`, `retry`, `timeout`, `post` conditions |
-| [`05-credentials.groovy`](../pipelines/05-credentials.groovy) | Credentials & masking *(needs Module 04)* |
-| [`06-manual-approval.groovy`](../pipelines/06-manual-approval.groovy) | `input` approval gate |
+| [`01-hello-world.groovy`](../../../03-jenkins-poc/pipelines/01-hello-world.groovy) | Structure, `echo` vs `sh`, built-in env vars |
+| [`02-parameters-and-environment.groovy`](../../../03-jenkins-poc/pipelines/02-parameters-and-environment.groovy) | Parameters, environment, `when`, quoting rules |
+| [`03-agents-and-labels.groovy`](../../../03-jenkins-poc/pipelines/03-agents-and-labels.groovy) | Per-stage agents, labels, `stash`/`unstash`, artifacts *(needs Step 3)* |
+| [`04-parallel-retry-post.groovy`](../../../03-jenkins-poc/pipelines/04-parallel-retry-post.groovy) | `parallel`, `retry`, `timeout`, `post` conditions |
+| [`05-credentials.groovy`](../../../03-jenkins-poc/pipelines/05-credentials.groovy) | Credentials & masking *(needs Module 04)* |
+| [`06-manual-approval.groovy`](../../../03-jenkins-poc/pipelines/06-manual-approval.groovy) | `input` approval gate |
 
 Open each build with **Pipeline Overview** (pipeline-graph-view plugin) or **Stage View** to see stages, durations and logs per stage.
 

@@ -37,12 +37,12 @@ bash scripts/ci.sh                   # full local CI gate
 
 | Document | Link |
 |----------|------|
-| Guide | [../docs/guides/POC-2-Guide-DevOps.pdf](../docs/guides/POC-2-Guide-DevOps.pdf) |
-| Runbook | [../docs/runbooks/POC-2-Runbook-DevOps.pdf](../docs/runbooks/POC-2-Runbook-DevOps.pdf) |
+| Guide | [../docs/guides/POC-2-Guide-DevOps.md](../docs/guides/POC-2-Guide-DevOps.md) ([PDF](../docs/guides/POC-2-Guide-DevOps.pdf)) |
+| Runbook | [../docs/runbooks/POC-2-Runbook-DevOps.md](../docs/runbooks/POC-2-Runbook-DevOps.md) ([PDF](../docs/runbooks/POC-2-Runbook-DevOps.pdf)) |
 
 ## Step-by-step
 
-Work through the guide PDF module by module, then run the runbook commands. Module markdown lives under [docs/](docs/) (`00-requirements.md` through `08-kubernetes-fundamentals.md`).
+Work through the guide module by module, then run the runbook commands. Module markdown lives under [docs/](docs/) (`00-requirements.md` through `08-kubernetes-fundamentals.md`).
 
 ## Validation
 

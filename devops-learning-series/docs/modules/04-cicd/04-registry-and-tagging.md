@@ -29,7 +29,7 @@ flowchart LR
     B --> T2["sha-3fce1da<br/>commit lookup"]
     B --> T3["latest<br/>convenience"]
 ```
-- **Bump the version:** edit [`VERSION`](../VERSION) (SemVer) in a PR → tags become `1.1.0-<build>-<sha>`.
+- **Bump the version:** edit [`VERSION`](../../../04-cicd-poc/VERSION) (SemVer) in a PR → tags become `1.1.0-<build>-<sha>`.
 - **Traceability chain:** running container → `GET /` (version, git_commit, build) → Jenkins build #N → commit → PR → issue.
 
 ## 4. Housekeeping

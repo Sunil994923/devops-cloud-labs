@@ -1,6 +1,6 @@
 # Module 08 (optional) – GitHub Secrets & the Same Flow on GitHub Actions
 
-**Level:** Intermediate · **Time:** ~15 min · **File:** [`.github/workflows/publish-dockerhub.yml`](../.github/workflows/publish-dockerhub.yml)
+**Level:** Intermediate · **Time:** ~15 min · **File:** [`.github/workflows/publish-dockerhub.yml`](../../../04-cicd-poc/.github/workflows/publish-dockerhub.yml)
 
 ## 1. Why include this?
 Jenkins is this repo's CI/CD engine, but many teams use GitHub Actions. Knowing both – and how each stores credentials – is a common interview topic.

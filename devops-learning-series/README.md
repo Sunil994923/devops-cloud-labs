@@ -9,21 +9,21 @@ Four hands-on proof-of-concepts in one monorepo: Docker → DevOps practices →
 
 ## Start here
 
-1. **Documentation hub:** [docs/README.md](docs/README.md) — every PDF **and** every Markdown module from all four POCs.  
-2. **Beginners — consolidated how-to:** [docs/00-Complete-Implementation-Guide.pdf](docs/00-Complete-Implementation-Guide.pdf)  
-3. Optional short map: [docs/00-Start-Here.pdf](docs/00-Start-Here.pdf).  
+1. **Documentation hub:** [docs/README.md](docs/README.md) — Markdown guides/runbooks **and** every module from all four POCs.  
+2. **Beginners — consolidated how-to:** [docs/00-Complete-Implementation-Guide.md](docs/00-Complete-Implementation-Guide.md) ([PDF](docs/00-Complete-Implementation-Guide.pdf))  
+3. Optional short map: [docs/00-Start-Here.md](docs/00-Start-Here.md) ([PDF](docs/00-Start-Here.pdf)).  
 4. Work through POCs **1 → 4** in order (POC 4 needs Jenkins from POC 3).
 
 ## Learning path
 
 | # | POC folder | Focus | Guide | Runbook |
 |---|------------|-------|-------|---------|
-| 1 | [01-docker-poc](01-docker-poc/README.md) | Images, containers, Compose, registries, deploy + rollback | [POC-1-Guide-Docker.pdf](docs/guides/POC-1-Guide-Docker.pdf) | [POC-1-Runbook-Docker.pdf](docs/runbooks/POC-1-Runbook-Docker.pdf) |
-| 2 | [02-devops-poc](02-devops-poc/README.md) | Git workflows, environments, Terraform, monitoring, Kubernetes | [POC-2-Guide-DevOps.pdf](docs/guides/POC-2-Guide-DevOps.pdf) | [POC-2-Runbook-DevOps.pdf](docs/runbooks/POC-2-Runbook-DevOps.pdf) |
-| 3 | [03-jenkins-poc](03-jenkins-poc/README.md) | Jenkins, local Git server, Freestyle chain (GitHub optional Part B) | [POC-3-Guide-Jenkins.pdf](docs/guides/POC-3-Guide-Jenkins.pdf) | [POC-3-Runbook-Jenkins.pdf](docs/runbooks/POC-3-Runbook-Jenkins.pdf) |
-| 4 | [04-cicd-poc](04-cicd-poc/README.md) | 12-stage pipeline on Jenkins from POC 3 | [POC-4-Guide-CICD.pdf](docs/guides/POC-4-Guide-CICD.pdf) | [POC-4-Runbook-CICD.pdf](docs/runbooks/POC-4-Runbook-CICD.pdf) |
+| 1 | [01-docker-poc](01-docker-poc/README.md) | Images, containers, Compose, registries, deploy + rollback | [POC-1-Guide-Docker.md](docs/guides/POC-1-Guide-Docker.md) | [POC-1-Runbook-Docker.md](docs/runbooks/POC-1-Runbook-Docker.md) |
+| 2 | [02-devops-poc](02-devops-poc/README.md) | Git workflows, environments, Terraform, monitoring, Kubernetes | [POC-2-Guide-DevOps.md](docs/guides/POC-2-Guide-DevOps.md) | [POC-2-Runbook-DevOps.md](docs/runbooks/POC-2-Runbook-DevOps.md) |
+| 3 | [03-jenkins-poc](03-jenkins-poc/README.md) | Jenkins, local Git server, Freestyle chain (GitHub optional Part B) | [POC-3-Guide-Jenkins.md](docs/guides/POC-3-Guide-Jenkins.md) | [POC-3-Runbook-Jenkins.md](docs/runbooks/POC-3-Runbook-Jenkins.md) |
+| 4 | [04-cicd-poc](04-cicd-poc/README.md) | 12-stage pipeline on Jenkins from POC 3 | [POC-4-Guide-CICD.md](docs/guides/POC-4-Guide-CICD.md) | [POC-4-Runbook-CICD.md](docs/runbooks/POC-4-Runbook-CICD.md) |
 
-PDFs are generated offline with [tools/pdf-generator](tools/pdf-generator/); commit or copy them into `docs/` when you build the series locally.
+Markdown and PDF twins share the same basename under `docs/`. Regenerate with [tools/pdf-generator](tools/pdf-generator/) (`export_md.py` / `build_all.py`).
 
 ## Quick start
 
@@ -37,7 +37,7 @@ mkdir C:\Sunil\devops-labs -Force
 Copy-Item -Recurse .\01-docker-poc C:\Sunil\devops-labs\01-docker-poc
 # Repeat for 02-, 03-, 04- as you progress
 
-# 3) In the copy under devops-labs: open the guide PDF, then the runbook PDF, and follow in order
+# 3) In the copy under devops-labs: open the guide .md, then the runbook .md, and follow in order
 cd C:\Sunil\devops-labs\01-docker-poc
 ```
 
@@ -48,7 +48,7 @@ cd C:\Sunil\devops-labs\01-docker-poc
 | Topic | Location |
 |-------|----------|
 | **All docs index** | [docs/README.md](docs/README.md) |
-| Full series how-to | [docs/00-Complete-Implementation-Guide.pdf](docs/00-Complete-Implementation-Guide.pdf) |
+| Full series how-to | [docs/00-Complete-Implementation-Guide.md](docs/00-Complete-Implementation-Guide.md) |
 | Markdown modules (all 4 POCs) | [docs/modules/](docs/modules/) — Docker, DevOps, Jenkins, CI/CD notes |
 | Setup & prerequisites | Complete guide §2; module `00-requirements.md` / `requirements.md` under [docs/modules/](docs/modules/) |
 | Step-by-step commands | Complete guide §6–9; [docs/runbooks/](docs/runbooks/) |
@@ -62,11 +62,11 @@ cd C:\Sunil\devops-labs\01-docker-poc
 devops-learning-series/
 ├── 01-docker-poc/ … 04-cicd-poc/   # Code + docs/ next to each POC
 ├── docs/
-│   ├── README.md                   ← documentation hub (PDFs + Markdown)
-│   ├── 00-Complete-Implementation-Guide.pdf
-│   ├── 00-Start-Here.pdf
-│   ├── guides/                     # POC-N-Guide-*.pdf
-│   ├── runbooks/                   # POC-N-Runbook-*.pdf
+│   ├── README.md                   ← documentation hub
+│   ├── 00-Complete-Implementation-Guide.md (+ .pdf)
+│   ├── 00-Start-Here.md (+ .pdf)
+│   ├── guides/                     # POC-N-Guide-*.md (+ .pdf)
+│   ├── runbooks/                   # POC-N-Runbook-*.md (+ .pdf)
 │   └── modules/                    # All Markdown notes from all 4 POCs
 │       ├── 01-docker/
 │       ├── 02-devops/

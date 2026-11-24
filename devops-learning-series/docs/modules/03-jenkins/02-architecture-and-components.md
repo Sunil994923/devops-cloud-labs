@@ -36,8 +36,8 @@ flowchart TB
 | **Workspace** | Directory where a build checks out and works on code | `/var/jenkins_home/workspace/<job>` |
 | **Job / Project** | A configured task: Freestyle, Pipeline, Multibranch Pipeline… | Module 03 |
 | **Build** | One run of a job, numbered #1, #2… with logs, artifacts, test results | Module 09 |
-| **Pipeline** | Job defined as code (`Jenkinsfile`, Groovy DSL) | [`Jenkinsfile`](../Jenkinsfile) |
-| **Plugin** | Extension adding features (Git, GitHub, JUnit…) | [`plugins.txt`](../jenkins/plugins.txt) |
+| **Pipeline** | Job defined as code (`Jenkinsfile`, Groovy DSL) | [`Jenkinsfile`](../../../03-jenkins-poc/Jenkinsfile) |
+| **Plugin** | Extension adding features (Git, GitHub, JUnit…) | [`plugins.txt`](../../../03-jenkins-poc/jenkins/plugins.txt) |
 | **Credentials** | Encrypted secrets usable by jobs without exposing them | Module 04 |
 | **Trigger** | What starts a build: manual, webhook, poll SCM, cron, upstream job | Module 03, 05 |
 

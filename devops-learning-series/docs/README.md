@@ -4,32 +4,34 @@ Everything you need to learn and reproduce the series lives in this `docs/` tree
 
 **Monorepo:** [Sunil994923/devops-learning-series](https://github.com/Sunil994923/devops-learning-series)
 
+Guides and runbooks are available as **Markdown (preferred on GitHub)** and **PDF twins** (same basename).
+
 ---
 
-## 1. Start with these PDFs
+## 1. Start here
 
-| Document | Path | What it is |
-|----------|------|------------|
-| **Complete Implementation Guide** | [00-Complete-Implementation-Guide.pdf](00-Complete-Implementation-Guide.pdf) | Full series how-to: setup, every POC, validation, troubleshooting |
-| Short index | [00-Start-Here.pdf](00-Start-Here.pdf) | Learning-path overview (2–3 pages) |
+| Document | Markdown | PDF |
+|----------|----------|-----|
+| **Complete Implementation Guide** | [00-Complete-Implementation-Guide.md](00-Complete-Implementation-Guide.md) | [PDF](00-Complete-Implementation-Guide.pdf) |
+| Short index | [00-Start-Here.md](00-Start-Here.md) | [PDF](00-Start-Here.pdf) |
 
 ### Guides (theory + every file explained)
 
-| POC | Guide PDF |
-|-----|-----------|
-| 1 Docker | [guides/POC-1-Guide-Docker.pdf](guides/POC-1-Guide-Docker.pdf) |
-| 2 DevOps | [guides/POC-2-Guide-DevOps.pdf](guides/POC-2-Guide-DevOps.pdf) |
-| 3 Jenkins | [guides/POC-3-Guide-Jenkins.pdf](guides/POC-3-Guide-Jenkins.pdf) |
-| 4 CI/CD | [guides/POC-4-Guide-CICD.pdf](guides/POC-4-Guide-CICD.pdf) |
+| POC | Markdown | PDF |
+|-----|----------|-----|
+| 1 Docker | [guides/POC-1-Guide-Docker.md](guides/POC-1-Guide-Docker.md) | [PDF](guides/POC-1-Guide-Docker.pdf) |
+| 2 DevOps | [guides/POC-2-Guide-DevOps.md](guides/POC-2-Guide-DevOps.md) | [PDF](guides/POC-2-Guide-DevOps.pdf) |
+| 3 Jenkins | [guides/POC-3-Guide-Jenkins.md](guides/POC-3-Guide-Jenkins.md) | [PDF](guides/POC-3-Guide-Jenkins.pdf) |
+| 4 CI/CD | [guides/POC-4-Guide-CICD.md](guides/POC-4-Guide-CICD.md) | [PDF](guides/POC-4-Guide-CICD.pdf) |
 
 ### Runbooks (step-by-step execution)
 
-| POC | Runbook PDF |
-|-----|-------------|
-| 1 Docker | [runbooks/POC-1-Runbook-Docker.pdf](runbooks/POC-1-Runbook-Docker.pdf) |
-| 2 DevOps | [runbooks/POC-2-Runbook-DevOps.pdf](runbooks/POC-2-Runbook-DevOps.pdf) |
-| 3 Jenkins | [runbooks/POC-3-Runbook-Jenkins.pdf](runbooks/POC-3-Runbook-Jenkins.pdf) |
-| 4 CI/CD | [runbooks/POC-4-Runbook-CICD.pdf](runbooks/POC-4-Runbook-CICD.pdf) |
+| POC | Markdown | PDF |
+|-----|----------|-----|
+| 1 Docker | [runbooks/POC-1-Runbook-Docker.md](runbooks/POC-1-Runbook-Docker.md) | [PDF](runbooks/POC-1-Runbook-Docker.pdf) |
+| 2 DevOps | [runbooks/POC-2-Runbook-DevOps.md](runbooks/POC-2-Runbook-DevOps.md) | [PDF](runbooks/POC-2-Runbook-DevOps.pdf) |
+| 3 Jenkins | [runbooks/POC-3-Runbook-Jenkins.md](runbooks/POC-3-Runbook-Jenkins.md) | [PDF](runbooks/POC-3-Runbook-Jenkins.pdf) |
+| 4 CI/CD | [runbooks/POC-4-Runbook-CICD.md](runbooks/POC-4-Runbook-CICD.md) | [PDF](runbooks/POC-4-Runbook-CICD.pdf) |
 
 ---
 
@@ -54,7 +56,7 @@ They are mirrored here under `docs/modules/` for easy browsing, and still kept n
 |------|--------|
 | [00-requirements.md](modules/02-devops/00-requirements.md) | Requirements |
 | [01-devops-fundamentals.md](modules/02-devops/01-devops-fundamentals.md) | DevOps fundamentals |
-| [02-git-github-workflows.md](modules/02-devops/02-git-github-workflows.md) | Git workflows (local + optional GitHub) |
+| [02-git-github-workflows.md](modules/02-devops/02-git-github-workflows.md) | Git workflows |
 | [03-build-and-deploy-automation.md](modules/02-devops/03-build-and-deploy-automation.md) | Build & deploy |
 | [04-environments-and-configuration.md](modules/02-devops/04-environments-and-configuration.md) | Environments & config |
 | [05-infrastructure-as-code.md](modules/02-devops/05-infrastructure-as-code.md) | Terraform / IaC |
@@ -86,8 +88,8 @@ They are mirrored here under `docs/modules/` for easy browsing, and still kept n
 | File | Topic |
 |------|--------|
 | [00-requirements.md](modules/04-cicd/00-requirements.md) | Requirements |
-| [01-architecture.md](modules/04-cicd/01-architecture.md) | Architecture (four-POC flow) |
-| [02-setup.md](modules/04-cicd/02-setup.md) | Setup (registry, Jenkins job, local Git) |
+| [01-architecture.md](modules/04-cicd/01-architecture.md) | Architecture |
+| [02-setup.md](modules/04-cicd/02-setup.md) | Setup |
 | [03-pipeline-stages.md](modules/04-cicd/03-pipeline-stages.md) | Twelve pipeline stages |
 | [04-registry-and-tagging.md](modules/04-cicd/04-registry-and-tagging.md) | Registry & tagging |
 | [05-deployment-docker-and-kubernetes.md](modules/04-cicd/05-deployment-docker-and-kubernetes.md) | Deploy Docker / Kubernetes |
@@ -99,23 +101,22 @@ They are mirrored here under `docs/modules/` for easy browsing, and still kept n
 
 ---
 
-## 3. Where the same files also live (next to code)
+## 3. Same files next to code
 
-| POC | Path in monorepo |
-|-----|------------------|
+| POC | Path |
+|-----|------|
 | 1 | [../01-docker-poc/docs/](../01-docker-poc/docs/) |
 | 2 | [../02-devops-poc/docs/](../02-devops-poc/docs/) |
 | 3 | [../03-jenkins-poc/docs/](../03-jenkins-poc/docs/) |
 | 4 | [../04-cicd-poc/docs/](../04-cicd-poc/docs/) |
 
-When you copy a POC to `C:\Sunil\devops-labs\`, those `docs/` folders go with it.
-
 ---
 
 ## 4. Suggested reading order
 
-1. [00-Complete-Implementation-Guide.pdf](00-Complete-Implementation-Guide.pdf)  
-2. For each POC 1→4: **Guide PDF** → **module markdown** (as needed) → **Runbook PDF** → run the lab  
+1. [00-Complete-Implementation-Guide.md](00-Complete-Implementation-Guide.md)  
+2. For each POC 1→4: **Guide (.md)** → module notes → **Runbook (.md)** → run the lab  
 3. Keep [03-jenkins-poc](../03-jenkins-poc/) Jenkins up while doing POC 4  
 
-PDFs under `guides/` and `runbooks/` are the renamed series copies of the old per-repo PDFs (e.g. former `POC-4-End-to-End-CICD-Pipeline.pdf` → `guides/POC-4-Guide-CICD.pdf`).
+Regenerate Markdown from sources: `python tools/pdf-generator/export_md.py`  
+Regenerate PDFs: `python tools/pdf-generator/build_all.py`

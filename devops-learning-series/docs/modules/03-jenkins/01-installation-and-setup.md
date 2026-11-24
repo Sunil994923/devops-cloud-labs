@@ -16,7 +16,7 @@ An open-source **automation server** (Java) that runs **jobs** – most commonly
 | Bare-metal install | Docker (this repo) |
 |---|---|
 | Install Java, Jenkins, Python, Docker CLI manually | One `docker compose up` |
-| Plugins clicked in the UI – hard to reproduce | Plugins listed in [`jenkins/plugins.txt`](../jenkins/plugins.txt), baked into the image |
+| Plugins clicked in the UI – hard to reproduce | Plugins listed in [`jenkins/plugins.txt`](../../../03-jenkins-poc/jenkins/plugins.txt), baked into the image |
 | Upgrades are risky | Change the image tag, keep the `jenkins_home` volume |
 
 ## 3. How it works – what the setup contains

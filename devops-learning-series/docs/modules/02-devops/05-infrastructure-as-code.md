@@ -1,6 +1,6 @@
 # Module 05 – Infrastructure Management Fundamentals (Infrastructure as Code)
 
-**Level:** Intermediate · **Time:** ~45 min · **Files:** [`infra/terraform/`](../infra/terraform)
+**Level:** Intermediate · **Time:** ~45 min · **Files:** [`infra/terraform/`](../../../02-devops-poc/infra/terraform)
 **Optional tool:** Terraform CLI (free) – https://developer.hashicorp.com/terraform/install · Windows: `winget install Hashicorp.Terraform`
 
 ## Learning objectives

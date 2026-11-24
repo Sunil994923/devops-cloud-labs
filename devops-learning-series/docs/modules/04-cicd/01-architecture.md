@@ -14,13 +14,13 @@ flowchart LR
 
 | Concept used in this pipeline | Learned in | Where it appears here |
 |---|---|---|
-| Optimized Dockerfile, non-root user, HEALTHCHECK, build args | Repo 1, Labs 02 & 08 | [`app/Dockerfile`](../app/Dockerfile) |
+| Optimized Dockerfile, non-root user, HEALTHCHECK, build args | Repo 1, Labs 02 & 08 | [`app/Dockerfile`](../../../04-cicd-poc/app/Dockerfile) |
 | Tagging strategy, registries, push/pull | Repo 1, Lab 07 | Stages 7 & 8 |
-| Deploy with health check + rollback (script version) | Repo 1, Lab 08 | [`scripts/deploy_docker.sh`](../scripts/deploy_docker.sh), [`rollback_docker.sh`](../scripts/rollback_docker.sh) |
-| Branching, PRs, build once / deploy many, smoke tests | Repo 2, Modules 02–03 | `isDeployable()`, [`health_check.sh`](../scripts/health_check.sh) |
-| Kubernetes Deployment, Service, probes, rollout undo | Repo 2, Module 08 | [`k8s/`](../k8s), [`deploy_k8s.sh`](../scripts/deploy_k8s.sh), [`rollback_k8s.sh`](../scripts/rollback_k8s.sh) |
-| Metrics & monitoring | Repo 2, Module 06 | `/metrics`, [`monitoring/`](../monitoring) |
-| Jenkins in Docker, credentials, webhooks, PR builds, Jenkinsfile | Repo 3 | [`Jenkinsfile`](../Jenkinsfile) runs on that Jenkins |
+| Deploy with health check + rollback (script version) | Repo 1, Lab 08 | [`scripts/deploy_docker.sh`](../../../04-cicd-poc/scripts/deploy_docker.sh), [`rollback_docker.sh`](../../../04-cicd-poc/scripts/rollback_docker.sh) |
+| Branching, PRs, build once / deploy many, smoke tests | Repo 2, Modules 02–03 | `isDeployable()`, [`health_check.sh`](../../../04-cicd-poc/scripts/health_check.sh) |
+| Kubernetes Deployment, Service, probes, rollout undo | Repo 2, Module 08 | [`k8s/`](../../../04-cicd-poc/k8s), [`deploy_k8s.sh`](../../../04-cicd-poc/scripts/deploy_k8s.sh), [`rollback_k8s.sh`](../../../04-cicd-poc/scripts/rollback_k8s.sh) |
+| Metrics & monitoring | Repo 2, Module 06 | `/metrics`, [`monitoring/`](../../../04-cicd-poc/monitoring) |
+| Jenkins in Docker, credentials, webhooks, PR builds, Jenkinsfile | Repo 3 | [`Jenkinsfile`](../../../04-cicd-poc/Jenkinsfile) runs on that Jenkins |
 
 ## 2. End-to-end flow
 ```mermaid

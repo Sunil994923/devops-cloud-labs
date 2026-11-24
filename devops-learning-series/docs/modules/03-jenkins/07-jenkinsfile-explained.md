@@ -1,6 +1,6 @@
 # Module 07 – Jenkinsfile Implementation, Line by Line
 
-**Level:** Intermediate · **Time:** ~30 min · **File:** [`Jenkinsfile`](../Jenkinsfile)
+**Level:** Intermediate · **Time:** ~30 min · **File:** [`Jenkinsfile`](../../../03-jenkins-poc/Jenkinsfile)
 
 ## 1. What is a Jenkinsfile and why keep it in Git?
 A text file (Groovy DSL) that defines the pipeline, stored **next to the code it builds**. "Pipeline as code" means: versioned, reviewed in PRs, different per branch, recoverable if Jenkins is lost, and identical for everyone.

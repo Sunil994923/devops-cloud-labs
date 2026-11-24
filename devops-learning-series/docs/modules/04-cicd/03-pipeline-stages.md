@@ -1,6 +1,6 @@
 # Module 03 – The 12 Pipeline Stages, Explained
 
-**File:** [`Jenkinsfile`](../Jenkinsfile) · Every stage: **what → why → how → expected output → typical errors**
+**File:** [`Jenkinsfile`](../../../04-cicd-poc/Jenkinsfile) · Every stage: **what → why → how → expected output → typical errors**
 
 ```mermaid
 flowchart LR
@@ -61,12 +61,12 @@ Parallel stages finish in the time of the slowest check instead of the sum.
 - **Verify:** `curl http://localhost:5000/v2/cicd-demo-app/tags/list`
 
 ### 9 · Automated deployment
-- `docker`: [`deploy_docker.sh`](../scripts/deploy_docker.sh) pulls the image **from the registry**, stores the currently running image in `.deploy/previous_image`, replaces the container on port 8000.
-- `kubernetes`: [`deploy_k8s.sh`](../scripts/deploy_k8s.sh) applies the manifests with the new image, annotates the change cause, waits for `kubectl rollout status`.
+- `docker`: [`deploy_docker.sh`](../../../04-cicd-poc/scripts/deploy_docker.sh) pulls the image **from the registry**, stores the currently running image in `.deploy/previous_image`, replaces the container on port 8000.
+- `kubernetes`: [`deploy_k8s.sh`](../../../04-cicd-poc/scripts/deploy_k8s.sh) applies the manifests with the new image, annotates the change cause, waits for `kubectl rollout status`.
 - Only runs for `main` (not PRs/feature branches); `timeout(5 min)`.
 
 ### 10 · Post-deployment health checks
-[`health_check.sh`](../scripts/health_check.sh): `/health` must return 200 (15 × 3 s), then smoke tests (`/ready`, `/api/items`, `/api/items/1`, 404 for an unknown item, `/metrics`), then **version check**: the running `version` must equal the tag just deployed (catches "old container still running").
+[`health_check.sh`](../../../04-cicd-poc/scripts/health_check.sh): `/health` must return 200 (15 × 3 s), then smoke tests (`/ready`, `/api/items`, `/api/items/1`, 404 for an unknown item, `/metrics`), then **version check**: the running `version` must equal the tag just deployed (catches "old container still running").
 
 ### 11 · Deployment failure handling
 - `post { failure { rollback() } }` on **Deploy** and **Health Check**.

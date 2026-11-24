@@ -45,7 +45,7 @@ sequenceDiagram
     P->>GH: git clone (github-pat)
     P->>P: Lint → Test → Build image → Deploy → Verify
 ```
-- The `smee` service in [`docker-compose.yml`](../docker-compose.yml) runs the official `smee-client` and only makes **outbound** connections.
+- The `smee` service in [`docker-compose.yml`](../../../03-jenkins-poc/docker-compose.yml) runs the official `smee-client` and only makes **outbound** connections.
 - ⚠️ **Privacy:** anyone who knows your random smee URL can read the webhook payloads (repo name, commit messages, author). Don't share the URL; for sensitive code use **polling** (fully local) or a private tunnel. Add a **webhook secret** (step 3) so Jenkins rejects forged requests.
 
 ## 4. Real-world usage

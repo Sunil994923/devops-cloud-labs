@@ -57,8 +57,8 @@ git push -u local main
 
 | Document | Link |
 |----------|------|
-| Guide | [../docs/guides/POC-4-Guide-CICD.pdf](../docs/guides/POC-4-Guide-CICD.pdf) |
-| Runbook | [../docs/runbooks/POC-4-Runbook-CICD.pdf](../docs/runbooks/POC-4-Runbook-CICD.pdf) |
+| Guide | [../docs/guides/POC-4-Guide-CICD.md](../docs/guides/POC-4-Guide-CICD.md) ([PDF](../docs/guides/POC-4-Guide-CICD.pdf)) |
+| Runbook | [../docs/runbooks/POC-4-Runbook-CICD.md](../docs/runbooks/POC-4-Runbook-CICD.md) ([PDF](../docs/runbooks/POC-4-Runbook-CICD.pdf)) |
 
 ## Step-by-step
 

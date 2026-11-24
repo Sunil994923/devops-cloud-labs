@@ -1,6 +1,6 @@
 # Module 04 – Dev, QA & Production Environments · Environment Variables · Configuration Management
 
-**Level:** Intermediate · **Time:** ~45 min · **Files:** [`app/config.py`](../app/config.py), [`environments/*.env.example`](../environments), [`docker-compose.yml`](../docker-compose.yml)
+**Level:** Intermediate · **Time:** ~45 min · **Files:** [`app/config.py`](../../../02-devops-poc/app/config.py), [`environments/*.env.example`](../../../02-devops-poc/environments), [`docker-compose.yml`](../../../02-devops-poc/docker-compose.yml)
 
 ## Learning objectives
 - Explain the purpose of dev, QA and production environments.

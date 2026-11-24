@@ -1,6 +1,6 @@
 # Module 08 – Kubernetes Fundamentals: Clusters, Nodes, Pods, Deployments & Services
 
-**Level:** Intermediate · **Time:** ~90 min · **Files:** [`k8s/base/`](../k8s/base), [`k8s/overlays/`](../k8s/overlays)
+**Level:** Intermediate · **Time:** ~90 min · **Files:** [`k8s/base/`](../../../02-devops-poc/k8s/base), [`k8s/overlays/`](../../../02-devops-poc/k8s/overlays)
 
 ## Learning objectives
 - Explain the Kubernetes architecture (control plane, nodes) and its core objects.
@@ -48,9 +48,9 @@ flowchart TB
 | **Namespace** | Virtual cluster for isolation | `devops-dev`, `devops-qa`, `devops-prod` |
 | **Pod** | Smallest unit: 1+ containers sharing network/storage, ephemeral | created by the Deployment |
 | **ReplicaSet** | Keeps N identical Pods running | created by the Deployment |
-| **Deployment** | Declarative updates for Pods (rolling update, rollback) | [`deployment.yaml`](../k8s/base/deployment.yaml) |
-| **Service** | Stable IP/DNS + load balancing to ready Pods | [`service.yaml`](../k8s/base/service.yaml) (NodePort) |
-| **ConfigMap / Secret** | Configuration / sensitive configuration | [`configmap.yaml`](../k8s/base/configmap.yaml); Secret created with kubectl |
+| **Deployment** | Declarative updates for Pods (rolling update, rollback) | [`deployment.yaml`](../../../02-devops-poc/k8s/base/deployment.yaml) |
+| **Service** | Stable IP/DNS + load balancing to ready Pods | [`service.yaml`](../../../02-devops-poc/k8s/base/service.yaml) (NodePort) |
+| **ConfigMap / Secret** | Configuration / sensitive configuration | [`configmap.yaml`](../../../02-devops-poc/k8s/base/configmap.yaml); Secret created with kubectl |
 | **Probes** | liveness (restart) / readiness (receive traffic?) | `/health`, `/ready` |
 
 ### Service types

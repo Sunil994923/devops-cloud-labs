@@ -1,6 +1,6 @@
 # Module 03 – Build & Deployment Automation
 
-**Level:** Intermediate · **Time:** ~45 min · **Files:** [`scripts/build.sh`](../scripts/build.sh), [`scripts/deploy.sh`](../scripts/deploy.sh), [`scripts/smoke_test.sh`](../scripts/smoke_test.sh), [`scripts/ci.sh`](../scripts/ci.sh), [`scripts/install-git-hooks.sh`](../scripts/install-git-hooks.sh), [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)
+**Level:** Intermediate · **Time:** ~45 min · **Files:** [`scripts/build.sh`](../../../02-devops-poc/scripts/build.sh), [`scripts/deploy.sh`](../../../02-devops-poc/scripts/deploy.sh), [`scripts/smoke_test.sh`](../../../02-devops-poc/scripts/smoke_test.sh), [`scripts/ci.sh`](../../../02-devops-poc/scripts/ci.sh), [`scripts/install-git-hooks.sh`](../../../02-devops-poc/scripts/install-git-hooks.sh), [`.github/workflows/ci.yml`](../../../02-devops-poc/.github/workflows/ci.yml)
 
 ## Learning objectives
 - Automate build → test → package → deploy → verify with scripts.

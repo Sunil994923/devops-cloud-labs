@@ -60,7 +60,7 @@ Copy the token (`github_pat_...`) – it is shown only once. **Don't paste it an
 | ID | `github-pat` ← pipelines reference this |
 | Description | GitHub fine-grained PAT for local lab |
 
-(For [`pipelines/05-credentials.groovy`](../pipelines/05-credentials.groovy) also add a **Secret text** with ID `demo-api-token`.)
+(For [`pipelines/05-credentials.groovy`](../../../03-jenkins-poc/pipelines/05-credentials.groovy) also add a **Secret text** with ID `demo-api-token`.)
 
 ### Step 3 – Test access with a Pipeline job
 **New Item** → `jenkins-github-integration-poc` → **Pipeline** →
@@ -73,7 +73,7 @@ Copy the token (`github_pat_...`) – it is shown only once. **Don't paste it an
 **Expected:** the console shows `Cloning repository https://github.com/...` → `Commit a1b2c3d by ...` and all stages turn green. (If the URL field shows a red error right after you select credentials, the token or permissions are wrong.)
 
 ### Step 4 – Run the credentials demo
-Create job `05-credentials` from [`pipelines/05-credentials.groovy`](../pipelines/05-credentials.groovy) and run it. In the console:
+Create job `05-credentials` from [`pipelines/05-credentials.groovy`](../../../03-jenkins-poc/pipelines/05-credentials.groovy) and run it. In the console:
 ```
 GitHub user is Sunil994923
 Token is ****

@@ -1,6 +1,6 @@
 # Module 06 – Monitoring & Logging
 
-**Level:** Intermediate · **Time:** ~50 min · **Files:** [`app/metrics.py`](../app/metrics.py), [`app/logging_config.py`](../app/logging_config.py), [`monitoring/`](../monitoring)
+**Level:** Intermediate · **Time:** ~50 min · **Files:** [`app/metrics.py`](../../../02-devops-poc/app/metrics.py), [`app/logging_config.py`](../../../02-devops-poc/app/logging_config.py), [`monitoring/`](../../../02-devops-poc/monitoring)
 
 ## Learning objectives
 - Explain the three pillars of observability: **metrics, logs, traces**.
@@ -79,7 +79,7 @@ histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{
 Open http://localhost:3000 → log in → **Dashboards → DevOps POC → DevOps POC - Task Tracker (RED metrics)**. Watch request rate, error rate and p95 latency change while the traffic script runs. Switch the `environment` variable at the top.
 
 ### Step 5 – Alerts
-Prometheus → **Alerts**: `AppDown` (prod) fires after 30 s; `HighErrorRate` (dev) fires after ~1 min of the traffic script (≈20 % of calls hit `/api/simulate/error`). Rules are in [`monitoring/prometheus/alert-rules.yml`](../monitoring/prometheus/alert-rules.yml).
+Prometheus → **Alerts**: `AppDown` (prod) fires after 30 s; `HighErrorRate` (dev) fires after ~1 min of the traffic script (≈20 % of calls hit `/api/simulate/error`). Rules are in [`monitoring/prometheus/alert-rules.yml`](../../../02-devops-poc/monitoring/prometheus/alert-rules.yml).
 
 ### Step 6 – Logs
 ```bash

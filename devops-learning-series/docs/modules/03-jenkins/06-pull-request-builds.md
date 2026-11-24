@@ -37,7 +37,7 @@ Environment variables Jenkins sets in Multibranch builds:
 | `CHANGE_TARGET` | – | `main` |
 | `CHANGE_AUTHOR`, `CHANGE_TITLE`, `CHANGE_URL` | – | PR metadata |
 
-The [`Jenkinsfile`](../Jenkinsfile) uses `isDeployable()` → `BRANCH_NAME == 'main' && !CHANGE_ID`, so **PRs and feature branches build and test, but only `main` deploys.**
+The [`Jenkinsfile`](../../../03-jenkins-poc/Jenkinsfile) uses `isDeployable()` → `BRANCH_NAME == 'main' && !CHANGE_ID`, so **PRs and feature branches build and test, but only `main` deploys.**
 
 ---
 

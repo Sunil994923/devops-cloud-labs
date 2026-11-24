@@ -31,14 +31,14 @@ flowchart LR
 
 | Phase | What happens | Where in this repo |
 |---|---|---|
-| **Plan** | Issues, user stories, priorities | GitHub Issues, PR template [`.github/pull_request_template.md`](../.github/pull_request_template.md) |
+| **Plan** | Issues, user stories, priorities | GitHub Issues, PR template [`.github/pull_request_template.md`](../../../02-devops-poc/.github/pull_request_template.md) |
 | **Code** | Branch, commit, review | [Module 02 – Git workflows](02-git-github-workflows.md) |
-| **Build** | Compile/package into an artifact (image) | [`scripts/build.sh`](../scripts/build.sh), [`app/Dockerfile`](../app/Dockerfile) |
-| **Test** | Lint, unit tests – automatically | [`app/tests/`](../app/tests), [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) |
-| **Release** | Version + tag the artifact | [`VERSION`](../VERSION), image tag `1.0.0-<git-sha>` |
-| **Deploy** | Same artifact to dev → qa → prod | [`scripts/deploy.sh`](../scripts/deploy.sh), [`k8s/overlays/`](../k8s/overlays) |
-| **Operate** | Config, scaling, infrastructure | [`environments/`](../environments), [`infra/terraform/`](../infra/terraform) |
-| **Monitor** | Metrics, logs, alerts | [`monitoring/`](../monitoring) |
+| **Build** | Compile/package into an artifact (image) | [`scripts/build.sh`](../../../02-devops-poc/scripts/build.sh), [`app/Dockerfile`](../../../02-devops-poc/app/Dockerfile) |
+| **Test** | Lint, unit tests – automatically | [`app/tests/`](../../../02-devops-poc/app/tests), [`.github/workflows/ci.yml`](../../../02-devops-poc/.github/workflows/ci.yml) |
+| **Release** | Version + tag the artifact | [`VERSION`](../../../02-devops-poc/VERSION), image tag `1.0.0-<git-sha>` |
+| **Deploy** | Same artifact to dev → qa → prod | [`scripts/deploy.sh`](../../../02-devops-poc/scripts/deploy.sh), [`k8s/overlays/`](../../../02-devops-poc/k8s/overlays) |
+| **Operate** | Config, scaling, infrastructure | [`environments/`](../../../02-devops-poc/environments), [`infra/terraform/`](../../../02-devops-poc/infra/terraform) |
+| **Monitor** | Metrics, logs, alerts | [`monitoring/`](../../../02-devops-poc/monitoring) |
 
 ### Key principles (CALMS)
 - **C**ulture – shared ownership, blameless.

@@ -51,12 +51,12 @@ Follow [docs/04-github-credentials.md](docs/04-github-credentials.md), [docs/05-
 
 | Document | Link |
 |----------|------|
-| Guide | [../docs/guides/POC-3-Guide-Jenkins.pdf](../docs/guides/POC-3-Guide-Jenkins.pdf) |
-| Runbook | [../docs/runbooks/POC-3-Runbook-Jenkins.pdf](../docs/runbooks/POC-3-Runbook-Jenkins.pdf) |
+| Guide | [../docs/guides/POC-3-Guide-Jenkins.md](../docs/guides/POC-3-Guide-Jenkins.md) ([PDF](../docs/guides/POC-3-Guide-Jenkins.pdf)) |
+| Runbook | [../docs/runbooks/POC-3-Runbook-Jenkins.md](../docs/runbooks/POC-3-Runbook-Jenkins.md) ([PDF](../docs/runbooks/POC-3-Runbook-Jenkins.pdf)) |
 
 ## Step-by-step
 
-Use the guide PDF for architecture and job configuration, then the runbook for exact clicks and shell commands. Modules: [docs/01-installation-and-setup.md](docs/01-installation-and-setup.md) through [docs/09-build-history-logs-troubleshooting.md](docs/09-build-history-logs-troubleshooting.md).
+Use the guide for architecture and job configuration, then the runbook for exact clicks and shell commands. Modules: [docs/01-installation-and-setup.md](docs/01-installation-and-setup.md) through [docs/09-build-history-logs-troubleshooting.md](docs/09-build-history-logs-troubleshooting.md).
 
 ## Validation
 

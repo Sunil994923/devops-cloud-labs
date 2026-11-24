@@ -1,6 +1,6 @@
 # Module 08 – Automated Application Build, Testing & Basic Deployment
 
-**Level:** Intermediate · **Time:** ~30 min · **Files:** [`Jenkinsfile`](../Jenkinsfile), [`scripts/deploy_local.sh`](../scripts/deploy_local.sh), [`scripts/health_check.sh`](../scripts/health_check.sh)
+**Level:** Intermediate · **Time:** ~30 min · **Files:** [`Jenkinsfile`](../../../03-jenkins-poc/Jenkinsfile), [`scripts/deploy_local.sh`](../../../03-jenkins-poc/scripts/deploy_local.sh), [`scripts/health_check.sh`](../../../03-jenkins-poc/scripts/health_check.sh)
 
 ## 1. What happens in each automated phase
 | Phase | Command | Fails the build when |
