@@ -1,13 +1,15 @@
 # Module 02 – Setup: Connect This Repo to Jenkins
 
-**Level:** Intermediate · **Time:** ~30 min · **Prerequisite:** Jenkins from `jenkins-github-integration-poc` is running ([Repo 3 Quick start / Module 01](https://github.com/Sunil994923/jenkins-github-integration-poc#quick-start))
+**Level:** Intermediate · **Time:** ~30 min · **Prerequisite:** Jenkins from `03-jenkins-poc` (monorepo) is running ([Repo 3 Quick start / Module 01](https://github.com/Sunil994923/devops-learning-series/tree/main/03-jenkins-poc#quick-start))
 
 **Part A (default)** uses a local bare Git repository — the same pattern as Repo 3. **Part B (optional)** uses GitHub + webhook/smee + `github-pat`.
 
 ## Step 1 – Start the local container registry
 ```bash
-git clone https://github.com/Sunil994923/end-to-end-cicd-pipeline-poc.git
-cd end-to-end-cicd-pipeline-poc
+git clone https://github.com/Sunil994923/devops-learning-series.git
+# Prefer a lab copy (do not git-init inside the monorepo for labs):
+cp -r devops-learning-series/04-cicd-poc /c/Sunil/devops-labs/
+cd /c/Sunil/devops-labs/04-cicd-poc
 cp .env.example .env
 docker compose -f infra/docker-compose.registry.yml up -d
 curl.exe http://localhost:5000/v2/_catalog          # {"repositories":[]}
@@ -49,12 +51,12 @@ Jenkins → **New Item** → `cicd-poc` (or `end-to-end-cicd`) → **Pipeline** 
 | Field | Value |
 |---|---|
 | Triggers | GitHub hook trigger for GITScm polling |
-| Repository URL | `https://github.com/Sunil994923/end-to-end-cicd-pipeline-poc.git` |
+| Repository URL | `https://github.com/Sunil994923/devops-learning-series.git` |
 | Credentials | `github-pat` (create in Repo 3 Module 04 if needed) |
 | Branch Specifier | `*/main` |
-| Script Path | `Jenkinsfile` |
+| Script Path | `04-cicd-poc/Jenkinsfile` (monorepo checkout) **or** `Jenkinsfile` (lab copy) |
 
-Extend the fine-grained PAT to this repo, then add a webhook using the same smee URL as Repo 3 (Module 05). Prefer Multibranch? Same as Repo 3 Module 06 — the Jenkinsfile skips deploy for PRs/feature branches.
+Extend the fine-grained PAT to the monorepo, then add a webhook using the same smee URL as Repo 3 (Module 05). Prefer Multibranch? Same as Repo 3 Module 06 — the Jenkinsfile skips deploy for PRs/feature branches. If Script Path is `04-cicd-poc/Jenkinsfile`, wrap pipeline work with `dir('04-cicd-poc')` or use a lab copy so Script Path stays `Jenkinsfile`.
 
 ## Step 4 – Optional credentials
 | When | Credential to add (Manage Jenkins → Credentials → Global) |
