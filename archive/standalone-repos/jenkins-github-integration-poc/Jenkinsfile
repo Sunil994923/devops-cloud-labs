@@ -1,0 +1,129 @@
+// =============================================================================
+// Jenkinsfile - the pipeline Jenkins runs on every push / pull request.
+//
+//   Checkout -> Setup Python -> Lint -> Unit Tests -> Build Image -> Deploy -> Verify
+//                                                                   (main only)
+// Works as:
+//   * a "Pipeline" job  (Pipeline script from SCM)            - docs/05
+//   * a "Multibranch Pipeline" job (branches + pull requests) - docs/06
+// =============================================================================
+
+// Branch name for both job types:
+//   Multibranch sets BRANCH_NAME ("main", "PR-3"); a plain Pipeline job sets GIT_BRANCH ("origin/main").
+def currentBranch() {
+    return env.BRANCH_NAME ?: (env.GIT_BRANCH ?: 'unknown').replaceFirst(/^origin\//, '')
+}
+
+// Deploy only from main - never from feature branches or pull requests.
+def isDeployable() {
+    return currentBranch() == 'main' && !env.CHANGE_ID
+}
+
+pipeline {
+    agent any                               // run on any available executor (controller or agent)
+
+    options {
+        skipDefaultCheckout()               // we check out explicitly in the first stage
+        timestamps()                        // timestamp every console line
+        timeout(time: 20, unit: 'MINUTES')  // kill hung builds
+        buildDiscarder(logRotator(numToKeepStr: '20'))   // keep the last 20 builds only
+        disableConcurrentBuilds()           // one build per branch at a time
+    }
+
+    environment {
+        APP_NAME  = 'jenkins-demo-app'
+        APP_PORT  = '5001'                  // host port of the deployed app
+        PIP_DISABLE_PIP_VERSION_CHECK = '1'
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                script {
+                    // checkout returns the git variables; copy them into env for later stages
+                    def scmVars = checkout scm      // the repo + revision that triggered this build
+                    env.GIT_BRANCH = scmVars.GIT_BRANCH ?: ''
+                    env.GIT_COMMIT = scmVars.GIT_COMMIT ?: ''
+                    env.GIT_SHORT = sh(script: 'git rev-parse --short HEAD', returnStdout: true).trim()
+                    env.IMAGE_TAG = "${env.BUILD_NUMBER}-${env.GIT_SHORT}"
+                }
+                sh 'git log -1 --pretty="Commit %h by %an: %s"'
+                echo "Branch: ${currentBranch()} | PR: ${env.CHANGE_ID ?: 'no'} | Image tag: ${env.IMAGE_TAG}"
+            }
+        }
+
+        stage('Setup Python') {
+            steps {
+                dir('app') {
+                    sh '''
+                        python3 -m venv .venv
+                        . .venv/bin/activate
+                        pip install -q -r requirements-dev.txt
+                        python --version
+                    '''
+                }
+            }
+        }
+
+        stage('Lint') {
+            steps {
+                dir('app') {
+                    sh '. .venv/bin/activate && flake8 --max-line-length 120 --exclude .venv .'
+                }
+            }
+        }
+
+        stage('Unit Tests') {
+            steps {
+                dir('app') {
+                    sh '. .venv/bin/activate && python -m pytest -v --junitxml=reports/junit.xml'
+                }
+            }
+            post {
+                always {
+                    junit 'app/reports/junit.xml'   // "Test Result" page + trend graph
+                }
+            }
+        }
+
+        stage('Build Image') {
+            steps {
+                sh """
+                    docker build \
+                      --build-arg APP_VERSION=${env.IMAGE_TAG} \
+                      --build-arg GIT_COMMIT=${env.GIT_SHORT} \
+                      --build-arg BUILD_NUMBER=${env.BUILD_NUMBER} \
+                      -t ${APP_NAME}:${env.IMAGE_TAG} -t ${APP_NAME}:latest app
+                """
+            }
+        }
+
+        stage('Deploy') {
+            when { expression { isDeployable() } }
+            steps {
+                sh "./scripts/deploy_local.sh ${APP_NAME}:${env.IMAGE_TAG}"
+            }
+        }
+
+        stage('Verify') {
+            when { expression { isDeployable() } }
+            steps {
+                sh "./scripts/health_check.sh http://host.docker.internal:${APP_PORT}/health"
+                sh "curl -s http://host.docker.internal:${APP_PORT}/"
+            }
+        }
+    }
+
+    post {
+        success {
+            echo "✅ ${currentBranch()} build #${env.BUILD_NUMBER} succeeded (image ${APP_NAME}:${env.IMAGE_TAG})"
+        }
+        failure {
+            echo "❌ ${currentBranch()} build #${env.BUILD_NUMBER} failed - open 'Console Output' and find the first red stage"
+        }
+        always {
+            // keep the workspace small; the .venv is rebuilt next time
+            cleanWs(deleteDirs: true, notFailBuild: true)
+        }
+    }
+}

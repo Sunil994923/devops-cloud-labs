@@ -1,0 +1,24 @@
+# Secrets / local settings
+.env
+*.env
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Jenkins backups made with scripts in docs/09
+*.tar.gz
+jenkins_home/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+reports/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
