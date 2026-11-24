@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cicd-demo-config
+  namespace: cicd-demo
+data:
+  APP_ENV: kubernetes

@@ -1,0 +1,345 @@
+// =============================================================================
+// End-to-End CI/CD pipeline
+//
+//  1 Checkout            5 Code Quality (parallel)   9  Deploy (docker | kubernetes)
+//  2 Install Dependencies 6 Docker Build              10 Health Check (+ smoke tests)
+//  3 Build               7 Docker Tag                11 Failure handling  (post blocks)
+//  4 Unit Tests          8 Push Image                12 Rollback           (automatic / manual)
+//
+// Runs on the Jenkins from repo "jenkins-github-integration-poc".
+// Credentials (Manage Jenkins -> Credentials), only needed for the matching options:
+//   github-pat            Username+token  - clone this private repo        (always)
+//   registry-credentials  Username+token  - push to Docker Hub             (REGISTRY != localhost)
+//   kubeconfig            Secret file     - deploy to Kubernetes           (DEPLOY_TARGET = kubernetes)
+// =============================================================================
+
+def currentBranch() {
+    return env.BRANCH_NAME ?: (env.GIT_BRANCH ?: 'unknown').replaceFirst(/^origin\//, '')
+}
+
+// Only main deploys; pull requests and feature branches stop after the image build.
+def isDeployable() {
+    return currentBranch() == 'main' && !env.CHANGE_ID
+}
+
+def isRollbackRun() {
+    return !(env.ROLLBACK_TO_TAG ?: '').trim().isEmpty()
+}
+
+// Stage 12 - rollback, called from the failure handlers of Deploy and Health Check.
+def rollback() {
+    echo "⚠️  Deployment of ${env.IMAGE_REPO}:${env.IMAGE_TAG} failed - starting automatic rollback (${env.DEPLOY_TARGET})"
+    env.ROLLED_BACK = 'attempted'
+    if (env.DEPLOY_TARGET == 'kubernetes') {
+        withCredentials([file(credentialsId: 'kubeconfig', variable: 'KUBECONFIG')]) {
+            if (sh(script: './scripts/rollback_k8s.sh', returnStatus: true) == 0) {
+                env.ROLLED_BACK = 'true'
+            }
+        }
+    } else {
+        def rc = sh(script: './scripts/rollback_docker.sh', returnStatus: true)
+        if (rc == 0) {
+            // verify the restored version (no version expectation: it's the previous one)
+            withEnv(['EXPECTED_VERSION=']) {
+                if (sh(script: "./scripts/health_check.sh ${env.DOCKER_APP_URL}", returnStatus: true) == 0) {
+                    env.ROLLED_BACK = 'true'
+                }
+            }
+        } else if (rc == 2) {
+            env.ROLLED_BACK = 'nothing-to-restore'
+        }
+    }
+    echo "Rollback result: ${env.ROLLED_BACK}"
+}
+
+pipeline {
+    agent any
+
+    parameters {
+        choice(name: 'DEPLOY_TARGET', choices: ['docker', 'kubernetes'],
+               description: 'docker = container on the local Docker host (:8000); kubernetes = local cluster (:30090)')
+        string(name: 'REGISTRY', defaultValue: 'localhost:5000',
+               description: 'localhost:5000 (local registry, no login) or docker.io/<your-dockerhub-user>')
+        booleanParam(name: 'SIMULATE_BAD_RELEASE', defaultValue: false,
+               description: 'Build an image whose /health fails -> watch the pipeline roll back')
+        string(name: 'ROLLBACK_TO_TAG', defaultValue: '',
+               description: 'Manual rollback: redeploy an existing tag from the registry and skip the build (e.g. 1.0.0-7-a1b2c3d)')
+    }
+
+    options {
+        skipDefaultCheckout()
+        timestamps()
+        timeout(time: 30, unit: 'MINUTES')
+        buildDiscarder(logRotator(numToKeepStr: '30'))
+        disableConcurrentBuilds()
+    }
+
+    environment {
+        IMAGE_NAME      = 'cicd-demo-app'
+        // `?:` defaults make the very first build (before Jenkins knows the parameters) work too
+        DEPLOY_TARGET   = "${params.DEPLOY_TARGET ?: 'docker'}"
+        REGISTRY        = "${params.REGISTRY ?: 'localhost:5000'}"
+        ROLLBACK_TO_TAG = "${params.ROLLBACK_TO_TAG ?: ''}"
+        IMAGE_REPO      = "${REGISTRY}/${IMAGE_NAME}"
+        DOCKER_APP_URL  = 'http://host.docker.internal:8000'
+        K8S_FORWARD_PORT = '18080'
+        PIP_DISABLE_PIP_VERSION_CHECK = '1'
+    }
+
+    stages {
+        // ---------------------------------------------------------------- 1
+        stage('Checkout') {
+            steps {
+                script {
+                    def scmVars = checkout scm
+                    env.GIT_BRANCH = scmVars.GIT_BRANCH ?: ''
+                    env.GIT_SHORT  = sh(script: 'git rev-parse --short HEAD', returnStdout: true).trim()
+                    env.APP_VERSION = readFile('VERSION').trim()
+                    // Immutable, traceable tag: <semver>-<build>-<commit>
+                    env.IMAGE_TAG = isRollbackRun() ? env.ROLLBACK_TO_TAG.trim()
+                                                    : "${env.APP_VERSION}-${env.BUILD_NUMBER}-${env.GIT_SHORT}"
+                    currentBuild.description = "${env.IMAGE_TAG} → ${env.DEPLOY_TARGET}" +
+                        (params.SIMULATE_BAD_RELEASE ? ' (bad release)' : '') + (isRollbackRun() ? ' (manual rollback)' : '')
+                }
+                sh 'git log -1 --pretty="Commit %h by %an: %s"'
+                echo "Branch ${currentBranch()} | target ${env.DEPLOY_TARGET} | registry ${env.REGISTRY} | tag ${env.IMAGE_TAG}"
+            }
+        }
+
+        // ---------------------------------------------------------------- 2
+        stage('Install Dependencies') {
+            when { not { expression { isRollbackRun() } } }
+            steps {
+                dir('app') {
+                    sh '''
+                        python3 -m venv .venv
+                        . .venv/bin/activate
+                        pip install -q -r requirements-dev.txt
+                        pip freeze > reports-pip-freeze.txt
+                    '''
+                }
+            }
+        }
+
+        // ---------------------------------------------------------------- 3
+        stage('Build') {
+            when { not { expression { isRollbackRun() } } }
+            steps {
+                dir('app') {
+                    sh '''
+                        . .venv/bin/activate
+                        python -m compileall -q app.py          # syntax check of the application
+                        mkdir -p dist
+                        tar czf "dist/cicd-demo-app-${IMAGE_TAG}.tar.gz" app.py requirements.txt
+                    '''
+                }
+                archiveArtifacts artifacts: 'app/dist/*.tar.gz', fingerprint: true
+            }
+        }
+
+        // ---------------------------------------------------------------- 4
+        stage('Unit Tests') {
+            when { not { expression { isRollbackRun() } } }
+            steps {
+                dir('app') {
+                    sh '''
+                        . .venv/bin/activate
+                        mkdir -p reports
+                        python -m pytest -v \
+                          --junitxml=reports/junit.xml \
+                          --cov --cov-report=term --cov-report=xml:reports/coverage.xml \
+                          --cov-fail-under=80
+                    '''
+                }
+            }
+            post {
+                always {
+                    junit allowEmptyResults: true, testResults: 'app/reports/junit.xml'
+                    recordCoverage(tools: [[parser: 'COBERTURA', pattern: 'app/reports/coverage.xml']],
+                                   sourceDirectories: [[path: 'app']])
+                }
+            }
+        }
+
+        // ---------------------------------------------------------------- 5
+        stage('Code Quality') {
+            when { not { expression { isRollbackRun() } } }
+            parallel {
+                stage('Lint (flake8)') {
+                    steps {
+                        dir('app') {
+                            sh '. .venv/bin/activate && mkdir -p reports && flake8 --output-file=reports/flake8.txt --tee .'
+                        }
+                    }
+                    post {
+                        always { recordIssues(enabledForFailure: true, tools: [flake8(pattern: 'app/reports/flake8.txt')]) }
+                    }
+                }
+                stage('Security (bandit)') {
+                    steps {
+                        dir('app') {
+                            // -ll: fail on MEDIUM and HIGH severity findings
+                            sh '. .venv/bin/activate && bandit -r . -x ./.venv,./tests -ll'
+                        }
+                    }
+                }
+                stage('Dockerfile (hadolint)') {
+                    steps {
+                        sh 'docker run --rm -i hadolint/hadolint:v2.12.0 < app/Dockerfile && echo "Dockerfile OK"'
+                    }
+                }
+                stage('K8s manifests (kubeconform)') {
+                    steps {
+                        // stdin is used because the workspace path doesn't exist on the Docker host
+                        sh 'for f in k8s/*.yaml; do echo "---"; cat "$f"; done | docker run --rm -i ghcr.io/yannh/kubeconform:v0.6.7 -strict -summary -'
+                    }
+                }
+            }
+        }
+
+        // ---------------------------------------------------------------- 6
+        stage('Docker Build') {
+            when { not { expression { isRollbackRun() } } }
+            steps {
+                sh """
+                    docker build \
+                      --build-arg APP_VERSION=${env.IMAGE_TAG} \
+                      --build-arg GIT_COMMIT=${env.GIT_SHORT} \
+                      --build-arg BUILD_NUMBER=${env.BUILD_NUMBER} \
+                      --build-arg APP_BROKEN=${params.SIMULATE_BAD_RELEASE ? 'true' : 'false'} \
+                      -t ${IMAGE_NAME}:${env.IMAGE_TAG} app
+                """
+            }
+        }
+
+        // ---------------------------------------------------------------- 7
+        stage('Docker Tag') {
+            when { allOf { not { expression { isRollbackRun() } }; expression { isDeployable() } } }
+            steps {
+                sh """
+                    docker tag ${IMAGE_NAME}:${env.IMAGE_TAG} ${IMAGE_REPO}:${env.IMAGE_TAG}
+                    docker tag ${IMAGE_NAME}:${env.IMAGE_TAG} ${IMAGE_REPO}:sha-${env.GIT_SHORT}
+                    docker tag ${IMAGE_NAME}:${env.IMAGE_TAG} ${IMAGE_REPO}:latest
+                    docker images ${IMAGE_REPO}
+                """
+            }
+        }
+
+        // ---------------------------------------------------------------- 8
+        stage('Push Image') {
+            when { allOf { not { expression { isRollbackRun() } }; expression { isDeployable() } } }
+            steps {
+                // Per-build Docker config dir: registry logins never persist in JENKINS_HOME
+                withEnv(["DOCKER_CONFIG=${env.WORKSPACE}/.docker"]) {
+                    script {
+                        def pushAll = {
+                            retry(2) {
+                                sh "docker push ${IMAGE_REPO}:${env.IMAGE_TAG}"
+                            }
+                            // A simulated bad release pushes ONLY its unique tag: the moving tags
+                            // (sha-<commit>, latest) must never point to a known-bad image.
+                            if (!params.SIMULATE_BAD_RELEASE) {
+                                sh "docker push ${IMAGE_REPO}:sha-${env.GIT_SHORT}"
+                                sh "docker push ${IMAGE_REPO}:latest"
+                            }
+                        }
+                        if (env.REGISTRY.startsWith('localhost')) {
+                            pushAll()
+                        } else {
+                            def registryHost = env.REGISTRY.tokenize('/')[0]
+                            withCredentials([usernamePassword(credentialsId: 'registry-credentials',
+                                                              usernameVariable: 'REG_USER', passwordVariable: 'REG_PASS')]) {
+                                sh 'echo "$REG_PASS" | docker login -u "$REG_USER" --password-stdin ' + registryHost
+                            }
+                            try {
+                                pushAll()
+                            } finally {
+                                sh "docker logout ${registryHost} || true"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // ---------------------------------------------------------------- 9
+        stage('Deploy') {
+            when { expression { isDeployable() } }
+            options { timeout(time: 5, unit: 'MINUTES') }
+            steps {
+                script {
+                    def image = "${env.IMAGE_REPO}:${env.IMAGE_TAG}"
+                    if (env.DEPLOY_TARGET == 'kubernetes') {
+                        withCredentials([file(credentialsId: 'kubeconfig', variable: 'KUBECONFIG')]) {
+                            sh "./scripts/deploy_k8s.sh ${image}"
+                        }
+                    } else {
+                        sh "./scripts/deploy_docker.sh ${image}"
+                    }
+                }
+            }
+            post {
+                failure { script { rollback() } }                         // stage 11 -> 12
+            }
+        }
+
+        // ---------------------------------------------------------------- 10
+        stage('Health Check') {
+            when { expression { isDeployable() } }
+            steps {
+                withEnv(["EXPECTED_VERSION=${env.IMAGE_TAG}"]) {
+                    script {
+                        if (env.DEPLOY_TARGET == 'kubernetes') {
+                            withCredentials([file(credentialsId: 'kubeconfig', variable: 'KUBECONFIG')]) {
+                                sh '''
+                                    kubectl port-forward -n cicd-demo svc/cicd-demo-app ${K8S_FORWARD_PORT}:80 > port-forward.log 2>&1 &
+                                    PF_PID=$!
+                                    sleep 3
+                                    ./scripts/health_check.sh http://localhost:${K8S_FORWARD_PORT}
+                                    rc=$?
+                                    kill $PF_PID || true
+                                    exit $rc
+                                '''
+                            }
+                        } else {
+                            sh "./scripts/health_check.sh ${env.DOCKER_APP_URL}"
+                        }
+                    }
+                }
+            }
+            post {
+                failure { script { rollback() } }                         // stage 11 -> 12
+            }
+        }
+    }
+
+    // -------------------------------------------------------------- 11
+    post {
+        success {
+            script {
+                if (isDeployable()) {
+                    echo "✅ Deployed ${env.IMAGE_REPO}:${env.IMAGE_TAG} to ${env.DEPLOY_TARGET} and verified it."
+                } else {
+                    echo "✅ ${currentBranch()}: build, tests and quality gates passed (no deployment for this branch/PR)."
+                }
+            }
+        }
+        failure {
+            script {
+                if (env.ROLLED_BACK == 'true') {
+                    echo "❌ Release ${env.IMAGE_TAG} FAILED verification and was ROLLED BACK. The previous version is serving traffic."
+                } else if (env.ROLLED_BACK) {
+                    echo "❌ Release ${env.IMAGE_TAG} failed and rollback status is '${env.ROLLED_BACK}' - manual action required!"
+                } else {
+                    echo "❌ Pipeline failed before deployment - the running application was NOT changed."
+                }
+                // Notification hook: replace with mail / Slack / Teams in a real team.
+            }
+        }
+        always {
+            archiveArtifacts artifacts: '.deploy/**, .deploy-k8s-failure.txt, port-forward.log',
+                             allowEmptyArchive: true
+            cleanWs(deleteDirs: true, notFailBuild: true)
+        }
+    }
+}
