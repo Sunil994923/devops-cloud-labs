@@ -1,0 +1,11 @@
+# Files excluded from the build context (smaller, faster, safer builds)
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+*.log
+.git
+Dockerfile*
+.dockerignore
