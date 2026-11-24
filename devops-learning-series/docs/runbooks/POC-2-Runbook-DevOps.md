@@ -9,7 +9,6 @@
 - **Companion guide:** [POC-2-Guide-DevOps.md](../guides/POC-2-Guide-DevOps.md) (theory, every file explained)
 - **Evidence:** Terminal windows and screenshots are real, captured on 2026-11-24. Hashes, IDs and times differ on your machine. Step 11 (Kubernetes) was not run on a live cluster
 
-- **PDF twin:** [POC-2-Runbook-DevOps.pdf](POC-2-Runbook-DevOps.pdf)
 
 ## Related documents
 

@@ -9,7 +9,6 @@
 - **Labs folder:** `C:\Sunil\devops-labs\` — copy a POC folder here to work; do **not** run `git init` inside this monorepo for the labs.
 - **Time:** POC 1 ≈ 5–6 h · POC 2 ≈ 7–9 h · POC 3 ≈ 5–7 h · POC 4 ≈ 5–6 h
 
-- **PDF twin:** [00-Start-Here.pdf](00-Start-Here.pdf)
 
 ## Related documents
 
@@ -65,7 +64,7 @@ New to the series? Open the consolidated walkthrough first: [00-Complete-Impleme
 | 3 Jenkins | [POC-3-Guide-Jenkins.md](guides/POC-3-Guide-Jenkins.md) | [POC-3-Runbook-Jenkins.md](runbooks/POC-3-Runbook-Jenkins.md) | [03-jenkins-poc](https://github.com/Sunil994923/devops-learning-series/tree/main/03-jenkins-poc) | Jenkins in Docker, Freestyle chain, local push hook (GitHub optional) |
 | 4 CI/CD | [POC-4-Guide-CICD.md](guides/POC-4-Guide-CICD.md) | [POC-4-Runbook-CICD.md](runbooks/POC-4-Runbook-CICD.md) | [04-cicd-poc](https://github.com/Sunil994923/devops-learning-series/tree/main/04-cicd-poc) | 12-stage pipeline, registry, health checks, auto + manual rollback |
 
-GitHub fallback for this index: [00-Start-Here.md](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/00-Start-Here.md). PDF viewers that block relative file links can open the files from the repo instead.
+GitHub fallback for this index: [00-Start-Here.md](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/00-Start-Here.md).
 
 
 # Prerequisites
@@ -80,11 +79,11 @@ GitHub fallback for this index: [00-Start-Here.md](https://github.com/Sunil99492
 
 ```
 devops-learning-series/
-├── docs/00-Start-Here.pdf          ← you are here
-├── docs/guides/POC-*-Guide-*.pdf
-├── docs/runbooks/POC-*-Runbook-*.pdf
+├── docs/00-Start-Here.md           ← you are here
+├── docs/guides/POC-*-Guide-*.md
+├── docs/runbooks/POC-*-Runbook-*.md
 ├── 01-docker-poc/ … 04-cicd-poc/   ← working code
-└── tools/pdf-generator/            ← rebuild the PDFs
+└── tools/pdf-generator/            ← export_md.py / optional PDF build
 ```
 
 

@@ -7,7 +7,7 @@ KICKER = "DEVOPS LEARNING SERIES · COMPLETE IMPLEMENTATION GUIDE"
 TITLE = "Complete implementation guide · from clone to CI/CD"
 SUBTITLE = ("One beginner-friendly walkthrough of the whole series: what each repository folder "
             "implements, exact local setup, the step sequence for every POC, how the pieces connect, "
-            "how to validate, and where every guide and runbook PDF lives.")
+            "how to validate, and where every guide and runbook lives.")
 META = [
     ("Repository", f"[{GH}]({GH}) (private monorepo)"),
     ("Who this is for", "Someone cloning for the first time who wants to reproduce every hands-on POC locally"),
@@ -30,8 +30,8 @@ RELATED = {
 
 BLOCKS = [
     H1("1. How to use this document"),
-    P("This PDF is the **single entry point** for reproducing the DevOps Learning Series. "
-      "The monorepo already contains four POC folders and eight deep-dive PDFs (four Guides + four Runbooks). "
+    P("This guide is the **single entry point** for reproducing the DevOps Learning Series. "
+      "The monorepo already contains four POC folders and eight deep-dive Markdown docs (four Guides + four Runbooks). "
       "Use this master guide for the big picture and the ordered checklist; open the linked Guide/Runbook "
       "when you need theory detail or screen-by-screen commands."),
     N(["Read **section 2** and install prerequisites once.",
@@ -79,7 +79,7 @@ mkdir -p /c/Sunil/devops-labs   # Git Bash
 # mkdir C:\\Sunil\\devops-labs   # PowerShell"""),
     P(f"Browse the code on GitHub: {alink('devops-learning-series', GH)}. "
       f"Root README: {alink('README.md', GH_BLOB + '/README.md')}."),
-    CHECK("You can open `docs/` and see this master PDF plus `guides/` and `runbooks/`."),
+    CHECK("You can open `docs/` and see this master guide plus `guides/` and `runbooks/`."),
 
     H1("4. How everything works together"),
     DIAG([("clone", "Monorepo\n(source of truth)", 0, 0, 1, 1, "store"),
@@ -91,13 +91,13 @@ mkdir -p /c/Sunil/devops-labs   # Git Bash
          [("clone", "lab"), ("lab", "d"), ("d", "v"), ("v", "j"), ("j", "c")],
          [], cols=6, rows=1, height=36,
          caption="Clone once → copy each POC to devops-labs → complete in order."),
-    B(["**Monorepo** = PDFs + validated code + PDF generator. Pull updates from GitHub here.",
+    B(["**Monorepo** = Markdown docs + validated code (+ optional `tools/pdf-generator`). Pull updates from GitHub here.",
        "**Lab copy** = where you `git init`, create bare remotes, and run deploys (avoids nesting remotes inside the monorepo).",
        "**POC 3 Jenkins** stays up and becomes the CI engine for **POC 4**.",
        "**Local Git server** (`../git-server/*.git` + post-receive hook) is the free local stand-in for GitHub webhooks."]),
 
-    H1("5. Document map (PDFs + Markdown modules)"),
-    P(f"Full hub on GitHub: {alink('docs/README.md', GH_BLOB + '/docs/README.md')} — lists every PDF and every "
+    H1("5. Document map (guides, runbooks, modules)"),
+    P(f"Full hub on GitHub: {alink('docs/README.md', GH_BLOB + '/docs/README.md')} — lists every guide, runbook, and every "
       f"Markdown module. Browse notes under {alink('docs/modules/', GH_TREE + '/docs/modules')} "
       "(same content as each POC’s `docs/` folder, gathered in one place)."),
     T(["POC", "Code folder", "Guide (theory)", "Runbook (do it)", "Markdown modules"],
@@ -122,7 +122,7 @@ mkdir -p /c/Sunil/devops-labs   # Git Bash
         alink(RUNBOOKS[4], f"runbooks/{RUNBOOKS[4]}"),
         alink("04-cicd/", f"{GH_TREE}/docs/modules/04-cicd")]],
       [0.12, 0.2, 0.24, 0.24, 0.2]),
-    P(f"Short PDF index: {alink(START_HERE, START_HERE)}. "
+    P(f"Short index: {alink(START_HERE, START_HERE)}. "
       f"Example — the POC 4 notes you saw in the archived repo "
       f"(`00-requirements.md` … `08-github-actions-and-secrets.md`) are here: "
       f"{alink('docs/modules/04-cicd/', GH_TREE + '/docs/modules/04-cicd')}."),
@@ -334,7 +334,7 @@ cd /c/Sunil/devops-labs/01-docker-poc/compose && docker compose down -v"""),
        f"Begin hands-on: {alink('POC 1 Runbook', 'runbooks/' + RUNBOOKS[1])} "
        f"(theory: {alink('POC 1 Guide', 'guides/' + GUIDES[1])})",
        f"Series README: {alink('README.md', GH_BLOB + '/README.md')}",
-       f"Rebuild PDFs later: {alink('tools/pdf-generator', GH_TREE + '/tools/pdf-generator')} → `python build_all.py`"]),
+       f"Regenerate Markdown docs: {alink('tools/pdf-generator', GH_TREE + '/tools/pdf-generator')} → `python export_md.py`"]),
     CHECK("You can clone the monorepo, copy POC folders to `devops-labs`, and complete POCs 1–4 "
-          "using only this PDF plus the linked Guides and Runbooks — no external course required."),
+          "using only this guide plus the linked Guides and Runbooks — no external course required."),
 ]

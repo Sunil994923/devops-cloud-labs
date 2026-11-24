@@ -37,8 +37,8 @@ bash scripts/ci.sh                   # full local CI gate
 
 | Document | Link |
 |----------|------|
-| Guide | [../docs/guides/POC-2-Guide-DevOps.md](../docs/guides/POC-2-Guide-DevOps.md) ([PDF](../docs/guides/POC-2-Guide-DevOps.pdf)) |
-| Runbook | [../docs/runbooks/POC-2-Runbook-DevOps.md](../docs/runbooks/POC-2-Runbook-DevOps.md) ([PDF](../docs/runbooks/POC-2-Runbook-DevOps.pdf)) |
+| Guide | [../docs/guides/POC-2-Guide-DevOps.md](../docs/guides/POC-2-Guide-DevOps.md) |
+| Runbook | [../docs/runbooks/POC-2-Runbook-DevOps.md](../docs/runbooks/POC-2-Runbook-DevOps.md) |
 
 ## Step-by-step
 

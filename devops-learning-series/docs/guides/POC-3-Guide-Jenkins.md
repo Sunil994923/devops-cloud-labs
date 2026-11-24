@@ -10,7 +10,6 @@
 - **Time:** About 5–7 hours
 - **Status:** Written 2026-11-24. The Jenkins image, the push-triggered pipeline and local branch builds were executed while writing; all Jenkinsfiles pass the Jenkins declarative linter. The agent and the GitHub part were not executed.
 
-- **PDF twin:** [POC-3-Guide-Jenkins.pdf](POC-3-Guide-Jenkins.pdf)
 
 ## Related documents
 

@@ -1,14 +1,26 @@
-"""Link-check READMEs and PDFs in the monorepo."""
+"""Link-check READMEs and required Markdown docs in the monorepo."""
 import re
 from pathlib import Path
 from urllib.parse import unquote
-from pypdf import PdfReader
 
-ROOT = Path(r"C:\Sunil\my_github\devops-learning-series")
+ROOT = Path(__file__).resolve().parents[1]
 GH = "https://github.com/Sunil994923/devops-learning-series"
 checked = []
 failed = []
 md_link = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
+
+REQUIRED_MD = [
+    "docs/00-Start-Here.md",
+    "docs/00-Complete-Implementation-Guide.md",
+    "docs/guides/POC-1-Guide-Docker.md",
+    "docs/guides/POC-2-Guide-DevOps.md",
+    "docs/guides/POC-3-Guide-Jenkins.md",
+    "docs/guides/POC-4-Guide-CICD.md",
+    "docs/runbooks/POC-1-Runbook-Docker.md",
+    "docs/runbooks/POC-2-Runbook-DevOps.md",
+    "docs/runbooks/POC-3-Runbook-Jenkins.md",
+    "docs/runbooks/POC-4-Runbook-CICD.md",
+]
 
 
 def main():
@@ -34,61 +46,20 @@ def main():
                 if not ok:
                     failed.append(("md link", f"{md.relative_to(ROOT)} -> {href}"))
 
-    for pdf in (ROOT / "docs").rglob("*.pdf"):
-        reader = PdfReader(str(pdf))
-        if not reader.outline:
-            failed.append(("no bookmarks", str(pdf.relative_to(ROOT))))
-        else:
-            checked.append(("bookmarks", pdf.name, True))
-        for page in reader.pages:
-            annots = page.get("/Annots")
-            if not annots:
-                continue
-            for annot in annots:
-                obj = annot.get_object()
-                a = obj.get("/A")
-                if not a:
-                    continue
-                uri = a.get("/URI")
-                if not uri:
-                    continue
-                uri = str(uri)
-                if uri.startswith("http"):
-                    checked.append(("pdf-http", uri, True))
-                    if uri.startswith(GH + "/blob/main/") or uri.startswith(GH + "/tree/main/"):
-                        rel = unquote(uri.split("/main/", 1)[1].split("#")[0])
-                        ok = (ROOT / rel).exists()
-                        checked.append(("pdf-gh", rel, ok))
-                        if not ok:
-                            failed.append(("pdf gh missing", f"{pdf.name}: {rel}"))
-                elif uri.startswith("file:"):
-                    rel = uri[5:]
-                    target = (pdf.parent / rel).resolve()
-                    ok = target.exists()
-                    checked.append(("pdf-file", rel, ok))
-                    if not ok:
-                        failed.append(("pdf file missing", f"{pdf.name}: {rel}"))
-                elif uri.startswith("#"):
-                    checked.append(("pdf-internal", uri, True))
-
     print(f"Checked: {len(checked)}")
     print(f"Failures: {len(failed)}")
     for kind, detail in failed[:50]:
         print(f" FAIL {kind}: {detail}")
-    req = [
-        "docs/00-Start-Here.pdf",
-        "docs/guides/POC-1-Guide-Docker.pdf",
-        "docs/guides/POC-2-Guide-DevOps.pdf",
-        "docs/guides/POC-3-Guide-Jenkins.pdf",
-        "docs/guides/POC-4-Guide-CICD.pdf",
-        "docs/runbooks/POC-1-Runbook-Docker.pdf",
-        "docs/runbooks/POC-2-Runbook-DevOps.pdf",
-        "docs/runbooks/POC-3-Runbook-Jenkins.pdf",
-        "docs/runbooks/POC-4-Runbook-CICD.pdf",
-    ]
-    for r in req:
+    for r in REQUIRED_MD:
         p = ROOT / r
         print(("OK" if p.exists() else "MISS"), r, p.stat().st_size if p.exists() else "")
+        if not p.exists():
+            failed.append(("missing required md", r))
+    leftover = list((ROOT / "docs").rglob("*.pdf"))
+    if leftover:
+        for p in leftover:
+            failed.append(("pdf still present", str(p.relative_to(ROOT))))
+            print(" FAIL pdf still present:", p.relative_to(ROOT))
     return 0 if not failed else 1
 
 

@@ -1,6 +1,6 @@
 # Complete implementation guide · from clone to CI/CD
 
-> One beginner-friendly walkthrough of the whole series: what each repository folder implements, exact local setup, the step sequence for every POC, how the pieces connect, how to validate, and where every guide and runbook PDF lives.
+> One beginner-friendly walkthrough of the whole series: what each repository folder implements, exact local setup, the step sequence for every POC, how the pieces connect, how to validate, and where every guide and runbook lives.
 
 **Series:** DEVOPS LEARNING SERIES · COMPLETE IMPLEMENTATION GUIDE
 
@@ -10,7 +10,6 @@
 - **Companion index:** [00-Start-Here.md](00-Start-Here.md) — short learning-path map
 - **Cost / mode:** Fully local · free tools · no cloud required for the default path
 
-- **PDF twin:** [00-Complete-Implementation-Guide.pdf](00-Complete-Implementation-Guide.pdf)
 
 ## Related documents
 
@@ -27,7 +26,7 @@
   - [2.2 Ports you will use](#22-ports-you-will-use)
 - [3. Clone the monorepo and prepare lab folders](#3-clone-the-monorepo-and-prepare-lab-folders)
 - [4. How everything works together](#4-how-everything-works-together)
-- [5. Document map (PDFs + Markdown modules)](#5-document-map-pdfs-markdown-modules)
+- [5. Document map (guides, runbooks, modules)](#5-document-map-guides-runbooks-modules)
 - [6. POC 1 · Docker — what was implemented](#6-poc-1-docker-what-was-implemented)
   - [6.1 Purpose](#61-purpose)
   - [6.2 What you build](#62-what-you-build)
@@ -60,7 +59,7 @@
 
 # 1. How to use this document
 
-This PDF is the **single entry point** for reproducing the DevOps Learning Series. The monorepo already contains four POC folders and eight deep-dive PDFs (four Guides + four Runbooks). Use this master guide for the big picture and the ordered checklist; open the linked Guide/Runbook when you need theory detail or screen-by-screen commands.
+This guide is the **single entry point** for reproducing the DevOps Learning Series. The monorepo already contains four POC folders and eight deep-dive Markdown docs (four Guides + four Runbooks). Use this master guide for the big picture and the ordered checklist; open the linked Guide/Runbook when you need theory detail or screen-by-screen commands.
 
 1. Read **section 2** and install prerequisites once.
 2. Clone the monorepo (section 3), then **copy** each POC into `C:\Sunil\devops-labs` before working.
@@ -119,7 +118,7 @@ mkdir -p /c/Sunil/devops-labs   # Git Bash
 
 Browse the code on GitHub: [devops-learning-series](https://github.com/Sunil994923/devops-learning-series). Root README: [README.md](https://github.com/Sunil994923/devops-learning-series/blob/main/README.md).
 
-> **CHECK:** You can open `docs/` and see this master PDF plus `guides/` and `runbooks/`.
+> **CHECK:** You can open `docs/` and see this master guide plus `guides/` and `runbooks/`.
 
 
 # 4. How everything works together
@@ -141,15 +140,15 @@ Edges:
 ```
 *Clone once → copy each POC to devops-labs → complete in order.*
 
-- **Monorepo** = PDFs + validated code + PDF generator. Pull updates from GitHub here.
+- **Monorepo** = Markdown docs + validated code (+ optional `tools/pdf-generator`). Pull updates from GitHub here.
 - **Lab copy** = where you `git init`, create bare remotes, and run deploys (avoids nesting remotes inside the monorepo).
 - **POC 3 Jenkins** stays up and becomes the CI engine for **POC 4**.
 - **Local Git server** (`../git-server/*.git` + post-receive hook) is the free local stand-in for GitHub webhooks.
 
 
-# 5. Document map (PDFs + Markdown modules)
+# 5. Document map (guides, runbooks, modules)
 
-Full hub on GitHub: [docs/README.md](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/README.md) — lists every PDF and every Markdown module. Browse notes under [docs/modules/](https://github.com/Sunil994923/devops-learning-series/tree/main/docs/modules) (same content as each POC’s `docs/` folder, gathered in one place).
+Full hub on GitHub: [docs/README.md](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/README.md) — lists every guide, runbook, and Markdown module. Browse notes under [docs/modules/](https://github.com/Sunil994923/devops-learning-series/tree/main/docs/modules) (same content as each POC’s `docs/` folder, gathered in one place).
 
 | POC | Code folder | Guide (theory) | Runbook (do it) | Markdown modules |
 | --- | --- | --- | --- | --- |
@@ -158,7 +157,7 @@ Full hub on GitHub: [docs/README.md](https://github.com/Sunil994923/devops-learn
 | 3 Jenkins | [03-jenkins-poc](https://github.com/Sunil994923/devops-learning-series/tree/main/03-jenkins-poc) | [POC-3-Guide-Jenkins.md](guides/POC-3-Guide-Jenkins.md) | [POC-3-Runbook-Jenkins.md](runbooks/POC-3-Runbook-Jenkins.md) | [03-jenkins/](https://github.com/Sunil994923/devops-learning-series/tree/main/docs/modules/03-jenkins) |
 | 4 CI/CD | [04-cicd-poc](https://github.com/Sunil994923/devops-learning-series/tree/main/04-cicd-poc) | [POC-4-Guide-CICD.md](guides/POC-4-Guide-CICD.md) | [POC-4-Runbook-CICD.md](runbooks/POC-4-Runbook-CICD.md) | [04-cicd/](https://github.com/Sunil994923/devops-learning-series/tree/main/docs/modules/04-cicd) |
 
-Short PDF index: [00-Start-Here.md](00-Start-Here.md). Example — the POC 4 notes you saw in the archived repo (`00-requirements.md` … `08-github-actions-and-secrets.md`) are here: [docs/modules/04-cicd/](https://github.com/Sunil994923/devops-learning-series/tree/main/docs/modules/04-cicd).
+Short index: [00-Start-Here.md](00-Start-Here.md). Example — the POC 4 notes you saw in the archived repo (`00-requirements.md` … `08-github-actions-and-secrets.md`) are here: [docs/modules/04-cicd/](https://github.com/Sunil994923/devops-learning-series/tree/main/docs/modules/04-cicd).
 
 
 # 6. POC 1 · Docker — what was implemented
@@ -432,6 +431,6 @@ cd /c/Sunil/devops-labs/01-docker-poc/compose && docker compose down -v
 - Short map: [00-Start-Here.md](00-Start-Here.md)
 - Begin hands-on: [POC 1 Runbook](runbooks/POC-1-Runbook-Docker.md) (theory: [POC 1 Guide](guides/POC-1-Guide-Docker.md))
 - Series README: [README.md](https://github.com/Sunil994923/devops-learning-series/blob/main/README.md)
-- Rebuild PDFs later: [tools/pdf-generator](https://github.com/Sunil994923/devops-learning-series/tree/main/tools/pdf-generator) → `python build_all.py`
+- Regenerate Markdown docs: [tools/pdf-generator](https://github.com/Sunil994923/devops-learning-series/tree/main/tools/pdf-generator) → `python export_md.py`
 
-> **CHECK:** You can clone the monorepo, copy POC folders to `devops-labs`, and complete POCs 1–4 using only this PDF plus the linked Guides and Runbooks — no external course required.
+> **CHECK:** You can clone the monorepo, copy POC folders to `devops-labs`, and complete POCs 1–4 using only this guide plus the linked Guides and Runbooks — no external course required.

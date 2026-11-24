@@ -10,7 +10,7 @@
 
 ---
 
-## 0. Freestyle job chain (Part A — matches the guide PDF)
+## 0. Freestyle job chain (Part A — matches the guide)
 
 Shell scripts live in [`freestyle-jobs/`](../../../03-jenkins-poc/freestyle-jobs) — copy each into **Execute shell**:
 
@@ -23,7 +23,7 @@ Shell scripts live in [`freestyle-jobs/`](../../../03-jenkins-poc/freestyle-jobs
 | `05-BuildImage` | `05-build-image.sh` | Trigger `06-DeployAndVerify` |
 | `06-DeployAndVerify` | `06-deploy-and-verify.sh` | App on `:5001` |
 
-Job **01** only: **Source Code Management** → Git → `file:///git/jenkins-poc.git`, **Build Triggers** → Poll SCM with **empty** schedule. Create the bare repo with `bash scripts/create-local-repo.sh jenkins-poc` (see README Part A). Exact UI fields and screenshots: guide + runbook PDFs in `docs/`.
+Job **01** only: **Source Code Management** → Git → `file:///git/jenkins-poc.git`, **Build Triggers** → Poll SCM with **empty** schedule. Create the bare repo with `bash scripts/create-local-repo.sh jenkins-poc` (see README Part A). Exact UI fields and screenshots: guide + runbook in `docs/`.
 
 ---
 

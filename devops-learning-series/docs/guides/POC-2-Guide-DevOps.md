@@ -10,7 +10,6 @@
 - **Time:** About 7–9 hours across several sessions
 - **Status:** Written 2026-11-24. Sections 6.1–6.6 were executed while writing this guide. The Kubernetes manifests were validated with kustomize and kubeconform; section 6.7 was not run on a live cluster.
 
-- **PDF twin:** [POC-2-Guide-DevOps.pdf](POC-2-Guide-DevOps.pdf)
 
 ## Related documents
 

@@ -46,8 +46,8 @@ Read the **guide** first for concepts, then execute commands from the **runbook*
 
 | Document | Link |
 |----------|------|
-| Guide | [../docs/guides/POC-1-Guide-Docker.md](../docs/guides/POC-1-Guide-Docker.md) ([PDF](../docs/guides/POC-1-Guide-Docker.pdf)) |
-| Runbook | [../docs/runbooks/POC-1-Runbook-Docker.md](../docs/runbooks/POC-1-Runbook-Docker.md) ([PDF](../docs/runbooks/POC-1-Runbook-Docker.pdf)) |
+| Guide | [../docs/guides/POC-1-Guide-Docker.md](../docs/guides/POC-1-Guide-Docker.md) |
+| Runbook | [../docs/runbooks/POC-1-Runbook-Docker.md](../docs/runbooks/POC-1-Runbook-Docker.md) |
 
 ## Step-by-step
 

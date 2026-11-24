@@ -4,34 +4,34 @@ Everything you need to learn and reproduce the series lives in this `docs/` tree
 
 **Monorepo:** [Sunil994923/devops-learning-series](https://github.com/Sunil994923/devops-learning-series)
 
-Guides and runbooks are available as **Markdown (preferred on GitHub)** and **PDF twins** (same basename).
+Guides and runbooks are Markdown (readable on GitHub). Screenshots for runbooks live under `tools/pdf-generator/captures/` and are linked from the runbook pages.
 
 ---
 
 ## 1. Start here
 
-| Document | Markdown | PDF |
-|----------|----------|-----|
-| **Complete Implementation Guide** | [00-Complete-Implementation-Guide.md](00-Complete-Implementation-Guide.md) | [PDF](00-Complete-Implementation-Guide.pdf) |
-| Short index | [00-Start-Here.md](00-Start-Here.md) | [PDF](00-Start-Here.pdf) |
+| Document | Link |
+|----------|------|
+| **Complete Implementation Guide** | [00-Complete-Implementation-Guide.md](00-Complete-Implementation-Guide.md) |
+| Short index | [00-Start-Here.md](00-Start-Here.md) |
 
 ### Guides (theory + every file explained)
 
-| POC | Markdown | PDF |
-|-----|----------|-----|
-| 1 Docker | [guides/POC-1-Guide-Docker.md](guides/POC-1-Guide-Docker.md) | [PDF](guides/POC-1-Guide-Docker.pdf) |
-| 2 DevOps | [guides/POC-2-Guide-DevOps.md](guides/POC-2-Guide-DevOps.md) | [PDF](guides/POC-2-Guide-DevOps.pdf) |
-| 3 Jenkins | [guides/POC-3-Guide-Jenkins.md](guides/POC-3-Guide-Jenkins.md) | [PDF](guides/POC-3-Guide-Jenkins.pdf) |
-| 4 CI/CD | [guides/POC-4-Guide-CICD.md](guides/POC-4-Guide-CICD.md) | [PDF](guides/POC-4-Guide-CICD.pdf) |
+| POC | Guide |
+|-----|-------|
+| 1 Docker | [guides/POC-1-Guide-Docker.md](guides/POC-1-Guide-Docker.md) |
+| 2 DevOps | [guides/POC-2-Guide-DevOps.md](guides/POC-2-Guide-DevOps.md) |
+| 3 Jenkins | [guides/POC-3-Guide-Jenkins.md](guides/POC-3-Guide-Jenkins.md) |
+| 4 CI/CD | [guides/POC-4-Guide-CICD.md](guides/POC-4-Guide-CICD.md) |
 
 ### Runbooks (step-by-step execution)
 
-| POC | Markdown | PDF |
-|-----|----------|-----|
-| 1 Docker | [runbooks/POC-1-Runbook-Docker.md](runbooks/POC-1-Runbook-Docker.md) | [PDF](runbooks/POC-1-Runbook-Docker.pdf) |
-| 2 DevOps | [runbooks/POC-2-Runbook-DevOps.md](runbooks/POC-2-Runbook-DevOps.md) | [PDF](runbooks/POC-2-Runbook-DevOps.pdf) |
-| 3 Jenkins | [runbooks/POC-3-Runbook-Jenkins.md](runbooks/POC-3-Runbook-Jenkins.md) | [PDF](runbooks/POC-3-Runbook-Jenkins.pdf) |
-| 4 CI/CD | [runbooks/POC-4-Runbook-CICD.md](runbooks/POC-4-Runbook-CICD.md) | [PDF](runbooks/POC-4-Runbook-CICD.pdf) |
+| POC | Runbook |
+|-----|---------|
+| 1 Docker | [runbooks/POC-1-Runbook-Docker.md](runbooks/POC-1-Runbook-Docker.md) |
+| 2 DevOps | [runbooks/POC-2-Runbook-DevOps.md](runbooks/POC-2-Runbook-DevOps.md) |
+| 3 Jenkins | [runbooks/POC-3-Runbook-Jenkins.md](runbooks/POC-3-Runbook-Jenkins.md) |
+| 4 CI/CD | [runbooks/POC-4-Runbook-CICD.md](runbooks/POC-4-Runbook-CICD.md) |
 
 ---
 
@@ -115,8 +115,8 @@ They are mirrored here under `docs/modules/` for easy browsing, and still kept n
 ## 4. Suggested reading order
 
 1. [00-Complete-Implementation-Guide.md](00-Complete-Implementation-Guide.md)  
-2. For each POC 1→4: **Guide (.md)** → module notes → **Runbook (.md)** → run the lab  
+2. For each POC 1→4: **Guide** → module notes → **Runbook** → run the lab  
 3. Keep [03-jenkins-poc](../03-jenkins-poc/) Jenkins up while doing POC 4  
 
 Regenerate Markdown from sources: `python tools/pdf-generator/export_md.py`  
-Regenerate PDFs: `python tools/pdf-generator/build_all.py`
+(Optional PDF rebuild stays in `tools/pdf-generator/` if you ever need offline PDFs again.)

@@ -10,8 +10,8 @@ Four hands-on proof-of-concepts in one monorepo: Docker → DevOps practices →
 ## Start here
 
 1. **Documentation hub:** [docs/README.md](docs/README.md) — Markdown guides/runbooks **and** every module from all four POCs.  
-2. **Beginners — consolidated how-to:** [docs/00-Complete-Implementation-Guide.md](docs/00-Complete-Implementation-Guide.md) ([PDF](docs/00-Complete-Implementation-Guide.pdf))  
-3. Optional short map: [docs/00-Start-Here.md](docs/00-Start-Here.md) ([PDF](docs/00-Start-Here.pdf)).  
+2. **Beginners — consolidated how-to:** [docs/00-Complete-Implementation-Guide.md](docs/00-Complete-Implementation-Guide.md)  
+3. Optional short map: [docs/00-Start-Here.md](docs/00-Start-Here.md).  
 4. Work through POCs **1 → 4** in order (POC 4 needs Jenkins from POC 3).
 
 ## Learning path
@@ -23,12 +23,12 @@ Four hands-on proof-of-concepts in one monorepo: Docker → DevOps practices →
 | 3 | [03-jenkins-poc](03-jenkins-poc/README.md) | Jenkins, local Git server, Freestyle chain (GitHub optional Part B) | [POC-3-Guide-Jenkins.md](docs/guides/POC-3-Guide-Jenkins.md) | [POC-3-Runbook-Jenkins.md](docs/runbooks/POC-3-Runbook-Jenkins.md) |
 | 4 | [04-cicd-poc](04-cicd-poc/README.md) | 12-stage pipeline on Jenkins from POC 3 | [POC-4-Guide-CICD.md](docs/guides/POC-4-Guide-CICD.md) | [POC-4-Runbook-CICD.md](docs/runbooks/POC-4-Runbook-CICD.md) |
 
-Markdown and PDF twins share the same basename under `docs/`. Regenerate with [tools/pdf-generator](tools/pdf-generator/) (`export_md.py` / `build_all.py`).
+Guides and runbooks are Markdown under `docs/`. Regenerate with [tools/pdf-generator/export_md.py](tools/pdf-generator/export_md.py).
 
 ## Quick start
 
 ```powershell
-# 1) Clone the monorepo (read-only reference + PDFs)
+# 1) Clone the monorepo (read-only reference + docs)
 git clone https://github.com/Sunil994923/devops-learning-series.git
 cd devops-learning-series
 
@@ -63,10 +63,10 @@ devops-learning-series/
 ├── 01-docker-poc/ … 04-cicd-poc/   # Code + docs/ next to each POC
 ├── docs/
 │   ├── README.md                   ← documentation hub
-│   ├── 00-Complete-Implementation-Guide.md (+ .pdf)
-│   ├── 00-Start-Here.md (+ .pdf)
-│   ├── guides/                     # POC-N-Guide-*.md (+ .pdf)
-│   ├── runbooks/                   # POC-N-Runbook-*.md (+ .pdf)
+│   ├── 00-Complete-Implementation-Guide.md
+│   ├── 00-Start-Here.md
+│   ├── guides/                     # POC-N-Guide-*.md
+│   ├── runbooks/                   # POC-N-Runbook-*.md
 │   └── modules/                    # All Markdown notes from all 4 POCs
 │       ├── 01-docker/
 │       ├── 02-devops/

@@ -10,7 +10,6 @@
 - **Code:** [03-jenkins-poc](https://github.com/Sunil994923/devops-learning-series/tree/main/03-jenkins-poc)
 - **Evidence:** Terminal captures and Jenkins screenshots from 2026-11-24. IDs and times differ on your machine.
 
-- **PDF twin:** [POC-3-Runbook-Jenkins.pdf](POC-3-Runbook-Jenkins.pdf)
 
 ## Related documents
 

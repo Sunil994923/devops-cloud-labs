@@ -51,8 +51,8 @@ Follow [docs/04-github-credentials.md](docs/04-github-credentials.md), [docs/05-
 
 | Document | Link |
 |----------|------|
-| Guide | [../docs/guides/POC-3-Guide-Jenkins.md](../docs/guides/POC-3-Guide-Jenkins.md) ([PDF](../docs/guides/POC-3-Guide-Jenkins.pdf)) |
-| Runbook | [../docs/runbooks/POC-3-Runbook-Jenkins.md](../docs/runbooks/POC-3-Runbook-Jenkins.md) ([PDF](../docs/runbooks/POC-3-Runbook-Jenkins.pdf)) |
+| Guide | [../docs/guides/POC-3-Guide-Jenkins.md](../docs/guides/POC-3-Guide-Jenkins.md) |
+| Runbook | [../docs/runbooks/POC-3-Runbook-Jenkins.md](../docs/runbooks/POC-3-Runbook-Jenkins.md) |
 
 ## Step-by-step
 

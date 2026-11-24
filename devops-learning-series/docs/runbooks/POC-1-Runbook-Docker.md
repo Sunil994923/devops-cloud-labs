@@ -9,7 +9,6 @@
 - **Companion guide:** [POC-1-Guide-Docker.md](../guides/POC-1-Guide-Docker.md) (theory, every file explained)
 - **Evidence:** Every terminal window below is real output captured on 2026-11-24 (Docker 29.9.3). IDs, hashes and times will differ on your machine
 
-- **PDF twin:** [POC-1-Runbook-Docker.pdf](POC-1-Runbook-Docker.pdf)
 
 ## Related documents
 
@@ -148,7 +147,7 @@ ID=alpine
 
 # Step 3 · Create the project
 
-- Create the folder and copy the project files. Either type them from the companion guide (section 5) or copy the validated copy that comes with these PDFs:
+- Create the folder and copy the project files. Either type them from the companion guide (section 5) or copy the validated copy from this monorepo:
 
 ```
 mkdir -p /c/Sunil/devops-labs

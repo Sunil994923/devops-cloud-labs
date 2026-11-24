@@ -226,7 +226,6 @@ def build_one(key: str) -> Path:
             toc.append(f"  - [{title}](#{anchor})")
     toc.append("")
 
-    twin = path.with_suffix(".pdf").name
     header = [
         f"# {m.TITLE}",
         "",
@@ -237,8 +236,6 @@ def build_one(key: str) -> Path:
     ]
     for k, v in m.META:
         header.append(f"- **{k}:** {fix_md_links_in_text(v)}")
-    header.append("")
-    header.append(f"- **PDF twin:** [{twin}]({twin})")
     header.append("")
 
     body_related = related_md(
@@ -256,11 +253,8 @@ def build_one(key: str) -> Path:
         )
 
     text = "\n".join(header) + "\n" + body_related + "\n" + "\n".join(toc) + "\n" + md_body
-    # Final pass: any remaining .pdf links in markdown
+    # Final pass: any remaining .pdf links in markdown → .md
     text = fix_md_links_in_text(text)
-    # But keep the "PDF twin" link as .pdf
-    twin = path.with_suffix(".pdf").name
-    text = text.replace(f"]({twin.replace('.pdf', '.md')})", f"]({twin})", 1)
 
     path.write_text(text, encoding="utf-8")
     return path

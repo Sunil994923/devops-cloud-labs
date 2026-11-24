@@ -10,7 +10,6 @@
 - **Time:** About 5–6 hours (theory 1.5 h, build 1.5 h, exercises 2–3 h)
 - **Status:** Written 2026-11-24. Every file in this guide was built and run on Docker 29.9 / Python 3.12 images
 
-- **PDF twin:** [POC-1-Guide-Docker.pdf](POC-1-Guide-Docker.pdf)
 
 ## Related documents
 

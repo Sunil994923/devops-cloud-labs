@@ -79,11 +79,11 @@ BLOCKS = [
 
     H1("Monorepo layout"),
     CODE("""devops-learning-series/
-├── docs/00-Start-Here.pdf          ← you are here
-├── docs/guides/POC-*-Guide-*.pdf
-├── docs/runbooks/POC-*-Runbook-*.pdf
+├── docs/00-Start-Here.md           ← you are here
+├── docs/guides/POC-*-Guide-*.md
+├── docs/runbooks/POC-*-Runbook-*.md
 ├── 01-docker-poc/ … 04-cicd-poc/   ← working code
-└── tools/pdf-generator/            ← rebuild the PDFs"""),
+└── tools/pdf-generator/            ← export_md.py / optional PDF build"""),
 
     H1("Optional: Jenkins Script Path in this monorepo"),
     P("The learning path copies each POC to `devops-labs` so Script Path stays `Jenkinsfile`. "

@@ -10,7 +10,6 @@
 - **Code:** [04-cicd-poc](https://github.com/Sunil994923/devops-learning-series/tree/main/04-cicd-poc)
 - **Depends on:** POC 3 Jenkins compose stack — this repo does **not** ship its own Jenkins
 
-- **PDF twin:** [POC-4-Runbook-CICD.pdf](POC-4-Runbook-CICD.pdf)
 
 ## Related documents
 

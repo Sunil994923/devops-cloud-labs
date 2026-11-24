@@ -10,7 +10,6 @@
 - **Time:** About 5–6 hours
 - **Status:** Written 2026-11-24. The Docker-target pipeline was executed end to end while writing: push-triggered release, simulated bad release with automatic rollback, manual rollback by tag. The Kubernetes target was validated only with kubeconform.
 
-- **PDF twin:** [POC-4-Guide-CICD.pdf](POC-4-Guide-CICD.pdf)
 
 ## Related documents
 

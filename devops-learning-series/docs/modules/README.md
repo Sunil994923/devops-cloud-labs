@@ -9,4 +9,4 @@ All learning notes from the four original POC repositories, kept in one place fo
 | [03-jenkins/](03-jenkins/) | Jenkins | [../../03-jenkins-poc/docs/](../../03-jenkins-poc/docs/) |
 | [04-cicd/](04-cicd/) | End-to-end CI/CD | [../../04-cicd-poc/docs/](../../04-cicd-poc/docs/) |
 
-Full index (PDFs + modules): [../README.md](../README.md)
+Full index (guides + modules): [../README.md](../README.md)
