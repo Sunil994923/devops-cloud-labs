@@ -41,7 +41,7 @@ This repo is the release pipeline. It does **not** ship its own Jenkins. Start (
 | Document | Location | Purpose |
 |---|---|---|
 | Guide PDF | [`docs/POC-4-End-to-End-CICD-Pipeline.pdf`](docs/POC-4-End-to-End-CICD-Pipeline.pdf) | All 12 stages, rollback demos, interview questions (~28 pages) |
-| Runbook PDF | `docs/Runbook-POC-4-CICD-Pipeline-HandsOn.pdf` (added after runbook capture) | Push, bad release, auto + manual rollback with real output |
+| Runbook PDF | [`docs/Runbook-POC-4-CICD-Pipeline-HandsOn.pdf`](docs/Runbook-POC-4-CICD-Pipeline-HandsOn.pdf) | End-to-end: registry → Pipeline job → push release → auto + manual rollback (~6 pages) |
 | Local source of truth | `C:\Sunil\devops-poc-guides\` | Generator + `reference-solution\04-cicd-poc` |
 
 Modules: [`docs/00-requirements.md`](docs/00-requirements.md) … [`docs/08-github-actions-and-secrets.md`](docs/08-github-actions-and-secrets.md).
