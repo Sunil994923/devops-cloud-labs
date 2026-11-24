@@ -28,20 +28,21 @@ def isRollbackRun() {
 
 // Stage 12 - rollback, called from the failure handlers of Deploy and Health Check.
 def rollback() {
-    echo "⚠️  Deployment of ${env.IMAGE_REPO}:${env.IMAGE_TAG} failed - starting automatic rollback (${env.DEPLOY_TARGET})"
+    echo "[WARNING] Deployment of ${env.IMAGE_REPO}:${env.IMAGE_TAG} failed"
+    echo "[WARNING] Starting automatic rollback (${env.DEPLOY_TARGET})"
     env.ROLLED_BACK = 'attempted'
     if (env.DEPLOY_TARGET == 'kubernetes') {
         withCredentials([file(credentialsId: 'kubeconfig', variable: 'KUBECONFIG')]) {
-            if (sh(script: './scripts/rollback_k8s.sh', returnStatus: true) == 0) {
+            if (sh(script: 'bash scripts/rollback_k8s.sh', returnStatus: true) == 0) {
                 env.ROLLED_BACK = 'true'
             }
         }
     } else {
-        def rc = sh(script: './scripts/rollback_docker.sh', returnStatus: true)
+        def rc = sh(script: 'bash scripts/rollback_docker.sh', returnStatus: true)
         if (rc == 0) {
             // verify the restored version (no version expectation: it's the previous one)
             withEnv(['EXPECTED_VERSION=']) {
-                if (sh(script: "./scripts/health_check.sh ${env.DOCKER_APP_URL}", returnStatus: true) == 0) {
+                if (sh(script: "bash scripts/health_check.sh ${env.DOCKER_APP_URL}", returnStatus: true) == 0) {
                     env.ROLLED_BACK = 'true'
                 }
             }
@@ -57,13 +58,18 @@ pipeline {
 
     parameters {
         choice(name: 'DEPLOY_TARGET', choices: ['docker', 'kubernetes'],
-               description: 'docker = container on the local Docker host (:8000); kubernetes = local cluster (:30090)')
+               description: 'docker = local Docker host (:8000); kubernetes = local cluster (:30090)')
         string(name: 'REGISTRY', defaultValue: 'localhost:5000',
                description: 'localhost:5000 (local registry, no login) or docker.io/<your-dockerhub-user>')
         booleanParam(name: 'SIMULATE_BAD_RELEASE', defaultValue: false,
                description: 'Build an image whose /health fails -> watch the pipeline roll back')
         string(name: 'ROLLBACK_TO_TAG', defaultValue: '',
-               description: 'Manual rollback: redeploy an existing tag from the registry and skip the build (e.g. 1.0.0-7-a1b2c3d)')
+               description: 'Manual rollback: redeploy an existing tag, skip the build (e.g. 1.0.0-7-a1b2c3d)')
+    }
+
+    triggers {
+        pollSCM('')      // poll only when the local post-receive hook notifies Jenkins
+        githubPush()     // GitHub mode: webhook -> /github-webhook/
     }
 
     options {
@@ -98,11 +104,13 @@ pipeline {
                     // Immutable, traceable tag: <semver>-<build>-<commit>
                     env.IMAGE_TAG = isRollbackRun() ? env.ROLLBACK_TO_TAG.trim()
                                                     : "${env.APP_VERSION}-${env.BUILD_NUMBER}-${env.GIT_SHORT}"
-                    currentBuild.description = "${env.IMAGE_TAG} → ${env.DEPLOY_TARGET}" +
-                        (params.SIMULATE_BAD_RELEASE ? ' (bad release)' : '') + (isRollbackRun() ? ' (manual rollback)' : '')
+                    currentBuild.description = "${env.IMAGE_TAG} -> ${env.DEPLOY_TARGET}" +
+                        (params.SIMULATE_BAD_RELEASE ? ' (bad release)' : '') +
+                        (isRollbackRun() ? ' (manual rollback)' : '')
                 }
                 sh 'git log -1 --pretty="Commit %h by %an: %s"'
-                echo "Branch ${currentBranch()} | target ${env.DEPLOY_TARGET} | registry ${env.REGISTRY} | tag ${env.IMAGE_TAG}"
+                echo "Branch ${currentBranch()} | target ${env.DEPLOY_TARGET} | registry ${env.REGISTRY}"
+                echo "Image tag ${env.IMAGE_TAG}"
             }
         }
 
@@ -168,11 +176,18 @@ pipeline {
                 stage('Lint (flake8)') {
                     steps {
                         dir('app') {
-                            sh '. .venv/bin/activate && mkdir -p reports && flake8 --output-file=reports/flake8.txt --tee .'
+                            sh '''
+                                . .venv/bin/activate
+                                mkdir -p reports
+                                flake8 --output-file=reports/flake8.txt --tee .
+                            '''
                         }
                     }
                     post {
-                        always { recordIssues(enabledForFailure: true, tools: [flake8(pattern: 'app/reports/flake8.txt')]) }
+                        always {
+                            recordIssues(enabledForFailure: true,
+                                         tools: [flake8(pattern: 'app/reports/flake8.txt')])
+                        }
                     }
                 }
                 stage('Security (bandit)') {
@@ -191,7 +206,10 @@ pipeline {
                 stage('K8s manifests (kubeconform)') {
                     steps {
                         // stdin is used because the workspace path doesn't exist on the Docker host
-                        sh 'for f in k8s/*.yaml; do echo "---"; cat "$f"; done | docker run --rm -i ghcr.io/yannh/kubeconform:v0.6.7 -strict -summary -'
+                        sh '''
+                            for f in k8s/*.yaml; do echo "---"; cat "$f"; done \\
+                              | docker run --rm -i ghcr.io/yannh/kubeconform:v0.6.7 -strict -summary -
+                        '''
                     }
                 }
             }
@@ -248,7 +266,8 @@ pipeline {
                         } else {
                             def registryHost = env.REGISTRY.tokenize('/')[0]
                             withCredentials([usernamePassword(credentialsId: 'registry-credentials',
-                                                              usernameVariable: 'REG_USER', passwordVariable: 'REG_PASS')]) {
+                                                              usernameVariable: 'REG_USER',
+                                                              passwordVariable: 'REG_PASS')]) {
                                 sh 'echo "$REG_PASS" | docker login -u "$REG_USER" --password-stdin ' + registryHost
                             }
                             try {
@@ -271,10 +290,10 @@ pipeline {
                     def image = "${env.IMAGE_REPO}:${env.IMAGE_TAG}"
                     if (env.DEPLOY_TARGET == 'kubernetes') {
                         withCredentials([file(credentialsId: 'kubeconfig', variable: 'KUBECONFIG')]) {
-                            sh "./scripts/deploy_k8s.sh ${image}"
+                            sh "bash scripts/deploy_k8s.sh ${image}"
                         }
                     } else {
-                        sh "./scripts/deploy_docker.sh ${image}"
+                        sh "bash scripts/deploy_docker.sh ${image}"
                     }
                 }
             }
@@ -292,17 +311,18 @@ pipeline {
                         if (env.DEPLOY_TARGET == 'kubernetes') {
                             withCredentials([file(credentialsId: 'kubeconfig', variable: 'KUBECONFIG')]) {
                                 sh '''
-                                    kubectl port-forward -n cicd-demo svc/cicd-demo-app ${K8S_FORWARD_PORT}:80 > port-forward.log 2>&1 &
+                                    kubectl port-forward -n cicd-demo svc/cicd-demo-app \\
+                                      ${K8S_FORWARD_PORT}:80 > port-forward.log 2>&1 &
                                     PF_PID=$!
                                     sleep 3
-                                    ./scripts/health_check.sh http://localhost:${K8S_FORWARD_PORT}
+                                    bash scripts/health_check.sh http://localhost:${K8S_FORWARD_PORT}
                                     rc=$?
                                     kill $PF_PID || true
                                     exit $rc
                                 '''
                             }
                         } else {
-                            sh "./scripts/health_check.sh ${env.DOCKER_APP_URL}"
+                            sh "bash scripts/health_check.sh ${env.DOCKER_APP_URL}"
                         }
                     }
                 }
@@ -318,20 +338,22 @@ pipeline {
         success {
             script {
                 if (isDeployable()) {
-                    echo "✅ Deployed ${env.IMAGE_REPO}:${env.IMAGE_TAG} to ${env.DEPLOY_TARGET} and verified it."
+                    echo "[SUCCESS] Deployed ${env.IMAGE_REPO}:${env.IMAGE_TAG} to ${env.DEPLOY_TARGET}, verified."
                 } else {
-                    echo "✅ ${currentBranch()}: build, tests and quality gates passed (no deployment for this branch/PR)."
+                    echo "[SUCCESS] ${currentBranch()}: build, tests and quality gates passed (no deployment)."
                 }
             }
         }
         failure {
             script {
                 if (env.ROLLED_BACK == 'true') {
-                    echo "❌ Release ${env.IMAGE_TAG} FAILED verification and was ROLLED BACK. The previous version is serving traffic."
+                    echo "[FAILED] Release ${env.IMAGE_TAG} failed verification and was ROLLED BACK."
+                    echo "[FAILED] The previous version is serving traffic."
                 } else if (env.ROLLED_BACK) {
-                    echo "❌ Release ${env.IMAGE_TAG} failed and rollback status is '${env.ROLLED_BACK}' - manual action required!"
+                    echo "[FAILED] Release ${env.IMAGE_TAG} failed; rollback status '${env.ROLLED_BACK}'."
+                    echo "[FAILED] Manual action required!"
                 } else {
-                    echo "❌ Pipeline failed before deployment - the running application was NOT changed."
+                    echo "[FAILED] Pipeline failed before deployment - the running app was NOT changed."
                 }
                 // Notification hook: replace with mail / Slack / Teams in a real team.
             }

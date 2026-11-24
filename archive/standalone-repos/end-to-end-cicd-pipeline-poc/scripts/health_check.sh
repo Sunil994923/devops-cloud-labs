@@ -27,7 +27,11 @@ check() {
   local path="$1" expected="$2"
   local code
   code="$(curl -s -o /dev/null -w '%{http_code}' -m 5 "${BASE_URL}${path}")"
-  if [[ "$code" == "$expected" ]]; then echo "    PASS ${path} -> ${code}"; else echo "    FAIL ${path} -> ${code} (expected ${expected})"; fail=1; fi
+  if [[ "$code" == "$expected" ]]; then
+    echo "    PASS ${path} -> ${code}"
+  else
+    echo "    FAIL ${path} -> ${code} (expected ${expected})"; fail=1
+  fi
 }
 check /ready 200
 check /api/items 200
@@ -36,7 +40,8 @@ check /api/items/999 404
 check /metrics 200
 
 if [[ -n "$EXPECTED_VERSION" ]]; then
-  running="$(curl -s -m 5 "${BASE_URL}/" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("version",""))' 2>/dev/null || true)"
+  running="$(curl -s -m 5 "${BASE_URL}/" \
+    | python3 -c 'import json,sys; print(json.load(sys.stdin).get("version",""))' 2>/dev/null || true)"
   if [[ "$running" == "$EXPECTED_VERSION" ]]; then
     echo "    PASS running version = ${running}"
   else

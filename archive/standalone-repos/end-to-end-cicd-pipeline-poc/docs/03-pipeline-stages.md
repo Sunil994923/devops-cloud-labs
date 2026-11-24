@@ -11,9 +11,9 @@ flowchart LR
 
 ### 1 · Source code checkout
 - **What/why:** fetch the exact commit that triggered the build, so everything after it is traceable to one SHA.
-- **How:** `checkout scm` (credential `github-pat`), then compute `IMAGE_TAG = <VERSION>-<BUILD_NUMBER>-<short sha>` and set the build description (visible in the build history).
+- **How:** `checkout scm` (Part A: `file:///git/cicd-poc.git`, no credential; Part B: GitHub URL + `github-pat`), then compute `IMAGE_TAG = <VERSION>-<BUILD_NUMBER>-<short sha>` and set the build description.
 - **Output:** `Branch main | target docker | registry localhost:5000 | tag 1.0.0-2-3fce1da`
-- **Errors:** auth failures → token access (Repo 3, Module 04).
+- **Errors:** auth failures on Part B → token access (Repo 3, Module 04); Part A → ALLOW_LOCAL_CHECKOUT / wrong `file:///git/...` URL.
 
 ### 2 · Automated dependency installation
 - **What/why:** an isolated, reproducible environment per build – no "works on the Jenkins box" drift.

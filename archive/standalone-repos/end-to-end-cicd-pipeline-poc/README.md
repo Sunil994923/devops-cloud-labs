@@ -1,136 +1,125 @@
-# 🚀 End-to-End CI/CD Pipeline POC
+# End-to-End CI/CD Pipeline POC
 
-> **Repo 4 of 4** – the capstone that connects everything: **GitHub → Jenkins → tests & quality gates → Docker image → registry → deployment (Docker or Kubernetes) → health checks → automatic rollback → monitoring.**
-> Runs 100% locally with free tools.
+> **Repo 4 of 4** · Capstone: git push → Jenkins → dependencies, build, tests + coverage gate, quality gates, image, registry, deploy, health checks, automatic rollback.
+> Fully local · free tools only · **runs on the Jenkins from Repo 3**.
 
-```mermaid
-flowchart LR
-    A[App Development] --> B[Dockerization] --> C[DevOps Practices] --> D[Jenkins + GitHub] --> E["🚀 Automated CI/CD<br/><b>THIS REPO</b>"] --> F[Deployment] --> G[Monitoring]
-    style E fill:#27ae60,color:#fff
-```
+**Previous:** [jenkins-github-integration-poc](https://github.com/Sunil994923/jenkins-github-integration-poc) · **Next:** —
+
+## Learning path
 
 | # | Repository | What it contributes here |
 |---|---|---|
-| 1 | docker-hands-on-poc | Dockerfile patterns, tagging, registries, deploy-with-rollback script |
-| 2 | devops-hands-on-poc | Branching, environments, smoke tests, Kubernetes, monitoring |
-| 3 | jenkins-github-integration-poc | **The Jenkins instance this pipeline runs on**, credentials, webhooks, PR builds |
-| **4** | **end-to-end-cicd-pipeline-poc** (you are here) | The complete automated workflow |
+| 1 | [docker-hands-on-poc](https://github.com/Sunil994923/docker-hands-on-poc) | Dockerfile patterns, tagging, registries, deploy-with-rollback |
+| 2 | [devops-hands-on-poc](https://github.com/Sunil994923/devops-hands-on-poc) | Branching, environments, smoke tests, Kubernetes, monitoring |
+| 3 | [jenkins-github-integration-poc](https://github.com/Sunil994923/jenkins-github-integration-poc) | **Jenkins instance this pipeline runs on** — [setup](https://github.com/Sunil994923/jenkins-github-integration-poc#quick-start) |
+| **4** | **[end-to-end-cicd-pipeline-poc](https://github.com/Sunil994923/end-to-end-cicd-pipeline-poc)** (you are here) | Complete 12-stage automated workflow |
 
----
+## Overview
 
-## 🎬 The pipeline
-```mermaid
-flowchart LR
-    GH[("GitHub push")] -->|webhook| C1
-    subgraph Jenkins["Jenkinsfile"]
-        C1["1 Checkout"] --> C2["2 Install deps"] --> C3["3 Build artifact"] --> C4["4 Unit tests<br/>coverage ≥ 80%"]
-        C4 --> C5["5 Quality gates ∥<br/>flake8 · bandit<br/>hadolint · kubeconform"]
-        C5 --> C6["6 Docker build"] --> C7["7 Tag"] --> C8["8 Push"]
-        C8 --> C9["9 Deploy<br/>docker | kubernetes"] --> C10{"10 Health +<br/>smoke + version"}
-        C10 -- ✖ --> C11["11 Failure handling"] --> C12["12 Rollback"]
-    end
-    C8 --> REG[("Registry")]
-    C10 -- ✔ --> LIVE["✅ Live"]
-    C12 --> PREV["↩️ Previous version live"]
-```
+This repo is the release pipeline. It does **not** ship its own Jenkins. Start (or keep) Jenkins from [jenkins-github-integration-poc](https://github.com/Sunil994923/jenkins-github-integration-poc) (`http://localhost:8080`), then point a Pipeline job at this repository — by default via the **local Git server** (`scripts/create-local-repo.sh`), same pattern as Repo 3 Part A. GitHub webhook + PAT is optional Part B.
 
-| # | Stage | Implementation |
-|---|---|---|
-| 1 | Source checkout from GitHub | `checkout scm` with the `github-pat` credential, tag `<semver>-<build>-<sha>` |
-| 2 | Dependency installation | venv + pinned `requirements-dev.txt` |
-| 3 | Application build | `compileall` + versioned `.tar.gz` artifact (archived, fingerprinted) |
-| 4 | Unit testing | pytest + JUnit report + coverage report, **fails below 80 %** |
-| 5 | Code quality & validation | **parallel:** flake8 (warnings-ng), bandit SAST, hadolint, kubeconform |
-| 6 | Docker image creation | build args → version/commit/build visible at `GET /` |
-| 7 | Image tagging | `1.0.0-12-a1b2c3d` (immutable), `sha-a1b2c3d`, `latest` |
-| 8 | Publish to registry | local `registry:2` (default) or Docker Hub with `registry-credentials` |
-| 9 | Automated deployment | local Docker server (:8000) **or** Kubernetes rolling update (:30090) |
-| 10 | Post-deployment health checks | `/health` polling, smoke tests, running-version verification |
-| 11 | Deployment failure handling | `post { failure }` handlers, timeouts, archived diagnostics, clear status |
-| 12 | Rollback | automatic (previous image / `kubectl rollout undo`) + manual `ROLLBACK_TO_TAG` |
+## Project scope
+
+- 12-stage declarative `Jenkinsfile` (coverage ≥ 80%, flake8, bandit, hadolint, kubeconform)
+- Local registry (`infra/docker-compose.registry.yml` on `:5000`); Docker Hub optional
+- Deploy to local Docker (`:8000`) or Kubernetes (optional); health + smoke + version check
+- Automatic rollback on failed health; manual `ROLLBACK_TO_TAG`; `SIMULATE_BAD_RELEASE` demo
+- `scripts/create-local-repo.sh` + post-receive notifyCommit (local equivalent of a webhook)
+- Optional GitHub Actions publish workflow under `.github/workflows/`
 
 ### Pipeline parameters
+
 | Parameter | Default | Purpose |
 |---|---|---|
 | `DEPLOY_TARGET` | `docker` | `docker` or `kubernetes` |
 | `REGISTRY` | `localhost:5000` | or `docker.io/<user>` |
-| `SIMULATE_BAD_RELEASE` | `false` | builds an image whose `/health` fails → demonstrates automatic rollback |
-| `ROLLBACK_TO_TAG` | *(empty)* | manual rollback: deploy an existing tag, skip the build |
+| `SIMULATE_BAD_RELEASE` | `false` | image whose `/health` fails → auto-rollback |
+| `ROLLBACK_TO_TAG` | *(empty)* | manual rollback to an existing tag |
 
-## 🎯 Learning objectives
-1. Explain every stage of a production-style CI/CD pipeline and why it exists.
-2. Enforce quality with tests, coverage and security/lint/manifest gates.
-3. Produce traceable, immutable images and publish them to a registry.
-4. Deploy automatically to a Docker host or Kubernetes, with zero-downtime rolling updates.
-5. Verify deployments and **roll back automatically** when verification fails.
-6. Explain how this ties together Docker, DevOps practices, Jenkins and GitHub.
+## Documents
 
-## 🗺️ Modules
-| # | Module |
-|---|---|
-| 00 | [Requirements & cost](docs/00-requirements.md) |
-| 01 | [Architecture – how all 4 repos connect](docs/01-architecture.md) |
-| 02 | [Setup: registry, Jenkins job, webhook, credentials, kubeconfig](docs/02-setup.md) |
-| 03 | [The 12 pipeline stages explained](docs/03-pipeline-stages.md) |
-| 04 | [Registry & tagging](docs/04-registry-and-tagging.md) |
-| 05 | [Deployment: Docker & Kubernetes](docs/05-deployment-docker-and-kubernetes.md) |
-| 06 | [Health checks, failure handling & rollback (demos)](docs/06-health-checks-failure-rollback.md) |
-| 07 | [Monitoring the deployment](docs/07-monitoring.md) |
-| 08 | [Optional: GitHub Actions & GitHub Secrets](docs/08-github-actions-and-secrets.md) |
-| – | [Troubleshooting](docs/troubleshooting.md) · [Interview questions](docs/interview-questions.md) |
+| Document | Location | Purpose |
+|---|---|---|
+| Guide PDF | [`docs/POC-4-End-to-End-CICD-Pipeline.pdf`](docs/POC-4-End-to-End-CICD-Pipeline.pdf) | All 12 stages, rollback demos, interview questions (~28 pages) |
+| Runbook PDF | `docs/Runbook-POC-4-CICD-Pipeline-HandsOn.pdf` (added after runbook capture) | Push, bad release, auto + manual rollback with real output |
+| Local source of truth | `C:\Sunil\devops-poc-guides\` | Generator + `reference-solution\04-cicd-poc` |
 
-## ⚡ Quick start
-**Prerequisite:** Jenkins from `jenkins-github-integration-poc` running, with the `github-pat` credential.
+Modules: [`docs/00-requirements.md`](docs/00-requirements.md) … [`docs/08-github-actions-and-secrets.md`](docs/08-github-actions-and-secrets.md).
+
+## Prerequisites
+
+- **Required:** [Repo 3 Jenkins](https://github.com/Sunil994923/jenkins-github-integration-poc#quick-start) up at `http://localhost:8080` ([installation module](https://github.com/Sunil994923/jenkins-github-integration-poc/blob/main/docs/01-installation-and-setup.md))
+- POCs 1–2 recommended
+- Docker Desktop and Git Bash
+- Working folder in the PDFs: `C:\Sunil\devops-labs\04-cicd-poc` (+ shared `git-server`, Jenkins from POC 3)
+
+## Quick start
+
 ```bash
+# 1) Jenkins from repo 3 must already be running on :8080
+
 git clone https://github.com/Sunil994923/end-to-end-cicd-pipeline-poc.git
 cd end-to-end-cicd-pipeline-poc
-docker compose -f infra/docker-compose.registry.yml up -d        # local registry on :5000
-```
-In Jenkins: **New Item → `end-to-end-cicd` → Pipeline → Pipeline script from SCM** (this repo, `github-pat`, `*/main`) → **Build Now** ([details](docs/02-setup.md)).
+cp .env.example .env
+docker compose -f infra/docker-compose.registry.yml up -d   # local registry :5000
 
-**Expected:**
+# 2) Local Git remote (Part A — same as repo 3)
+bash scripts/create-local-repo.sh cicd-poc
+git remote add local ../git-server/cicd-poc.git             # adjust path if needed
+git push -u local main
+
+# 3) In Jenkins: New Item → Pipeline → Pipeline script from SCM
+#    Repository URL: file:///git/cicd-poc.git  (or your GitHub URL for Part B)
+#    Script path: Jenkinsfile → Save → Build Now
 ```
-Required test coverage of 80% reached. Total coverage: 97.92%
-Summary: 4 resources found parsing stdin - Valid: 4, Invalid: 0, Errors: 0, Skipped: 0
-1.0.0-2-3fce1da: digest: sha256:a2f5ff26... size: 856
-    PASS running version = 1.0.0-2-3fce1da
+
+**Expected (success path):**
+
+```text
+Required test coverage of 80% reached.
+Summary: ... Valid: 4, Invalid: 0 ...
 ==> HEALTHY
-✅ Deployed localhost:5000/cicd-demo-app:1.0.0-2-3fce1da to docker and verified it.
 ```
+
 ```bash
-curl http://localhost:8000/
-{"build":"2","environment":"docker","git_commit":"3fce1da","service":"cicd-demo-app","version":"1.0.0-2-3fce1da"}
-```
-Then run the **bad release demo**: Build with Parameters → ✅ `SIMULATE_BAD_RELEASE` → see the automatic rollback ([Module 06](docs/06-health-checks-failure-rollback.md)).
-
-## 📁 Structure
-```
-├── Jenkinsfile                        # 12-stage pipeline
-├── VERSION                            # semantic version
-├── app/                               # Inventory API + tests + Dockerfile + tool config (setup.cfg)
-├── k8s/                               # namespace, configmap, deployment, service
-├── scripts/                           # deploy_docker / deploy_k8s / rollback_* / health_check
-├── infra/docker-compose.registry.yml  # local registry
-├── monitoring/                        # Prometheus scraping the deployed app
-├── .github/workflows/                 # optional Actions workflow (GitHub Secrets demo)
-└── docs/                              # modules 00-08, troubleshooting, interview questions
+curl.exe http://localhost:8000/
 ```
 
-## ✅ Validated
-Run on the Jenkins image from Repo 3 with the Docker target:
-| Scenario | Result |
+**Part B (optional):** point the job at this GitHub repo with a PAT and webhook, as in Repo 3 modules 04–05. Not required for the local learning path.
+
+## Step-by-step
+
+Follow the **guide PDF** in [`docs/`](docs/). Module map:
+
+| # | Module |
 |---|---|
-| Quality gate | First run **failed at bandit (B104)** → fixed in code |
-| Normal release | ✅ all 12 stages, image pushed with 3 tags, deployed, verified |
-| `SIMULATE_BAD_RELEASE` | `/health` 500 ×15 → **automatic rollback** to the previous tag → re-verified → build FAILURE with a clear message |
-| `ROLLBACK_TO_TAG` | build stages skipped, old tag redeployed and verified |
+| 00 | [Requirements](docs/00-requirements.md) |
+| 01 | [Architecture — four repos](docs/01-architecture.md) |
+| 02 | [Setup: registry, Jenkins job, local Git / webhook](docs/02-setup.md) |
+| 03 | [Twelve pipeline stages](docs/03-pipeline-stages.md) |
+| 04 | [Registry & tagging](docs/04-registry-and-tagging.md) |
+| 05 | [Deploy: Docker & Kubernetes](docs/05-deployment-docker-and-kubernetes.md) |
+| 06 | [Health, failure handling & rollback](docs/06-health-checks-failure-rollback.md) |
+| 07 | [Monitoring](docs/07-monitoring.md) |
+| 08 | [Optional: GitHub Actions](docs/08-github-actions-and-secrets.md) |
 
-The Kubernetes manifests pass `kubeconform -strict`. The Kubernetes deployment path follows the same scripts but needs a local cluster, which you enable yourself (see [Module 02](docs/02-setup.md), Step 6).
+## Validation
 
-## 🔐 Security & cost
-- No secrets in Git: GitHub token, registry token and kubeconfig live in **Jenkins Credentials** (or **GitHub Secrets** for the optional workflow); `.env`, kubeconfigs and deployment state are git-ignored.
-- Registry logins are scoped to the build (`DOCKER_CONFIG` in the workspace) and logged out in `finally`.
-- Non-root containers, resource limits, SAST and Dockerfile linting in every build.
-- **Cost: $0.** Local registry, local Jenkins, local Docker/Kubernetes. Docker Hub and GitHub Actions are optional free-tier extras.
+```bash
+# On Jenkins (after job exists): Build Now → all 12 stages green
+# Build with SIMULATE_BAD_RELEASE=true → automatic rollback
+# Build with ROLLBACK_TO_TAG=<previous> → manual rollback
+curl.exe http://localhost:8000/
+```
 
-🎓 **Journey complete:** you can now build, containerize, test, publish, deploy, verify, roll back and monitor an application automatically, and explain every step.
+## Troubleshooting
+
+- [docs/troubleshooting.md](docs/troubleshooting.md)
+- Guide PDF §7
+- If Jenkins is down, fix Repo 3 first: [jenkins-github-integration-poc](https://github.com/Sunil994923/jenkins-github-integration-poc)
+
+## Next
+
+Series complete. Re-run bad-release and manual rollback demos from the guide/runbook whenever you need a refresher. Optional: enable Docker Desktop Kubernetes and exercise `DEPLOY_TARGET=kubernetes`.
+
+**Previous:** [jenkins-github-integration-poc](https://github.com/Sunil994923/jenkins-github-integration-poc) · **Next:** —
