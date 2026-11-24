@@ -1,0 +1,4 @@
+$ docker run --name oom --memory 20m python:3.12-slim python -c 'x = bytearray(100_000_000)'; echo exit=$?
+exit=137
+$ docker inspect oom --format 'ExitCode={{.State.ExitCode}} OOMKilled={{.State.OOMKilled}}'
+ExitCode=137 OOMKilled=true

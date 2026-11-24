@@ -1,0 +1,14 @@
+$ git init -q -b main && git add -A && git commit -q -m 'Jenkins POC: app, Jenkinsfile, freestyle job scripts' && git log --oneline
+warning: in the working copy of '03-jenkins-poc/.env.example', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '03-jenkins-poc/.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '03-jenkins-poc/app/requirements-dev.txt', LF will be replaced by CRLF the next time Git touches it
+8e305e1 Jenkins POC: app, Jenkinsfile, freestyle job scripts
+$ bash scripts/create-local-repo.sh jenkins-poc
+bash: scripts/create-local-repo.sh: No such file or directory
+$ git remote add local ../git-server/jenkins-poc.git
+$ git push -u local main 2>&1
+fatal: '../git-server/jenkins-poc.git' does not appear to be a git repository
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.

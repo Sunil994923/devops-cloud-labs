@@ -1,0 +1,14 @@
+$ git init -q -b main && git add -A && git commit -q -m 'feat: initial DevOps POC' && git log --oneline
+warning: in the working copy of 'infra/terraform/terraform.tfvars.example', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'monitoring/grafana/dashboards/devops-poc-app.json', LF will be replaced by CRLF the next time Git touches it
+7531edf feat: initial DevOps POC
+$ git init --bare --initial-branch=main ../git-server/devops-poc.git
+Initialized empty Git repository in C:/Sunil/devops-labs/git-server/devops-poc.git/
+$ git remote add origin ../git-server/devops-poc.git && bash scripts/install-git-hooks.sh
+Installed .git/hooks/pre-push -> scripts/ci.sh
+$ git push -u origin main 2>&1
+pre-push: running local CI (scripts/ci.sh) ...
+pre-push: CI PASSED - pushing
+To ../git-server/devops-poc.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.

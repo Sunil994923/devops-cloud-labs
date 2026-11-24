@@ -1,0 +1,16 @@
+$ find . -type f | sort
+./.env.example
+./.gitattributes
+./.gitignore
+./app/.dockerignore
+./app/Dockerfile
+./app/Dockerfile.basic
+./app/Dockerfile.multistage
+./app/app.py
+./app/pytest.ini
+./app/requirements-dev.txt
+./app/requirements.txt
+./app/tests/test_app.py
+./compose/docker-compose.yml
+./compose/nginx/nginx.conf
+./scripts/deploy.sh

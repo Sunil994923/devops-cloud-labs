@@ -1,0 +1,11 @@
+# Copy to terraform.tfvars (git-ignored) and adjust.
+
+# Terraform running in the hashicorp/terraform container (as in the guide):
+docker_host = "unix:///var/run/docker.sock"
+# A locally installed terraform.exe on Windows talks to Docker Desktop through a named pipe:
+# docker_host = "npipe:////./pipe/docker_engine"
+
+environment = "dev"
+image_tag   = "1.0.0"
+replicas    = 2
+base_port   = 9101

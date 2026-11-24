@@ -1,0 +1,76 @@
+# =============================================================================
+# Local Jenkins lab
+#
+#   docker compose up -d --build                 # Jenkins controller  -> http://localhost:8080
+#   docker compose --profile agent up -d         # + a build agent     (docs/03)
+#   docker compose --profile webhook up -d       # + smee.io webhook relay (docs/05)
+#
+# Settings come from .env (copy .env.example). .env is git-ignored.
+# =============================================================================
+name: jenkins-lab
+
+services:
+  jenkins:
+    build: ./jenkins
+    image: jenkins-lab-controller:latest
+    container_name: jenkins
+    ports:
+      - "${JENKINS_PORT:-8080}:8080"     # web UI + webhooks + WebSocket agent connections
+    volumes:
+      - jenkins_home:/var/jenkins_home   # ALL Jenkins state: jobs, builds, plugins, credentials
+      # Docker-outside-of-Docker: Jenkins uses the HOST daemon to build/run images.
+      # WARNING: access to this socket = root on the host. Fine for a local lab only.
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Local Git "server": bare repositories created by scripts/create-local-repo.sh
+      - ${GIT_SERVER_DIR:-../git-server}:/git:ro
+    group_add:
+      # GID that owns docker.sock. Docker Desktop: 0. Linux: `stat -c %g /var/run/docker.sock`
+      - "${DOCKER_GID:-0}"
+    extra_hosts:
+      # lets pipelines reach apps published on the host (health checks)
+      - "host.docker.internal:host-gateway"
+      # Docker Desktop Kubernetes API server (kubeconfig server name) - used by end-to-end-cicd-pipeline-poc
+      - "kubernetes.docker.internal:host-gateway"
+    environment:
+      # ALLOW_LOCAL_CHECKOUT       -> jobs may clone file:///git/... repositories (local lab only)
+      # NOTIFY_COMMIT_ACCESS_CONTROL -> the local post-receive hook may call /git/notifyCommit
+      #                                 without a token; it can only trigger SCM polling
+      JAVA_OPTS: >-
+        -Xmx1g -Duser.timezone=${TZ:-UTC}
+        -Dhudson.plugins.git.GitSCM.ALLOW_LOCAL_CHECKOUT=true
+        -Dhudson.plugins.git.GitStatus.NOTIFY_COMMIT_ACCESS_CONTROL=disabled-for-polling
+      TZ: ${TZ:-UTC}
+    restart: unless-stopped
+
+  agent:
+    profiles: ["agent"]
+    build: ./jenkins/agent
+    image: jenkins-lab-agent:latest
+    container_name: jenkins-agent
+    environment:
+      JENKINS_URL: http://jenkins:8080
+      JENKINS_AGENT_NAME: ${JENKINS_AGENT_NAME:-agent-1}
+      JENKINS_SECRET: ${JENKINS_AGENT_SECRET:-}          # set in .env (docs/03)
+      JENKINS_WEB_SOCKET: "true"
+      JENKINS_AGENT_WORKDIR: /home/jenkins/agent
+    depends_on: [jenkins]
+    restart: unless-stopped
+
+  smee:
+    # Relays GitHub webhooks from a public https://smee.io channel to the local Jenkins.
+    profiles: ["webhook"]
+    image: node:20-alpine
+    container_name: smee-relay
+    command:
+      - npx
+      - --yes
+      - smee-client@2
+      - --url
+      - ${SMEE_URL:-}
+      - --target
+      - http://jenkins:8080/github-webhook/
+    depends_on: [jenkins]
+    restart: unless-stopped
+
+volumes:
+  jenkins_home:

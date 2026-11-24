@@ -1,0 +1,13 @@
+$ docker network create appnet
+55f4269127a69262656a782e1711de75b6ef47f0e5bf79422aeb78b3d8ea1475
+$ docker run -d --name redis --network appnet redis:7.4-alpine >/dev/null
+$ docker run -d --name web --network appnet -p 5000:5000 -e REDIS_HOST=redis docker-poc:1.0 >/dev/null; sleep 3
+$ curl -s localhost:5000/visits; echo; curl -s localhost:5000/visits; echo
+{"served_by":"e30fd4308ca7","visits":1}
+
+{"served_by":"e30fd4308ca7","visits":2}
+
+$ docker exec web python -c "import socket; print('redis resolves to', socket.gethostbyname('redis'))"
+redis resolves to 172.20.0.2
+$ docker network create othernet >/dev/null; docker run --rm --network othernet alpine:3.20 ping -c 1 -W 2 redis
+ping: bad address 'redis'

@@ -1,0 +1,8 @@
+$ RETRIES=8 bash scripts/deploy.sh prod 2>&1 | grep -E 'SECRET_KEY|Deploying|FAIL'
+!!  environments/prod.env still has the placeholder SECRET_KEY.
+==> Deploying devops-poc-app:1.0.0-22027ae to prod
+FAIL: /health never became healthy
+$ docker logs devops-prod-app-1 2>&1 | grep -m1 'ConfigError:'
+config.ConfigError: Invalid configuration: SECRET_KEY must be set to a real value (>= 16 chars) in prod
+$ sleep 3; docker inspect devops-prod-app-1 --format 'status={{.State.Status}} restarts={{.RestartCount}}'
+status=restarting restarts=7

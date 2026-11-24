@@ -1,0 +1,26 @@
+$ docker compose up -d --scale web=3 2>&1 | grep -E 'web-[0-9].*(Started|Running)'
+ Container docker-poc-web-1 Running 
+ Container docker-poc-web-2 Started 
+ Container docker-poc-web-3 Started 
+$ sleep 10; for i in 1 2 3 4 5 6; do curl -s localhost:8080/ ; echo; done
+{"hostname":"0a18c80a7cc1","message":"Hello from Docker!","version":"1.0.0"}
+
+{"hostname":"0a18c80a7cc1","message":"Hello from Docker!","version":"1.0.0"}
+
+{"hostname":"ad414cde6545","message":"Hello from Docker!","version":"1.0.0"}
+
+{"hostname":"72d5b420d134","message":"Hello from Docker!","version":"1.0.0"}
+
+{"hostname":"72d5b420d134","message":"Hello from Docker!","version":"1.0.0"}
+
+{"hostname":"72d5b420d134","message":"Hello from Docker!","version":"1.0.0"}
+
+$ docker compose down 2>&1 | tail -3; docker compose up -d 2>&1 | tail -1; sleep 8; curl -s localhost:8080/visits; echo
+ Network docker-poc_frontend Removing 
+ Network docker-poc_backend Removed 
+ Network docker-poc_frontend Removed 
+ Container docker-poc-nginx-1 Started 
+{"served_by":"c8f3bb933eda","visits":4}
+
+$ docker compose exec redis redis-cli get visits
+4

@@ -1,0 +1,18 @@
+$ docker logs --tail 3 web
+172.17.0.1 - - [24/Nov/2026:08:31:29 +0000] "GET /favicon.ico HTTP/1.1" 404 207 "http://localhost:5000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+172.17.0.1 - - [24/Nov/2026:08:31:31 +0000] "GET /info HTTP/1.1" 200 101 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+172.17.0.1 - - [24/Nov/2026:08:31:31 +0000] "GET /favicon.ico HTTP/1.1" 404 207 "http://localhost:5000/info" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+$ docker inspect web --format 'status={{.State.Status}} health={{.State.Health.Status}} ip={{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}'
+status=running health=healthy ip=172.17.0.2
+$ docker stats --no-stream --format 'table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}' web
+NAME      CPU %     MEM USAGE / LIMIT
+web       0.02%     54.39MiB / 7.611GiB
+$ docker pause web; docker ps --filter name=web --format '{{.Names}} {{.Status}}'
+web
+web Up 28 seconds (Paused)
+$ docker unpause web; docker stop web; docker ps -a --filter name=web --format '{{.Names}} {{.Status}}'
+web
+web
+web Exited (0) Less than a second ago
+$ docker rm web
+web

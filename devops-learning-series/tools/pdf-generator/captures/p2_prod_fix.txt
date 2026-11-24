@@ -1,0 +1,16 @@
+$ KEY=$(python -c 'import secrets; print(secrets.token_hex(32))'); sed -i "s/^SECRET_KEY=.*/SECRET_KEY=$KEY/" environments/prod.env
+$ bash scripts/deploy.sh prod 2>&1 | grep -E 'Deploying|PASSED'
+==> Deploying devops-poc-app:1.0.0-22027ae to prod
+==> Smoke test PASSED
+$ bash scripts/status.sh
+dev   :8001  {"environment":"dev","hostname":"b94d07d34199","message":"Welcome to the NEW Task Tracker!","version":"1.0.0"}
+qa    :8002  {"environment":"qa","hostname":"35ba17231e37","message":"Welcome to the NEW Task Tracker!","version":"1.0.0"}
+prod  :8003  {"environment":"prod","hostname":"8cc3a90d6e12","message":"Task Tracker API","version":"1.0.0"}
+$ curl -s localhost:8003/api/config; echo
+{"app_env":"prod","app_version":"1.0.0","enable_debug_endpoints":false,"feature_new_greeting":false,"log_format":"json","log_level":"WARNING","max_tasks":100,"secret_key_set":true}
+
+$ curl -s -o /dev/null -w 'prod /api/simulate/error -> %{http_code}\n' localhost:8003/api/simulate/error
+prod /api/simulate/error -> 404
+$ curl -s -o /dev/null -w 'dev  /api/simulate/error -> %{http_code}\n' localhost:8001/api/simulate/error
+dev  /api/simulate/error -> 500
+$ git status --short

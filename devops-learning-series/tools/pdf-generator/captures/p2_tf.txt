@@ -1,0 +1,25 @@
+$ tf init 2>&1 | grep -E 'Installed|successfully'
+- Installed kreuzwerker/docker v3.9.0 (self-signed, key ID 0DCE698927DAF8EC)
+Terraform has been successfully initialized!
+$ tf validate
+Success! The configuration is valid.
+
+$ tf plan 2>&1 | grep -E '# docker|Plan:'
+  # docker_container.app[0] will be created
+  # docker_container.app[1] will be created
+  # docker_image.app will be created
+  # docker_network.app will be created
+Plan: 4 to add, 0 to change, 0 to destroy.
+$ tf apply -auto-approve 2>&1 | grep -E 'Creation complete|Apply complete|localhost'
+      + "http://localhost:9101",
+      + "http://localhost:9102",
+docker_image.app: Creation complete after 1s [id=sha256:5cc98d94cc9d3c4154996ed9f6fe0f84f6fe4447fb0e697b9fa95c99ca95d826devops-poc-app:1.0.0]
+docker_network.app: Creation complete after 2s [id=0c86b2b9d3f624ed2b01b59c65405b4d2d8600e26c3b8e1a61fa527835dd2e61]
+docker_container.app[0]: Creation complete after 1s [id=8bd361552e3b8653cfb9c92dad1b78637c09ac9740bc2d62849a59236befaacf]
+docker_container.app[1]: Creation complete after 1s [id=52c5dc773afcb8ab645cd932a64328ae363b35c4265815c3dacb51d4c116ece1]
+Apply complete! Resources: 4 added, 0 changed, 0 destroyed.
+  "http://localhost:9101",
+  "http://localhost:9102",
+$ sleep 5; curl -s localhost:9101/; echo
+{"environment":"dev","hostname":"8bd361552e3b","message":"Task Tracker API","version":"1.0.0"}
+

@@ -1,0 +1,4 @@
+$ bash scripts/build.sh 2>&1 | grep -E '==>|passed|Deploy it'
+==> Building devops-poc-app:1.0.0-22027ae (lint + unit tests run inside the build)
+==> Built devops-poc-app:1.0.0-22027ae
+    Deploy it with:  bash scripts/deploy.sh dev 1.0.0-22027ae

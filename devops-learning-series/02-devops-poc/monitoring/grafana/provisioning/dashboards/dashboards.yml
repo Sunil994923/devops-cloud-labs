@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: devops-poc
+    folder: DevOps POC
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

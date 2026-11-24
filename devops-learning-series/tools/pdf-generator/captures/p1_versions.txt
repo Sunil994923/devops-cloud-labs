@@ -1,0 +1,6 @@
+$ docker version --format 'Client: {{.Client.Version}}   Server: {{.Server.Version}} ({{.Server.Os}}/{{.Server.Arch}})'
+Client: 29.9.3   Server: 29.9.3 (linux/amd64)
+$ docker compose version
+Docker Compose version v5.7.0
+$ git --version
+git version 2.53.0.windows.1

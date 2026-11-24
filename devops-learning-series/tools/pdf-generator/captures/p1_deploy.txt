@@ -1,0 +1,13 @@
+$ bash scripts/deploy.sh docker-poc:1.0
+==> Deploying docker-poc:1.0 (previous: none)
+==> Waiting for http://localhost:5000/health ...
+==> Healthy after 2 attempt(s).
+==> Deployment of docker-poc:1.0 succeeded.
+$ bash scripts/deploy.sh docker-poc:2.0.0
+==> Deploying docker-poc:2.0.0 (previous: docker-poc:1.0)
+==> Waiting for http://localhost:5000/health ...
+==> Healthy after 2 attempt(s).
+==> Deployment of docker-poc:2.0.0 succeeded.
+$ curl -s localhost:5000/info; echo
+{"data_dir":"/data","environment":"local","python_pid":7,"redis_configured":false,"version":"2.0.0"}
+

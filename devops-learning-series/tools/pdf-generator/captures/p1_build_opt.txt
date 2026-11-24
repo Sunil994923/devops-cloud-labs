@@ -1,0 +1,21 @@
+$ docker build -t docker-poc:1.0 . 2>&1 | grep -E '^#[0-9]+ \[|CACHED|DONE|naming' | tail -16
+#4 [internal] load build context
+#4 DONE 0.1s
+#5 [1/6] FROM docker.io/library/python:3.12-slim@sha256:37fc60d303cb9294d3718b5b48998a0210bb1c73611c1399ef5eb7964c0536e5
+#5 DONE 0.2s
+#6 [2/6] WORKDIR /app
+#6 CACHED
+#7 [3/6] COPY requirements.txt .
+#7 CACHED
+#8 [4/6] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+#9 [5/6] RUN useradd --create-home --uid 1000 appuser  && mkdir -p /data && chown appuser:appuser /data
+#9 CACHED
+#10 [6/6] COPY --chown=appuser:appuser app.py .
+#10 CACHED
+#11 naming to docker.io/library/docker-poc:1.0 done
+#11 DONE 2.3s
+$ docker images docker-poc
+IMAGE              ID             DISK USAGE   CONTENT SIZE   EXTRA
+docker-poc:1.0     f10ae7abaa08        191MB         46.2MB        
+docker-poc:basic   af1c14b74ae3       1.63GB          420MB        

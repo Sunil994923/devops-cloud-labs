@@ -1,0 +1,12 @@
+$ docker tag alpine:3.20 docker-poc:bad
+$ HEALTH_RETRIES=5 bash scripts/deploy.sh docker-poc:bad
+==> Deploying docker-poc:bad (previous: docker-poc:2.0.0)
+==> Waiting for http://localhost:5000/health ...
+==> Health check FAILED for docker-poc:bad
+==> Rolling back to docker-poc:2.0.0
+==> Waiting for http://localhost:5000/health ...
+==> Healthy after 2 attempt(s).
+==> Rollback complete.
+$ curl -s localhost:5000/info; echo
+{"data_dir":"/data","environment":"local","python_pid":7,"redis_configured":false,"version":"2.0.0"}
+

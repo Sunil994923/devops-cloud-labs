@@ -1,0 +1,8 @@
+# Kustomize (built into kubectl: `kubectl apply -k`) composes YAML without templates:
+# a shared BASE + small per-environment OVERLAYS.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - configmap.yaml
+  - deployment.yaml
+  - service.yaml

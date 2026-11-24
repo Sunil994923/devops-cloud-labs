@@ -1,0 +1,15 @@
+$ docker history docker-poc:1.0 --format 'table {{.CreatedBy}}\t{{.Size}}' | cut -c1-90 | head -14
+CREATED BY                                      SIZE
+CMD ["gunicorn" "--bind" "0.0.0.0:5000" "--w…   0B
+HEALTHCHECK {Test:[CMD-SHELL python -c "impo…   0B
+EXPOSE [5000/tcp]                               0B
+USER appuser                                    0B
+COPY --chown=appuser:appuser app.py . # buil…   12.3kB
+RUN /bin/sh -c useradd --create-home --uid 1…   73.7kB
+RUN /bin/sh -c pip install --no-cache-dir -r…   10.8MB
+COPY requirements.txt . # buildkit              12.3kB
+WORKDIR /app                                    8.19kB
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFER…   0B
+LABEL org.opencontainers.image.title=docker-…   0B
+CMD ["python3"]                                 0B
+RUN /bin/sh -c set -eux;  for src in idle3 p…   16.4kB
