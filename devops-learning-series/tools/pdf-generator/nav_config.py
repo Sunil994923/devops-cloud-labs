@@ -17,6 +17,7 @@ RUNBOOKS = {
     4: "POC-4-Runbook-CICD.pdf",
 }
 START_HERE = "00-Start-Here.pdf"
+COMPLETE_GUIDE = "00-Complete-Implementation-Guide.pdf"
 POCS = {
     1: "01-docker-poc",
     2: "02-devops-poc",

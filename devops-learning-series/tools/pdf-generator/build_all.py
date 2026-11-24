@@ -9,7 +9,7 @@ import os
 import sys
 
 from guide_render import build
-from nav_config import GUIDES, RUNBOOKS, START_HERE, related_for
+from nav_config import GUIDES, RUNBOOKS, START_HERE, COMPLETE_GUIDE, related_for
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DOCS = os.path.join(ROOT, "docs")
@@ -18,6 +18,7 @@ RUN_DIR = os.path.join(DOCS, "runbooks")
 
 GUIDE_MODS = {
     "0": ("g0_start_here", os.path.join(DOCS, START_HERE), None, "Series index", "Start here"),
+    "m": ("g_complete", os.path.join(DOCS, COMPLETE_GUIDE), None, "Complete guide", "Master"),
     "1": ("g1_docker", os.path.join(GUIDE_DIR, GUIDES[1]), 1, "Guide"),
     "2": ("g2_devops", os.path.join(GUIDE_DIR, GUIDES[2]), 2, "Guide"),
     "3": ("g3_jenkins", os.path.join(GUIDE_DIR, GUIDES[3]), 3, "Guide"),
@@ -37,9 +38,9 @@ def run_one(key: str):
     related = None
     header = getattr(m, "HEADER", doc_kind)
     footer = getattr(m, "FOOTER", "devops-learning-series")
-    if key == "0":
+    if key in ("0", "m"):
         related = getattr(m, "RELATED", None)
-        header = "Start here · Index"
+        header = "Start here · Index" if key == "0" else "Complete implementation · Master"
     elif poc_n:
         kind = "guide" if not key.startswith("r") else "runbook"
         related = related_for(kind, poc_n)

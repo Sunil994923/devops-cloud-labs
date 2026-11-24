@@ -1,5 +1,5 @@
 from guide_render import *
-from nav_config import GH, GUIDES, RUNBOOKS, POCS, START_HERE
+from nav_config import GH, GUIDES, RUNBOOKS, POCS, START_HERE, COMPLETE_GUIDE
 
 KICKER = "DEVOPS LEARNING SERIES · INDEX"
 TITLE = "Start here · DevOps learning series"
@@ -34,6 +34,10 @@ BLOCKS = [
          caption="Learning path: complete each POC before the next."),
 
     H1("How to use the series"),
+    P(f"New to the series? Open the consolidated walkthrough first: "
+      f"{alink(COMPLETE_GUIDE, COMPLETE_GUIDE)} "
+      f"(GitHub: {alink(COMPLETE_GUIDE, GH + '/blob/main/docs/' + COMPLETE_GUIDE)}). "
+      "It covers prerequisites, every POC in order, validation, troubleshooting, and links to all Guides/Runbooks."),
     N(["**Read the Guide** for that POC (theory, architecture, every file explained).",
        "**Follow the Runbook** step by step (commands, expected results, CHECK boxes).",
        "**Compare with the code** under `01-docker-poc` … `04-cicd-poc` if something differs.",
