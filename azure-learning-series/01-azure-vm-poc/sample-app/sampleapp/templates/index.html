@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Azure VM lab · shared job board</title>
+  <style>
+    :root { --fg:#1b1f24; --muted:#5b6470; --line:#d9dee4; --accent:#0a66c2; --bg:#f6f8fa; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--fg); background:var(--bg); }
+    header { background:#fff; border-bottom:1px solid var(--line); padding:14px 24px; display:flex; flex-wrap:wrap; gap:8px 24px; align-items:baseline; }
+    header h1 { font-size:18px; margin:0; }
+    header span { color:var(--muted); font-size:13px; }
+    main { max-width:1000px; margin:24px auto; padding:0 16px; display:grid; gap:20px; }
+    section { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px 20px; }
+    h2 { font-size:15px; margin:0 0 12px; }
+    form { display:grid; gap:10px; grid-template-columns: 1fr 1fr; }
+    form .full { grid-column: 1 / -1; }
+    label { font-size:13px; color:var(--muted); display:grid; gap:4px; }
+    input, textarea { font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:6px; }
+    button { font:inherit; padding:8px 14px; border:0; border-radius:6px; background:var(--accent); color:#fff; cursor:pointer; justify-self:start; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { color:var(--muted); font-weight:600; }
+    .status { font-weight:600; }
+    .queued { color:#9a6700; } .processing { color:var(--accent); } .done { color:#1a7f37; } .failed { color:#cf222e; }
+    #msg { font-size:13px; color:var(--muted); min-height:1.5em; margin:8px 0 0; }
+    code { font-size:12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Shared job board</h1>
+    <span>version <b>{{ s.app_version }}</b></span>
+    <span>environment <b>{{ s.app_env }}</b></span>
+    <span>page served by container <b>{{ s.served_by }}</b></span>
+    <span>public URL <b>{{ s.public_base_url }}</b></span>
+  </header>
+  <main>
+    <section>
+      <h2>Submit a job</h2>
+      <form id="job-form">
+        <label>Your name (shown to everyone)<input name="submitted_by" maxlength="40" placeholder="e.g. Asha"></label>
+        <label>File (max {{ s.max_upload_mb }} MB)<input type="file" name="file"></label>
+        <label class="full">…or paste text<textarea name="text" rows="3" placeholder="Any text: the worker counts lines and words and hashes it"></textarea></label>
+        <button type="submit">Submit</button>
+      </form>
+      <p id="msg"></p>
+    </section>
+    <section>
+      <h2>All jobs (everyone's, refreshes every 3 s) · queue depth <span id="depth">–</span></h2>
+      <table>
+        <thead><tr><th>When (UTC)</th><th>By</th><th>Input</th><th>Status</th><th>Result</th><th>Accepted by</th></tr></thead>
+        <tbody id="jobs"></tbody>
+      </table>
+    </section>
+  </main>
+  <script>
+    const form = document.getElementById("job-form");
+    const msg = document.getElementById("msg");
+    const tbody = document.getElementById("jobs");
+
+    function cell(text, cls) {
+      const td = document.createElement("td");
+      td.textContent = text;  // textContent: user input is never parsed as HTML
+      if (cls) td.className = cls;
+      return td;
+    }
+
+    async function refresh() {
+      try {
+        const res = await fetch("api/jobs?limit=25", { cache: "no-store" });
+        const body = await res.json();
+        document.getElementById("depth").textContent = body.queue_depth;
+        tbody.replaceChildren(...body.jobs.map(j => {
+          const tr = document.createElement("tr");
+          const r = j.result ? `${j.result.lines} lines · ${j.result.words} words · ${j.result.bytes} B` : (j.error || "");
+          tr.append(cell(j.created_at.replace("T", " ").slice(0, 19)), cell(j.submitted_by),
+                    cell(j.filename), cell(j.status, "status " + j.status), cell(r), cell(j.served_by));
+          return tr;
+        }));
+      } catch (e) {
+        msg.textContent = "Could not load jobs: " + e;
+      }
+    }
+
+    form.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      msg.textContent = "Uploading…";
+      const res = await fetch("api/jobs", { method: "POST", body: new FormData(form) });
+      const body = await res.json().catch(() => ({}));
+      msg.textContent = res.status === 202 ? `Accepted: job ${body.job.id} (HTTP 202). The worker will pick it up.`
+                                           : `Error ${res.status}: ${body.detail || res.statusText}`;
+      if (res.status === 202) form.reset();
+      refresh();
+    });
+
+    refresh();
+    setInterval(refresh, 3000);
+  </script>
+</body>
+</html>

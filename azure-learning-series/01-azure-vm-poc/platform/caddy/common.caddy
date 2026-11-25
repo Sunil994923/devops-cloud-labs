@@ -1,0 +1,29 @@
+# Shared site directives, imported by http.Caddyfile and https.Caddyfile.
+encode gzip
+
+request_body {
+	max_size {$MAX_BODY_SIZE}
+}
+
+reverse_proxy {$UPSTREAM} {
+	# read_timeout is the effective per-request limit of this stack: a response that takes
+	# longer is cut off and the user sees 504 (Gateway Timeout). It must exceed the slowest legitimate request
+	# (uploads + synchronous processing). Prefer moving slow work to the worker (202 + polling).
+	transport http {
+		dial_timeout 5s
+		read_timeout 130s
+		write_timeout 130s
+	}
+}
+
+header {
+	X-Content-Type-Options nosniff
+	X-Frame-Options DENY
+	Referrer-Policy strict-origin-when-cross-origin
+	-Server
+}
+
+log {
+	output stdout
+	format json
+}

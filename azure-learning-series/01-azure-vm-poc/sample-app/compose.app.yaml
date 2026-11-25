@@ -1,0 +1,117 @@
+# LAYER 4 - APPLICATION (swappable). Paths are relative to the POC root because
+# ops/compose.sh always runs compose with --project-directory <POC root>.
+#
+#   web    : Flask + gunicorn on :8000 (no host port - reached only through the proxy)
+#   worker : same image, different command, no port at all
+#   queue  : Redis, password protected, internal network only
+#   db     : PostgreSQL, internal network only
+#
+# Networks: "backend" is internal (no route to the internet); "edge" is shared with the proxy.
+
+x-app-env: &app-env
+  APP_ENV: ${APP_ENV:-lab}
+  APP_VERSION: ${APP_VERSION:-0.1.0}
+  DATABASE_URL: postgresql://app:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/app
+  REDIS_URL: redis://:${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}@queue:6379/0
+  PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:8080}
+  MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-10}
+  WORK_SECONDS: ${WORK_SECONDS:-3}
+  WEB_WORKERS: ${WEB_WORKERS:-2}
+  DB_POOL_SIZE: ${DB_POOL_SIZE:-5}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_DB: app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    networks: [backend]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits: { memory: 384m }
+
+  queue:
+    image: redis:7-alpine
+    # --appendonly: queued job ids survive a container/VM restart
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD}", "--appendonly", "yes"]
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD}   # lets the healthcheck authenticate without -a on the command line
+    volumes:
+      - queue_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    networks: [backend]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits: { memory: 128m }
+
+  web:
+    build:
+      context: ./sample-app
+      args:
+        APP_VERSION: ${APP_VERSION:-0.1.0}
+    image: azlab-sample-app:${APP_VERSION:-0.1.0}
+    environment: *app-env
+    volumes:
+      - uploads:/data/uploads
+    expose: ["8000"]
+    depends_on:
+      db: { condition: service_healthy }
+      queue: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+    networks: [backend, edge]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits: { memory: 384m }
+
+  worker:
+    image: azlab-sample-app:${APP_VERSION:-0.1.0}
+    pull_policy: never          # built locally by the web service, never pulled from a registry
+    command: ["python", "-m", "sampleapp.worker"]
+    environment: *app-env
+    volumes:
+      - uploads:/data/uploads   # same volume as web: the worker reads what web saved
+    depends_on:
+      db: { condition: service_healthy }
+      queue: { condition: service_healthy }
+      web: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-m", "sampleapp.worker", "--check"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    networks: [backend]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits: { memory: 256m }
+
+networks:
+  backend:
+    internal: true
+  edge: {}
+
+volumes:
+  db_data:
+  queue_data:
+  uploads:

@@ -1,0 +1,28 @@
+# LAYER 3 - PLATFORM: reverse proxy (application-independent).
+# The only container that publishes host ports (see compose.http.yaml / compose.https.yaml).
+# It knows the application only through UPSTREAM (host:port on the "edge" network).
+services:
+  proxy:
+    image: caddy:2-alpine
+    command: ["caddy", "run", "--config", "/etc/caddy/${PROXY_MODE:-http}.Caddyfile", "--adapter", "caddyfile"]
+    environment:
+      UPSTREAM: ${UPSTREAM:-web:8000}
+      MAX_BODY_SIZE: ${MAX_BODY_SIZE:-12MB}
+      SITE_DOMAIN: ${SITE_DOMAIN:-}
+      ACME_EMAIL: ${ACME_EMAIL:-}
+    volumes:
+      - ./platform/caddy:/etc/caddy:ro
+      - caddy_data:/data          # TLS certificates + ACME account: must survive restarts
+      - caddy_config:/config
+    networks: [edge]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits: { memory: 128m }
+
+networks:
+  edge: {}
+
+volumes:
+  caddy_data:
+  caddy_config:

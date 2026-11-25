@@ -1,0 +1,79 @@
+# Azure Learning Series
+
+Hands-on Microsoft Azure proof-of-concepts, one folder per POC. Each POC is **application-independent**: the Azure infrastructure, VM host and platform layers are reusable, and the sample application can be swapped for any containerised app.
+
+| Item | Details |
+|------|---------|
+| Remote | [github.com/Sunil994923/azure-learning-series](https://github.com/Sunil994923/azure-learning-series) (private) |
+| Companion | [devops-learning-series](https://github.com/Sunil994923/devops-learning-series): Docker, DevOps, Jenkins and CI/CD fundamentals used here |
+| Cost model | Azure free trial credit or pay-as-you-go. **Azure is not free**: every POC has a cost section, auto-shutdown and a one-command teardown |
+
+> **Status:** everything that can run without Azure has been tested: the stack builds and passes its smoke test, plus the backup/restore drill, unit tests, shellcheck, and Caddy/compose validation (CI repeats these on every push). The Azure steps (`az` scripts, portal wizard, NSG, HTTPS on a real DNS name) are written against Azure CLI 2.93 but have **not yet been run against a live subscription**. The runbook has a checklist to record that first run.
+
+## Start here
+
+1. **Documentation hub:** [docs/README.md](docs/README.md)
+2. **New to Azure?** Read [docs/00-Start-Here.md](docs/00-Start-Here.md), then the [glossary](docs/00-Azure-Glossary.md).
+3. **Before you create anything:** [cost guardrails](docs/conventions/cost-guardrails.md) and [naming and tagging](docs/conventions/naming-and-tagging.md).
+4. Work through POC-1: [guide](docs/guides/POC-1-Guide-Azure-VM.md) (understand) → [runbook](docs/runbooks/POC-1-Runbook-Azure-VM.md) (do).
+
+## Learning path
+
+| # | POC folder | Focus | Status |
+|---|------------|-------|--------|
+| 1 | [01-azure-vm-poc](01-azure-vm-poc/README.md) | Azure VM end to end: resource group, VNet/NSG, VM, SSH, Docker, reverse proxy, HTTPS, monitoring, backup, security, cost, teardown | ✅ Built (local-tested) |
+| 2 | `02-azure-load-balancer-appgw` | Azure Load Balancer and Application Gateway (+ WAF) in front of several VMs | Planned |
+| 3 | `03-azure-storage-disks` | Managed disks, data disks, Blob Storage, snapshots | Planned |
+| 4 | `04-azure-private-networking` | Private endpoints, private DNS, Bastion, NAT Gateway, managed PaaS database | Planned |
+| 5 | `05-azure-monitor-alerts` | Azure Monitor Agent, Log Analytics, KQL, workbooks, alerting | Planned |
+| 6 | `06-azure-backup-dr` | Azure Backup vault, restore drills, cross-region recovery | Planned |
+| 7 | `07-azure-vm-scale-sets` | VM Scale Sets, autoscale, rolling upgrades | Planned |
+| 8 | `08-azure-iac` | The POC-1 infrastructure as Terraform and Bicep | Planned |
+| 9 | `09-azure-cicd` | GitHub Actions deploying to Azure with OIDC (no stored secrets) | Planned |
+
+Planned POCs are created only when started. [Adding a POC](#adding-a-new-poc) explains the layout each one follows.
+
+## Quick start (POC-1)
+
+```powershell
+git clone https://github.com/Sunil994923/azure-learning-series.git
+cd azure-learning-series\01-azure-vm-poc
+
+# 1) Prove the stack locally first (Docker Desktop) - costs nothing
+Copy-Item .env.example .env            # then set the two passwords (see the file)
+.\ops\compose.ps1 up -d --build --wait
+# open http://localhost:8080
+
+# 2) Then follow the runbook to run the same stack on an Azure VM
+```
+
+## Repository layout
+
+```text
+azure-learning-series/
+├── README.md                    ← you are here
+├── docs/                        # cross-POC documentation
+│   ├── README.md                ← documentation hub
+│   ├── 00-Start-Here.md
+│   ├── 00-Azure-Glossary.md
+│   ├── conventions/             # naming + tagging, cost guardrails (apply to every POC)
+│   ├── guides/                  # POC-N-Guide-*.md   (concepts + every file explained)
+│   └── runbooks/                # POC-N-Runbook-*.md (step-by-step execution)
+├── shared/scripts/              # reused by every POC: preflight, billing check, resource-group cleanup
+├── 01-azure-vm-poc/             # POC-1 (self-contained: infra, host, platform, app, ops, docs)
+├── tools/                       # repo tooling (Markdown link checker)
+└── .github/workflows/ci.yml     # lint, secret scan, tests, full-stack smoke test (no Azure access)
+```
+
+## Adding a new POC
+
+1. Create `NN-short-name/` with `README.md` and a `docs/` folder using the same topic template (what / why / how it works / hands-on / expected output / common errors).
+2. Reuse `shared/scripts/` and follow [naming and tagging](docs/conventions/naming-and-tagging.md): one resource group per POC, so teardown is one command.
+3. Add `docs/guides/POC-N-Guide-*.md` and `docs/runbooks/POC-N-Runbook-*.md`, and link them from [docs/README.md](docs/README.md) and the table above.
+4. Add a path filter and jobs for the folder in [.github/workflows/ci.yml](.github/workflows/ci.yml).
+
+## Rules this repository follows
+
+- **No secrets in Git.** Only `*.example` files are committed; `.env`, `vars.env`, keys and backups are git-ignored, and CI runs gitleaks on the full history.
+- **No real organisation data.** Examples use the bundled sample app and placeholder values (`203.0.113.x` documentation IPs, `example.com`).
+- **Cost first.** Every resource is tagged, every POC lives in its own resource group, and every runbook ends with teardown.

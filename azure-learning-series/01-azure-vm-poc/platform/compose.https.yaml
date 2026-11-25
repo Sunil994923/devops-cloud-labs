@@ -1,0 +1,7 @@
+# PROXY_MODE=https - automatic Let's Encrypt certificate for SITE_DOMAIN.
+# :80 serves only the ACME challenge + redirect to HTTPS; :443 serves the app.
+services:
+  proxy:
+    ports:
+      - "80:80"
+      - "443:443"
