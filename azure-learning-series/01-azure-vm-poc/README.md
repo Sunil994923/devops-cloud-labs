@@ -41,6 +41,8 @@ flowchart LR
 
 Also: [architecture](docs/architecture.md) · [case study](docs/case-study-multi-container-app.md) · [interview questions](docs/interview-questions.md) · [requirements](docs/00-requirements.md)
 
+**Real-world reference:** [Azure VM beginner guide](docs/reference/azure-vm-beginner-guide.md): the full walkthrough used for an actual 5-container app deployment (anonymised), with a section comparing it to POC-1.
+
 **Do it:** [POC-1 runbook](../docs/runbooks/POC-1-Runbook-Azure-VM.md) · **Understand it:** [POC-1 guide](../docs/guides/POC-1-Guide-Azure-VM.md)
 
 ## Folder layout: reusable vs application-specific
@@ -65,7 +67,8 @@ Also: [architecture](docs/architecture.md) · [case study](docs/case-study-multi
 │   ├── deploy.sh, smoke-test.sh, status.sh, backup.sh, restore.sh, install-release.sh   (VM)
 │   └── package.ps1, sync.ps1                                                            (PC)
 ├── .env.example                settings for layers 3 + 4 (copy to .env, never commit .env)
-└── docs/                       topic documents 00–15 + reference
+└── docs/                       topic documents 00–15, architecture, case study
+    └── reference/              real-world beginner guide (anonymised Markdown edition of a PDF)
 ```
 
 ## Quick start (local, free)

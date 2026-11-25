@@ -13,6 +13,8 @@ An internal web application for business users and their customers:
 - **proxy:** Caddy, the only published port.
 - One image for web and worker (different start commands), and a shared volume for uploaded files.
 
+The complete step-by-step guide used for that deployment is available, anonymised, as [reference/azure-vm-beginner-guide.md](reference/azure-vm-beginner-guide.md).
+
 It was proven locally with Docker Compose first, then moved unchanged onto one Ubuntu VM (`Standard_B2s`, 64 GiB disk) on an Azure free trial, reachable at `http://<PUBLIC_IP>:8080` for a demo audience. The longer-term target was a "proper" Azure design: TLS on 443, Bastion, PostgreSQL Flexible Server, Blob Storage, Azure OpenAI and Key Vault behind private endpoints, managed identity, and Azure Monitor.
 
 ## Problems met (or designed against), and what POC-1 does about it

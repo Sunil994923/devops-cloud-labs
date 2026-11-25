@@ -48,6 +48,7 @@ One document per lifecycle topic, in the order you meet them. Each follows the s
 | [case-study-multi-container-app.md](../01-azure-vm-poc/docs/case-study-multi-container-app.md) | Lessons from hosting a real 5-container business app this way |
 | [bring-your-own-app.md](../01-azure-vm-poc/docs/bring-your-own-app.md) | What an application must provide to replace the sample app |
 | [interview-questions.md](../01-azure-vm-poc/docs/interview-questions.md) | Questions and model answers on everything in POC-1 |
+| [reference/azure-vm-beginner-guide.md](../01-azure-vm-poc/docs/reference/azure-vm-beginner-guide.md) | **Real-world reference:** complete beginner guide from an actual 5-container app deployment on an Azure VM (anonymised): wizard, NSG, commands, architecture mapping, cost/security tables, sync, stop/start, checklist |
 
 ## 4. Where do I find...?
 
@@ -58,4 +59,5 @@ One document per lifecycle topic, in the order you meet them. Each follows the s
 | It doesn't work | [14-troubleshooting-and-performance.md](../01-azure-vm-poc/docs/14-troubleshooting-and-performance.md) |
 | How much will this cost / how do I stop paying? | [Cost guardrails](conventions/cost-guardrails.md), [13](../01-azure-vm-poc/docs/13-cost-and-vm-lifecycle.md), [15](../01-azure-vm-poc/docs/15-cleanup-and-decommission.md) |
 | I changed code: how do I update the VM? | [06 §Updating a running deployment](../01-azure-vm-poc/docs/06-deployment-and-reverse-proxy.md#updating-a-running-deployment) |
+| How was a real app deployed this way? | [Azure VM beginner guide](../01-azure-vm-poc/docs/reference/azure-vm-beginner-guide.md) |
 | Can I host my own app instead? | [bring-your-own-app.md](../01-azure-vm-poc/docs/bring-your-own-app.md) |

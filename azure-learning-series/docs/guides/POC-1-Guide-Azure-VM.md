@@ -134,7 +134,7 @@ flowchart TB
 | From | Reused as |
 |------|-----------|
 | [devops-learning-series](https://github.com/Sunil994923/devops-learning-series) | Doc template (what/why/how/hands-on/expected/errors), repo layout (guides, runbooks, per-POC docs), path-filtered CI, link checker, smoke-test/health-check script style, multi-stage Dockerfile, non-root containers |
-| A previous real-world VM deployment | The 5-container split, proxy-timeout, shared-storage, base-URL, Secure-cookie, NSG and stop/start lessons, generalised in the [case study](../../01-azure-vm-poc/docs/case-study-multi-container-app.md). No code or configuration was copied |
+| A previous real-world VM deployment ([anonymised guide](../../01-azure-vm-poc/docs/reference/azure-vm-beginner-guide.md)) | The 5-container split, proxy-timeout, shared-storage, base-URL, Secure-cookie, NSG and stop/start lessons, generalised in the [case study](../../01-azure-vm-poc/docs/case-study-multi-container-app.md). No code or configuration was copied |
 
 ## 6. Self-check
 

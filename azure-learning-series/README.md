@@ -16,6 +16,7 @@ Hands-on Microsoft Azure proof-of-concepts, one folder per POC. Each POC is **ap
 2. **New to Azure?** Read [docs/00-Start-Here.md](docs/00-Start-Here.md), then the [glossary](docs/00-Azure-Glossary.md).
 3. **Before you create anything:** [cost guardrails](docs/conventions/cost-guardrails.md) and [naming and tagging](docs/conventions/naming-and-tagging.md).
 4. Work through POC-1: [guide](docs/guides/POC-1-Guide-Azure-VM.md) (understand) → [runbook](docs/runbooks/POC-1-Runbook-Azure-VM.md) (do).
+5. **Real-world reference:** [Azure VM beginner guide](01-azure-vm-poc/docs/reference/azure-vm-beginner-guide.md), the full walkthrough from an actual 5-container app deployment (anonymised), with a comparison to POC-1.
 
 ## Learning path
 
