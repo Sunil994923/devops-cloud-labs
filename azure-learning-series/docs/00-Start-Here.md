@@ -4,6 +4,11 @@
 
 A set of Azure POCs that you **build, break and tear down yourself**. Each one runs a real, multi-container application on Azure infrastructure that you create step by step. You learn the infrastructure, not the application: the bundled sample app is deliberately small, so every problem you hit is an infrastructure problem.
 
+## Two tracks
+
+- **POC series** (`01-azure-vm-poc`, …): the rest of this page describes it.
+- **Enablement kit** ([`enablement-kit/`](../enablement-kit/README.md)): six sections of shorter scenario labs across Azure, AWS, AKS, Docker, monitoring/storage and serverless. Each section has a PDF study guide, a runbook PDF per scenario and an interview Q&A PDF. Start with its [learning map](../enablement-kit/docs/DevOps-Learning-Map.pdf) and [setup checklist](../enablement-kit/docs/setup.md).
+
 ## How each POC is organised: four layers
 
 POC-1 introduces a layer model that later POCs reuse. Only the top layer knows anything about the application.

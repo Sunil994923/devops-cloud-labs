@@ -2,6 +2,15 @@
 
 Hands-on Microsoft Azure proof-of-concepts, one folder per POC. Each POC is **application-independent**: the Azure infrastructure, VM host and platform layers are reusable, and the sample application can be swapped for any containerised app.
 
+The repository has **two learning tracks**:
+
+| Track | Where | What it is |
+|-------|-------|------------|
+| **POC series** | numbered folders at the root (`01-azure-vm-poc`, …) | Deep, end-to-end builds of one application on Azure, with runnable scripts, code and CI |
+| **Enablement kit** | [`enablement-kit/`](enablement-kit/README.md) | Six sections × five scenario labs (Azure, AWS, AKS, Docker, Monitoring & Storage, Serverless), each with a PDF study guide, step-by-step runbooks and interview Q&A |
+
+The two numberings are independent: POC `01` and enablement-kit section `01` are different things.
+
 | Item | Details |
 |------|---------|
 | Remote | [github.com/Sunil994923/azure-learning-series](https://github.com/Sunil994923/azure-learning-series) (private) |
@@ -17,8 +26,11 @@ Hands-on Microsoft Azure proof-of-concepts, one folder per POC. Each POC is **ap
 3. **Before you create anything:** [cost guardrails](docs/conventions/cost-guardrails.md) and [naming and tagging](docs/conventions/naming-and-tagging.md).
 4. Work through POC-1: [guide](docs/guides/POC-1-Guide-Azure-VM.md) (understand) → [runbook](docs/runbooks/POC-1-Runbook-Azure-VM.md) (do).
 5. **Real-world reference:** [Azure VM beginner guide](01-azure-vm-poc/docs/reference/azure-vm-beginner-guide.md), the full walkthrough from an actual 5-container app deployment (anonymised), with a comparison to POC-1.
+6. **Broader, multi-cloud practice:** the [enablement kit](enablement-kit/README.md): start with its [learning map](enablement-kit/docs/DevOps-Learning-Map.pdf), then pick a section below.
 
 ## Learning path
+
+### Track 1 · POC series
 
 | # | POC folder | Focus | Status |
 |---|------------|-------|--------|
@@ -33,6 +45,19 @@ Hands-on Microsoft Azure proof-of-concepts, one folder per POC. Each POC is **ap
 | 9 | `09-azure-cicd` | GitHub Actions deploying to Azure with OIDC (no stored secrets) | Planned |
 
 Planned POCs are created only when started. [Adding a POC](#adding-a-new-poc) explains the layout each one follows.
+
+### Track 2 · Enablement kit (six sections)
+
+Each section has five scenario labs, each with its own runbook PDF, and a progress table in [enablement-kit/README.md](enablement-kit/README.md#progress).
+
+| # | Section | Focus | Study guide | Interview Q&A |
+|---|---------|-------|-------------|---------------|
+| 1 | [Azure Networking](enablement-kit/01-azure-networking/README.md) | VNets, NSGs, peering, Bastion/jump box, availability zones, private DNS | [PDF](enablement-kit/01-azure-networking/Azure-Networking-Fundamentals-Guide.pdf) | [PDF](enablement-kit/01-azure-networking/Interview-QA-Azure-Networking.pdf) |
+| 2 | [AWS Networking](enablement-kit/02-aws-networking/README.md) | VPC, IGW, private subnets, ALB, NACLs, security groups | [PDF](enablement-kit/02-aws-networking/AWS-Networking-Fundamentals-Guide.pdf) | [PDF](enablement-kit/02-aws-networking/Interview-QA-AWS-Networking.pdf) |
+| 3 | [AKS](enablement-kit/03-aks/README.md) | Rolling updates, PVCs, ingress, HPA, namespaces and quotas | [PDF](enablement-kit/03-aks/AKS-Fundamentals-Guide.pdf) | [PDF](enablement-kit/03-aks/Interview-QA-AKS.pdf) |
+| 4 | [Docker, Compose & Swarm](enablement-kit/04-docker/README.md) | Bridge DNS, Compose, Swarm routing mesh, ELK, encrypted overlay | [PDF](enablement-kit/04-docker/Docker-Networking-Compose-Swarm-Guide.pdf) | [PDF](enablement-kit/04-docker/Interview-QA-Docker-Compose-Swarm.pdf) |
+| 5 | [Azure Monitoring & Storage](enablement-kit/05-azure-monitoring-storage/README.md) | Blob lifecycle, static website, CPU alert, SAS, disk IOPS | [PDF](enablement-kit/05-azure-monitoring-storage/Azure-Monitoring-Storage-Guide.pdf) | [PDF](enablement-kit/05-azure-monitoring-storage/Interview-QA-Azure-Monitoring-Storage.pdf) |
+| 6 | [Serverless (AWS · Azure · GCP)](enablement-kit/06-serverless/README.md) | Lambda, Azure Functions, Logic Apps, Fargate, Cloud Run functions | [PDF](enablement-kit/06-serverless/Serverless-Architecture-Guide.pdf) | [PDF](enablement-kit/06-serverless/Interview-QA-Serverless.pdf) |
 
 ## Quick start (POC-1)
 
@@ -62,6 +87,10 @@ azure-learning-series/
 │   └── runbooks/                # POC-N-Runbook-*.md (step-by-step execution)
 ├── shared/scripts/              # reused by every POC: preflight, billing check, resource-group cleanup
 ├── 01-azure-vm-poc/             # POC-1 (self-contained: infra, host, platform, app, ops, docs)
+├── enablement-kit/              # Track 2: six sections × 5 labs (guides, runbooks, interview Q&A as PDFs)
+│   ├── README.md                ← section index + progress table
+│   ├── docs/  notes/            # kit summary, setup checklist, learning map; study notes
+│   └── 01-azure-networking/ … 06-serverless/   # README + guide + Q&A, and one folder per scenario
 ├── tools/                       # repo tooling (Markdown link checker)
 └── .github/workflows/ci.yml     # lint, secret scan, tests, full-stack smoke test (no Azure access)
 ```

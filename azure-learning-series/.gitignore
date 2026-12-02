@@ -35,6 +35,13 @@ backups/
 *.tfstate.*
 .terraform.lock.hcl
 
+# ---- Cloud CLI state / kubeconfig / Node (from the enablement-kit workspace) ----
+kubeconfig*
+.azure/
+.aws/
+crash.log
+node_modules/
+
 # ---- IDE / OS ----
 .idea/
 .vscode/

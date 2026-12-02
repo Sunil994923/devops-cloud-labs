@@ -57,7 +57,7 @@ Compute is the largest cost of POC-1 and the easiest to cut: a lab used 2 hours 
 | `.env` | Yes | — |
 | Running containers | Restarted automatically by Docker (`restart: unless-stopped`) | Check `./ops/status.sh` |
 | Public IP | **Yes**: Standard SKU is static | URL, `PUBLIC_BASE_URL`, NSG unchanged |
-| Private IP | Usually the same (static by default within the subnet) | — |
+| Private IP | Usually the same: it is dynamic by default but stays with the NIC while the NIC exists; set it to static to guarantee it | — |
 | Temporary disk (`/mnt` on sizes that have one) | **No**: wiped | Never keep data there |
 | **Your** public IP (home ISP) | May change any time | `update-my-ip.sh` if SSH/app times out |
 

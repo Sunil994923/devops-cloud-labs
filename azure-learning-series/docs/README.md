@@ -2,6 +2,8 @@
 
 Everything in this series is Markdown, readable on GitHub. Cross-POC material lives here in `docs/`. Each POC's topic documents live in that POC's own `docs/` folder, so a POC can be copied out and used on its own.
 
+The [enablement kit](../enablement-kit/README.md) (Track 2) keeps its own material inside `enablement-kit/`: PDF guides, runbooks and interview Q&A per section ([§4](#4-enablement-kit-six-sections)). The glossary and conventions below apply to both tracks.
+
 ## 1. Start here
 
 | Document | What it is for |
@@ -50,7 +52,27 @@ One document per lifecycle topic, in the order you meet them. Each follows the s
 | [interview-questions.md](../01-azure-vm-poc/docs/interview-questions.md) | Questions and model answers on everything in POC-1 |
 | [reference/azure-vm-beginner-guide.md](../01-azure-vm-poc/docs/reference/azure-vm-beginner-guide.md) | **Real-world reference:** complete beginner guide from an actual 5-container app deployment on an Azure VM (anonymised): wizard, NSG, commands, architecture mapping, cost/security tables, sync, stop/start, checklist |
 
-## 4. Where do I find...?
+## 4. Enablement kit (six sections)
+
+| Document | What it is for |
+|----------|----------------|
+| [enablement-kit/README.md](../enablement-kit/README.md) | Section index and progress table (30 labs) |
+| [DevOps-Learning-Map.pdf](../enablement-kit/docs/DevOps-Learning-Map.pdf) | How the six sections connect: architecture, request journey, learning path |
+| [enablement-kit/docs/enablement-kit.md](../enablement-kit/docs/enablement-kit.md) | Kit summary, session list, scenario map, points to watch |
+| [enablement-kit/docs/setup.md](../enablement-kit/docs/setup.md) | Tools and cloud-account checklist for all six sections |
+
+| # | Section | Focus | Study guide | Interview Q&A |
+|---|---------|-------|-------------|---------------|
+| 1 | [Azure Networking](../enablement-kit/01-azure-networking/README.md) | VNets, NSGs, peering, Bastion/jump box, availability zones, private DNS | [PDF](../enablement-kit/01-azure-networking/Azure-Networking-Fundamentals-Guide.pdf) | [PDF](../enablement-kit/01-azure-networking/Interview-QA-Azure-Networking.pdf) |
+| 2 | [AWS Networking](../enablement-kit/02-aws-networking/README.md) | VPC, IGW, private subnets, ALB, NACLs, security groups | [PDF](../enablement-kit/02-aws-networking/AWS-Networking-Fundamentals-Guide.pdf) | [PDF](../enablement-kit/02-aws-networking/Interview-QA-AWS-Networking.pdf) |
+| 3 | [AKS](../enablement-kit/03-aks/README.md) | Rolling updates, PVCs, ingress, HPA, namespaces and quotas | [PDF](../enablement-kit/03-aks/AKS-Fundamentals-Guide.pdf) | [PDF](../enablement-kit/03-aks/Interview-QA-AKS.pdf) |
+| 4 | [Docker, Compose & Swarm](../enablement-kit/04-docker/README.md) | Bridge DNS, Compose, Swarm routing mesh, ELK, encrypted overlay | [PDF](../enablement-kit/04-docker/Docker-Networking-Compose-Swarm-Guide.pdf) | [PDF](../enablement-kit/04-docker/Interview-QA-Docker-Compose-Swarm.pdf) |
+| 5 | [Azure Monitoring & Storage](../enablement-kit/05-azure-monitoring-storage/README.md) | Blob lifecycle, static website, CPU alert, SAS, disk IOPS | [PDF](../enablement-kit/05-azure-monitoring-storage/Azure-Monitoring-Storage-Guide.pdf) | [PDF](../enablement-kit/05-azure-monitoring-storage/Interview-QA-Azure-Monitoring-Storage.pdf) |
+| 6 | [Serverless (AWS · Azure · GCP)](../enablement-kit/06-serverless/README.md) | Lambda, Azure Functions, Logic Apps, Fargate, Cloud Run functions | [PDF](../enablement-kit/06-serverless/Serverless-Architecture-Guide.pdf) | [PDF](../enablement-kit/06-serverless/Interview-QA-Serverless.pdf) |
+
+Every scenario folder has a README and a step-by-step runbook PDF; each section README links all five.
+
+## 5. Where do I find...?
 
 | Question | Go to |
 |----------|-------|
@@ -61,3 +83,6 @@ One document per lifecycle topic, in the order you meet them. Each follows the s
 | I changed code: how do I update the VM? | [06 §Updating a running deployment](../01-azure-vm-poc/docs/06-deployment-and-reverse-proxy.md#updating-a-running-deployment) |
 | How was a real app deployed this way? | [Azure VM beginner guide](../01-azure-vm-poc/docs/reference/azure-vm-beginner-guide.md) |
 | Can I host my own app instead? | [bring-your-own-app.md](../01-azure-vm-poc/docs/bring-your-own-app.md) |
+| Labs on AWS, AKS, Docker, Monitoring or Serverless | [Enablement kit](../enablement-kit/README.md) |
+| Interview preparation | POC-1: [interview-questions.md](../01-azure-vm-poc/docs/interview-questions.md) · Enablement kit: one Q&A PDF per section ([§4](#4-enablement-kit-six-sections)) |
+| Where am I in the labs? | [Enablement kit progress table](../enablement-kit/README.md#progress) |

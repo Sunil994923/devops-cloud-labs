@@ -65,3 +65,16 @@ az resource list --tag workload=azlab --query "[].{name:name, type:type, rg:reso
 ```
 
 Portal: **Cost Management → Cost analysis → Group by: Tag → workload**.
+
+## Enablement kit labs
+
+The [enablement kit](../../enablement-kit/README.md) runbooks (PDFs) use a shorter lab pattern, because each scenario is a throwaway lab rather than an environment:
+
+| Item | Enablement kit pattern | Example |
+|------|------------------------|---------|
+| Resource group | `rg-learn-<section#>-<scenario#>` | `rg-learn-01-03` (Azure Networking, scenario 3) |
+| Shared cluster (Section 3) | one AKS cluster for all five labs | `aks-learn` in `rg-learn-03-aks` |
+| Tags | `project=learning`, `scenario=<folder-name>` (+ `owner=<you>`) | `scenario=01-pci-3tier-isolation` |
+| AWS | `Name` tag + `project=learning` on every resource | see each AWS runbook |
+
+Both patterns keep one resource group (or one tag set) per unit of work, so teardown and cost analysis work the same way. Use the names printed in each runbook so its commands work unchanged; use the CAF pattern above for anything you build to keep.
