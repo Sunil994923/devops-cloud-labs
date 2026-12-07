@@ -1,0 +1,136 @@
+# Root copy of devops-learning-series/.github/workflows/ci.yml (consolidated repository).
+# Runs only when devops-learning-series/ or this file changes. The original file is kept unchanged.
+# Monorepo CI — one workflow, path-filtered jobs, no secrets.
+# Free tier: runs only when files under a POC change (or on workflow_dispatch).
+
+name: devops-learning-series CI
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - 'devops-learning-series/**'
+      - '.github/workflows/devops-learning-series.yml'
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - 'devops-learning-series/**'
+      - '.github/workflows/devops-learning-series.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: devops-learning-series
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      poc01: ${{ steps.filter.outputs.poc01 }}
+      poc02: ${{ steps.filter.outputs.poc02 }}
+      poc03: ${{ steps.filter.outputs.poc03 }}
+      poc04: ${{ steps.filter.outputs.poc04 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            poc01:
+              - 'devops-learning-series/01-docker-poc/**'
+            poc02:
+              - 'devops-learning-series/02-devops-poc/**'
+            poc03:
+              - 'devops-learning-series/03-jenkins-poc/**'
+            poc04:
+              - 'devops-learning-series/04-cicd-poc/**'
+
+  poc01-docker:
+    needs: changes
+    if: needs.changes.outputs.poc01 == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: devops-learning-series/01-docker-poc/app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: devops-learning-series/01-docker-poc/app/requirements-dev.txt
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Unit tests
+        run: python -m pytest -v
+      - name: Docker build
+        working-directory: devops-learning-series/01-docker-poc
+        run: docker build -q -t docker-poc:ci app
+
+  poc02-devops:
+    needs: changes
+    if: needs.changes.outputs.poc02 == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: devops-learning-series/02-devops-poc/app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: devops-learning-series/02-devops-poc/app/requirements-dev.txt
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Unit tests
+        run: python -m pytest -v
+
+  poc03-jenkins:
+    needs: changes
+    if: needs.changes.outputs.poc03 == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: devops-learning-series/03-jenkins-poc/app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: devops-learning-series/03-jenkins-poc/app/requirements-dev.txt
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Unit tests
+        run: python -m pytest -v
+
+  poc04-cicd:
+    needs: changes
+    if: needs.changes.outputs.poc04 == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: devops-learning-series/04-cicd-poc/app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: devops-learning-series/04-cicd-poc/app/requirements-dev.txt
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Unit tests
+        run: python -m pytest -v

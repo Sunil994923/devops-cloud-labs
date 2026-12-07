@@ -1,0 +1,134 @@
+# Root copy of azure-learning-series/.github/workflows/ci.yml (consolidated repository).
+# Runs only when azure-learning-series/ or this file changes. The original file is kept unchanged.
+# CI: no Azure credentials and no secrets needed. Nothing here creates cloud resources.
+#   lint     - shellcheck (all *.sh), Markdown relative links          (always)
+#   secrets  - gitleaks scan of the full history                       (always)
+#   poc01-*  - unit tests, Caddy/compose validation, full-stack smoke  (when 01-azure-vm-poc/ changes)
+# Add a "pocNN" filter + jobs when a new POC folder is added.
+
+name: azure-learning-series CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'azure-learning-series/**'
+      - '.github/workflows/azure-learning-series.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'azure-learning-series/**'
+      - '.github/workflows/azure-learning-series.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: azure-learning-series
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      poc01: ${{ steps.filter.outputs.poc01 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            poc01:
+              - 'azure-learning-series/01-azure-vm-poc/**'
+              - 'azure-learning-series/shared/**'
+              - '.github/workflows/azure-learning-series.yml'
+
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
+          find . -name '*.sh' -not -path './.git/*' -print0 | xargs -0 shellcheck -x -P SCRIPTDIR
+      - name: Markdown relative links
+        run: python3 tools/link_check_md.py
+
+  secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks (full history)
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE:/repo" ghcr.io/gitleaks/gitleaks:latest \
+            git /repo --config /repo/azure-learning-series/.gitleaks.toml --redact --no-banner --verbose \
+            --log-opts="-- azure-learning-series"
+
+  poc01-unit-tests:
+    needs: changes
+    if: needs.changes.outputs.poc01 == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: azure-learning-series/01-azure-vm-poc/sample-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: azure-learning-series/01-azure-vm-poc/sample-app/requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest
+
+  poc01-stack:
+    needs: [changes, poc01-unit-tests]
+    if: needs.changes.outputs.poc01 == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: azure-learning-series/01-azure-vm-poc
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create a throwaway .env (random secrets, never stored)
+        run: |
+          cp .env.example .env
+          sed -i "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$(openssl rand -hex 24)/" .env
+          sed -i "s/^REDIS_PASSWORD=.*/REDIS_PASSWORD=$(openssl rand -hex 24)/" .env
+      - name: Validate Caddyfiles
+        run: |
+          for mode in http https; do
+            docker run --rm -e UPSTREAM=web:8000 -e MAX_BODY_SIZE=12MB \
+              -e SITE_DOMAIN=ci.example.com -e ACME_EMAIL=ci@example.com \
+              -v "$PWD/platform/caddy:/etc/caddy:ro" caddy:2-alpine \
+              caddy validate --config "/etc/caddy/$mode.Caddyfile" --adapter caddyfile
+          done
+      - name: Validate compose (http and https modes)
+        run: |
+          ./ops/compose.sh config -q
+          sed 's/^PROXY_MODE=.*/PROXY_MODE=https/; s/^SITE_DOMAIN=.*/SITE_DOMAIN=ci.example.com/; s/^ACME_EMAIL=.*/ACME_EMAIL=ci@example.com/' .env > /tmp/https.env
+          ENV_FILE=/tmp/https.env ./ops/compose.sh config -q
+      - name: Deploy full stack + smoke test (same script as on the VM)
+        run: ./ops/deploy.sh
+      - name: Backup and restore drill
+        run: |
+          BACKUP_DIR="$RUNNER_TEMP/backups" ./ops/backup.sh
+          ./ops/restore.sh "$RUNNER_TEMP"/backups/azlab-db-*.dump "$RUNNER_TEMP"/backups/azlab-uploads-*.tgz --yes
+          ./ops/smoke-test.sh http://127.0.0.1:8080
+      - name: Logs on failure
+        if: failure()
+        run: ./ops/compose.sh logs --no-color --tail 100
+      - name: Tear down
+        if: always()
+        run: ./ops/compose.sh down -v --remove-orphans
