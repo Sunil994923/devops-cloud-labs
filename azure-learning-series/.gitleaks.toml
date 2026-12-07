@@ -1,0 +1,10 @@
+# Secret scanning config (CI job "secrets"). Extends the default gitleaks rules.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Placeholders that are documented as fake"
+regexes = [
+  '''change-me''',
+  '''<[A-Z_]+>''',
+]

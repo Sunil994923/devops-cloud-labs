@@ -1,0 +1,5 @@
+# PROXY_MODE=http - plain HTTP on one port (default 8080). First deploys and IP-only access.
+services:
+  proxy:
+    ports:
+      - "${HTTP_PORT:-8080}:8080"

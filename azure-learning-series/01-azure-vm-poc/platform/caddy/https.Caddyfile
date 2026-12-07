@@ -1,0 +1,12 @@
+# HTTPS mode: Caddy obtains and renews a certificate for SITE_DOMAIN automatically.
+# Requirements: DNS name points at the VM public IP, and port 80 is reachable from
+# the internet (ACME HTTP-01 challenge). 443 can stay restricted to your IP.
+{
+	admin off
+	email {$ACME_EMAIL}
+}
+
+{$SITE_DOMAIN} {
+	import common.caddy
+	header Strict-Transport-Security "max-age=31536000"
+}
