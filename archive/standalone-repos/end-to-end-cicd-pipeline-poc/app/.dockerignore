@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+reports/
+dist/
+tests/
+.coverage
+coverage.xml
+setup.cfg
+requirements-dev.txt
+Dockerfile
+.dockerignore

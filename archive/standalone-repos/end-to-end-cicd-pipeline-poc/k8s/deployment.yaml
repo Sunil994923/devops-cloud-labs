@@ -1,0 +1,51 @@
+# IMAGE_PLACEHOLDER is replaced by scripts/deploy_k8s.sh with the exact image the
+# pipeline built and pushed, e.g. localhost:5000/cicd-demo-app:1.0.0-12-a1b2c3d
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cicd-demo-app
+  namespace: cicd-demo
+  labels:
+    app: cicd-demo-app
+spec:
+  replicas: 2
+  revisionHistoryLimit: 10            # ReplicaSets kept for `kubectl rollout undo`
+  progressDeadlineSeconds: 90         # rollout is marked FAILED if not progressing for 90 s
+  selector:
+    matchLabels:
+      app: cicd-demo-app
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0               # old Pods keep serving until new ones are READY
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: cicd-demo-app
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+      containers:
+        - name: app
+          image: IMAGE_PLACEHOLDER
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: cicd-demo-config
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 250m, memory: 192Mi }
+          readinessProbe:             # a bad release never becomes READY -> rollout stalls
+            httpGet: { path: /ready, port: http }
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet: { path: /health, port: http }
+            initialDelaySeconds: 10
+            periodSeconds: 10
