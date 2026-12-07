@@ -13,10 +13,10 @@
 
 ## Related documents
 
-- **Hands-on runbook (same POC):** [../runbooks/POC-4-Runbook-CICD.md](../runbooks/POC-4-Runbook-CICD.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/runbooks/POC-4-Runbook-CICD.md)
-- **Previous: POC 3:** [../guides/POC-3-Guide-Jenkins.md](../guides/POC-3-Guide-Jenkins.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/guides/POC-3-Guide-Jenkins.md)
-- **Series index:** [../00-Start-Here.md](../00-Start-Here.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/00-Start-Here.md)
-- **Code folder:** [../../04-cicd-poc/](../../04-cicd-poc/) · [GitHub](https://github.com/Sunil994923/devops-learning-series/tree/main/04-cicd-poc)
+- **Hands-on runbook (same POC):** [../runbooks/POC-4-Runbook-CICD.md](../runbooks/POC-4-Runbook-CICD.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/runbooks/POC-4-Runbook-CICD.md)
+- **Previous: POC 3:** [../guides/POC-3-Guide-Jenkins.md](../guides/POC-3-Guide-Jenkins.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/guides/POC-3-Guide-Jenkins.md)
+- **Series index:** [../00-Start-Here.md](../00-Start-Here.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/00-Start-Here.md)
+- **Code folder:** [../../04-cicd-poc/](../../04-cicd-poc/) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/04-cicd-poc)
 
 ## Contents
 
@@ -287,7 +287,7 @@ credential)
 
 An *Inventory* API that reports its build metadata and exposes health, readiness and metrics. `APP_BROKEN=true` (baked in at build time when you simulate a bad release) makes `/health` and `/ready` fail.
 
-**04-cicd-poc/app/app.py  →  https://github.com/Sunil994923/devops-learning-series/blob/main/04-cicd-poc/app/app.py**
+**04-cicd-poc/app/app.py  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/04-cicd-poc/app/app.py**
 
 ```
 """
@@ -387,7 +387,7 @@ if __name__ == "__main__":
     app.run(host=os.getenv("HOST", "127.0.0.1"), port=int(os.getenv("PORT", "8000")))
 ```
 
-**04-cicd-poc/app/tests/test_app.py  →  https://github.com/Sunil994923/devops-learning-series/blob/main/04-cicd-poc/app/tests/test_app.py**
+**04-cicd-poc/app/tests/test_app.py  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/04-cicd-poc/app/tests/test_app.py**
 
 ```
 import pytest
@@ -446,7 +446,7 @@ def test_broken_release_fails_health(client, monkeypatch):
 
 `setup.cfg` configures flake8, pytest and coverage in one place:
 
-**04-cicd-poc/app/setup.cfg  →  https://github.com/Sunil994923/devops-learning-series/blob/main/04-cicd-poc/app/setup.cfg**
+**04-cicd-poc/app/setup.cfg  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/04-cicd-poc/app/setup.cfg**
 
 ```
 # Central configuration for the code-quality tools used by the pipeline.
@@ -469,7 +469,7 @@ omit =
 show_missing = true
 ```
 
-**04-cicd-poc/app/requirements.txt  →  https://github.com/Sunil994923/devops-learning-series/blob/main/04-cicd-poc/app/requirements.txt**
+**04-cicd-poc/app/requirements.txt  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/04-cicd-poc/app/requirements.txt**
 
 ```
 flask==3.1.2
@@ -477,7 +477,7 @@ gunicorn==23.0.0
 prometheus-client==0.23.1
 ```
 
-**04-cicd-poc/app/requirements-dev.txt  →  https://github.com/Sunil994923/devops-learning-series/blob/main/04-cicd-poc/app/requirements-dev.txt**
+**04-cicd-poc/app/requirements-dev.txt  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/04-cicd-poc/app/requirements-dev.txt**
 
 ```
 -r requirements.txt
@@ -487,7 +487,7 @@ flake8==7.3.0
 bandit==1.8.6
 ```
 
-**04-cicd-poc/app/Dockerfile  →  https://github.com/Sunil994923/devops-learning-series/blob/main/04-cicd-poc/app/Dockerfile**
+**04-cicd-poc/app/Dockerfile  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/04-cicd-poc/app/Dockerfile**
 
 ```
 # Production image for the Inventory API (built by the Jenkinsfile, stage "Docker Build").
@@ -525,7 +525,7 @@ HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=3 \
 CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "1", "--threads", "4", "app:app"]
 ```
 
-**04-cicd-poc/app/.dockerignore  →  https://github.com/Sunil994923/devops-learning-series/blob/main/04-cicd-poc/app/.dockerignore**
+**04-cicd-poc/app/.dockerignore  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/04-cicd-poc/app/.dockerignore**
 
 ```
 __pycache__/
@@ -543,7 +543,7 @@ Dockerfile
 .dockerignore
 ```
 
-**04-cicd-poc/VERSION  →  https://github.com/Sunil994923/devops-learning-series/blob/main/04-cicd-poc/VERSION**
+**04-cicd-poc/VERSION  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/04-cicd-poc/VERSION**
 
 ```
 1.0.0
@@ -554,7 +554,7 @@ Dockerfile
 
 Read it together with section 6.3, which explains every stage. Helper functions at the top decide the branch, whether this build deploys, whether it is a manual rollback, and how to roll back.
 
-**04-cicd-poc/Jenkinsfile  →  https://github.com/Sunil994923/devops-learning-series/blob/main/04-cicd-poc/Jenkinsfile**
+**04-cicd-poc/Jenkinsfile  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/04-cicd-poc/Jenkinsfile**
 
 ```
 // =============================================================================
@@ -936,7 +936,7 @@ pipeline {
 
 ## 5.3 Deployment, verification and rollback scripts
 
-**04-cicd-poc/scripts/deploy_docker.sh  →  https://github.com/Sunil994923/devops-learning-series/blob/main/04-cicd-poc/scripts/deploy_docker.sh**
+**04-cicd-poc/scripts/deploy_docker.sh  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/04-cicd-poc/scripts/deploy_docker.sh**
 
 ```
 #!/usr/bin/env bash
@@ -976,7 +976,7 @@ echo "${IMAGE}" > "${STATE_DIR}/current_image"
 echo "==> Container started"
 ```
 
-**04-cicd-poc/scripts/rollback_docker.sh  →  https://github.com/Sunil994923/devops-learning-series/blob/main/04-cicd-poc/scripts/rollback_docker.sh**
+**04-cicd-poc/scripts/rollback_docker.sh  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/04-cicd-poc/scripts/rollback_docker.sh**
 
 ```
 #!/usr/bin/env bash
@@ -1006,7 +1006,7 @@ docker run -d --name "$NAME" -p "${PORT}:8000" -e APP_ENV=docker \
 echo "==> Rollback container started"
 ```
 
-**04-cicd-poc/scripts/health_check.sh  →  https://github.com/Sunil994923/devops-learning-series/blob/main/04-cicd-poc/scripts/health_check.sh**
+**04-cicd-poc/scripts/health_check.sh  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/04-cicd-poc/scripts/health_check.sh**
 
 ```
 #!/usr/bin/env bash
@@ -1064,7 +1064,7 @@ fi
 exit "$fail"
 ```
 
-**04-cicd-poc/scripts/deploy_k8s.sh  →  https://github.com/Sunil994923/devops-learning-series/blob/main/04-cicd-poc/scripts/deploy_k8s.sh**
+**04-cicd-poc/scripts/deploy_k8s.sh  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/04-cicd-poc/scripts/deploy_k8s.sh**
 
 ```
 #!/usr/bin/env bash
@@ -1095,7 +1095,7 @@ kubectl rollout status deployment/cicd-demo-app -n "$NS" --timeout="$TIMEOUT"
 kubectl get pods -n "$NS" -l app=cicd-demo-app -o wide
 ```
 
-**04-cicd-poc/scripts/rollback_k8s.sh  →  https://github.com/Sunil994923/devops-learning-series/blob/main/04-cicd-poc/scripts/rollback_k8s.sh**
+**04-cicd-poc/scripts/rollback_k8s.sh  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/04-cicd-poc/scripts/rollback_k8s.sh**
 
 ```
 #!/usr/bin/env bash
@@ -1124,7 +1124,7 @@ kubectl get deployment cicd-demo-app -n "$NS" -o jsonpath='{.spec.template.spec.
 
 `create-local-repo.sh` is the same script as in POC 3:
 
-**04-cicd-poc/scripts/create-local-repo.sh  →  https://github.com/Sunil994923/devops-learning-series/blob/main/04-cicd-poc/scripts/create-local-repo.sh**
+**04-cicd-poc/scripts/create-local-repo.sh  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/04-cicd-poc/scripts/create-local-repo.sh**
 
 ```
 #!/usr/bin/env bash
@@ -1173,7 +1173,7 @@ echo "Jenkins repository URL for this repo: file:///git/${NAME}.git"
 
 ## 5.4 Kubernetes manifests
 
-**04-cicd-poc/k8s/namespace.yaml  →  https://github.com/Sunil994923/devops-learning-series/blob/main/04-cicd-poc/k8s/namespace.yaml**
+**04-cicd-poc/k8s/namespace.yaml  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/04-cicd-poc/k8s/namespace.yaml**
 
 ```
 apiVersion: v1
@@ -1184,7 +1184,7 @@ metadata:
     app.kubernetes.io/part-of: end-to-end-cicd-pipeline-poc
 ```
 
-**04-cicd-poc/k8s/configmap.yaml  →  https://github.com/Sunil994923/devops-learning-series/blob/main/04-cicd-poc/k8s/configmap.yaml**
+**04-cicd-poc/k8s/configmap.yaml  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/04-cicd-poc/k8s/configmap.yaml**
 
 ```
 apiVersion: v1
@@ -1196,7 +1196,7 @@ data:
   APP_ENV: kubernetes
 ```
 
-**04-cicd-poc/k8s/deployment.yaml  →  https://github.com/Sunil994923/devops-learning-series/blob/main/04-cicd-poc/k8s/deployment.yaml**
+**04-cicd-poc/k8s/deployment.yaml  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/04-cicd-poc/k8s/deployment.yaml**
 
 ```
 # IMAGE_PLACEHOLDER is replaced by scripts/deploy_k8s.sh with the exact image the
@@ -1252,7 +1252,7 @@ spec:
             periodSeconds: 10
 ```
 
-**04-cicd-poc/k8s/service.yaml  →  https://github.com/Sunil994923/devops-learning-series/blob/main/04-cicd-poc/k8s/service.yaml**
+**04-cicd-poc/k8s/service.yaml  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/04-cicd-poc/k8s/service.yaml**
 
 ```
 apiVersion: v1
@@ -1276,7 +1276,7 @@ spec:
 
 ## 5.5 Registry, monitoring and repository files
 
-**04-cicd-poc/infra/docker-compose.registry.yml  →  https://github.com/Sunil994923/devops-learning-series/blob/main/04-cicd-poc/infra/docker-compose.registry.yml**
+**04-cicd-poc/infra/docker-compose.registry.yml  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/04-cicd-poc/infra/docker-compose.registry.yml**
 
 ```
 # Free, local container registry (the open-source "Distribution" registry).
@@ -1301,7 +1301,7 @@ volumes:
   registry-data:
 ```
 
-**04-cicd-poc/monitoring/docker-compose.monitoring.yml  →  https://github.com/Sunil994923/devops-learning-series/blob/main/04-cicd-poc/monitoring/docker-compose.monitoring.yml**
+**04-cicd-poc/monitoring/docker-compose.monitoring.yml  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/04-cicd-poc/monitoring/docker-compose.monitoring.yml**
 
 ```
 # Final step of the journey: monitor what the pipeline deployed.
@@ -1321,7 +1321,7 @@ services:
     restart: unless-stopped
 ```
 
-**04-cicd-poc/monitoring/prometheus.yml  →  https://github.com/Sunil994923/devops-learning-series/blob/main/04-cicd-poc/monitoring/prometheus.yml**
+**04-cicd-poc/monitoring/prometheus.yml  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/04-cicd-poc/monitoring/prometheus.yml**
 
 ```
 global:
@@ -1336,7 +1336,7 @@ scrape_configs:
         labels: { target: kubernetes }
 ```
 
-**04-cicd-poc/.env.example  →  https://github.com/Sunil994923/devops-learning-series/blob/main/04-cicd-poc/.env.example**
+**04-cicd-poc/.env.example  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/04-cicd-poc/.env.example**
 
 ```
 # Local settings for the helper compose files (copy to .env - git-ignored).
@@ -1350,7 +1350,7 @@ REGISTRY_PORT=5000
 DOCKERHUB_USERNAME=your-dockerhub-username
 ```
 
-**04-cicd-poc/.gitignore  →  https://github.com/Sunil994923/devops-learning-series/blob/main/04-cicd-poc/.gitignore**
+**04-cicd-poc/.gitignore  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/04-cicd-poc/.gitignore**
 
 ```
 # Secrets / local settings
@@ -1385,7 +1385,7 @@ reports-pip-freeze.txt
 Thumbs.db
 ```
 
-**04-cicd-poc/.gitattributes  →  https://github.com/Sunil994923/devops-learning-series/blob/main/04-cicd-poc/.gitattributes**
+**04-cicd-poc/.gitattributes  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/04-cicd-poc/.gitattributes**
 
 ```
 * text=auto
@@ -1695,7 +1695,7 @@ kubectl rollout history deployment/cicd-demo-app -n cicd-demo
 
 Not used in the local setup. It shows the same test → build → push flow on GitHub Actions with credentials from **GitHub Secrets** (`DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN`), and runs only when started manually.
 
-**04-cicd-poc/.github/workflows/publish-dockerhub.yml  →  https://github.com/Sunil994923/devops-learning-series/blob/main/04-cicd-poc/.github/workflows/publish-dockerhub.yml**
+**04-cicd-poc/.github/workflows/publish-dockerhub.yml  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/04-cicd-poc/.github/workflows/publish-dockerhub.yml**
 
 ```
 # OPTIONAL - demonstrates GitHub Secrets for CI/CD credentials.

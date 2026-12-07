@@ -65,9 +65,9 @@ Copy the token (`github_pat_...`) – it is shown only once. **Don't paste it an
 ### Step 3 – Test access with a Pipeline job
 **New Item** → `jenkins-github-integration-poc` → **Pipeline** →
 - **Definition:** *Pipeline script from SCM* · **SCM:** Git
-- **Repository URL:** `https://github.com/Sunil994923/devops-learning-series.git`
+- **Repository URL:** `https://github.com/Sunil994923/devops-cloud-labs.git`
 - **Credentials:** `github-pat`
-- **Branch Specifier:** `*/main` · **Script Path:** `03-jenkins-poc/Jenkinsfile` (monorepo) or `Jenkinsfile` (lab copy under `devops-labs`)
+- **Branch Specifier:** `*/main` · **Script Path:** `devops-learning-series/03-jenkins-poc/Jenkinsfile` (monorepo) or `Jenkinsfile` (lab copy under `devops-labs`)
 - **Save → Build Now**
 
 **Expected:** the console shows `Cloning repository https://github.com/...` → `Commit a1b2c3d by ...` and all stages turn green. (If the URL field shows a red error right after you select credentials, the token or permissions are wrong.)

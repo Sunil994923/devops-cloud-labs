@@ -13,8 +13,8 @@ The two numberings are independent: POC `01` and enablement-kit section `01` are
 
 | Item | Details |
 |------|---------|
-| Remote | [github.com/Sunil994923/azure-learning-series](https://github.com/Sunil994923/azure-learning-series) (private) |
-| Companion | [devops-learning-series](https://github.com/Sunil994923/devops-learning-series): Docker, DevOps, Jenkins and CI/CD fundamentals used here |
+| Remote | [github.com/Sunil994923/devops-cloud-labs/tree/main/azure-learning-series](https://github.com/Sunil994923/devops-cloud-labs/tree/main/azure-learning-series) (private) |
+| Companion | [devops-learning-series](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series): Docker, DevOps, Jenkins and CI/CD fundamentals used here |
 | Cost model | Azure free trial credit or pay-as-you-go. **Azure is not free**: every POC has a cost section, auto-shutdown and a one-command teardown |
 
 > **Status:** everything that can run without Azure has been tested: the stack builds and passes its smoke test, plus the backup/restore drill, unit tests, shellcheck, and Caddy/compose validation (CI repeats these on every push). The Azure steps (`az` scripts, portal wizard, NSG, HTTPS on a real DNS name) are written against Azure CLI 2.93 but have **not yet been run against a live subscription**. The runbook has a checklist to record that first run.
@@ -62,8 +62,8 @@ Each section has five scenario labs, each with its own runbook PDF, and a progre
 ## Quick start (POC-1)
 
 ```powershell
-git clone https://github.com/Sunil994923/azure-learning-series.git
-cd azure-learning-series\01-azure-vm-poc
+git clone https://github.com/Sunil994923/devops-cloud-labs.git
+cd devops-cloud-labs\azure-learning-series\01-azure-vm-poc
 
 # 1) Prove the stack locally first (Docker Desktop) - costs nothing
 Copy-Item .env.example .env            # then set the two passwords (see the file)

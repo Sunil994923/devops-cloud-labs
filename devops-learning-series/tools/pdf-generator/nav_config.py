@@ -1,7 +1,8 @@
 """Related-document and naming config for the monorepo PDFs."""
-GH = "https://github.com/Sunil994923/devops-learning-series"
-GH_BLOB = GH + "/blob/main"
-GH_TREE = GH + "/tree/main"
+GH_REPO = "https://github.com/Sunil994923/devops-cloud-labs"
+GH = GH_REPO + "/tree/main/devops-learning-series"   # this series inside the devops-cloud-labs repo
+GH_BLOB = GH_REPO + "/blob/main/devops-learning-series"
+GH_TREE = GH_REPO + "/tree/main/devops-learning-series"
 
 # Output PDF basenames under docs/
 GUIDES = {
@@ -33,11 +34,11 @@ def related_for(kind: str, n: int) -> dict:
     poc = POCS[n]
     if kind == "guide":
         pair = ("Hands-on runbook (same POC)", f"../runbooks/{runbook}",
-                f"{GH}/blob/main/docs/runbooks/{runbook}")
+                f"{GH_BLOB}/docs/runbooks/{runbook}")
         doc_type = "Guide"
     else:
         pair = ("Theory guide (same POC)", f"../guides/{guide}",
-                f"{GH}/blob/main/docs/guides/{guide}")
+                f"{GH_BLOB}/docs/guides/{guide}")
         doc_type = "Runbook"
 
     prev = next_ = None
@@ -45,12 +46,12 @@ def related_for(kind: str, n: int) -> dict:
         prev_name = GUIDES[n - 1] if kind == "guide" else RUNBOOKS[n - 1]
         folder = "guides" if kind == "guide" else "runbooks"
         prev = (f"Previous: POC {n - 1}", f"../{folder}/{prev_name}",
-                f"{GH}/blob/main/docs/{folder}/{prev_name}")
+                f"{GH_BLOB}/docs/{folder}/{prev_name}")
     if n < 4:
         next_name = GUIDES[n + 1] if kind == "guide" else RUNBOOKS[n + 1]
         folder = "guides" if kind == "guide" else "runbooks"
         next_ = (f"Next: POC {n + 1}", f"../{folder}/{next_name}",
-                 f"{GH}/blob/main/docs/{folder}/{next_name}")
+                 f"{GH_BLOB}/docs/{folder}/{next_name}")
 
     return {
         "doc_type": doc_type,
@@ -60,6 +61,6 @@ def related_for(kind: str, n: int) -> dict:
         "prev": prev,
         "next": next_,
         "start_here": ("Series index", f"../{START_HERE}",
-                       f"{GH}/blob/main/docs/{START_HERE}"),
+                       f"{GH_BLOB}/docs/{START_HERE}"),
         "code": ("Code folder", f"../../{poc}/", f"{GH_TREE}/{poc}"),
     }

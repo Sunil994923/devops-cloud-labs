@@ -13,10 +13,10 @@
 
 ## Related documents
 
-- **Hands-on runbook (same POC):** [../runbooks/POC-1-Runbook-Docker.md](../runbooks/POC-1-Runbook-Docker.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/runbooks/POC-1-Runbook-Docker.md)
-- **Next: POC 2:** [../guides/POC-2-Guide-DevOps.md](../guides/POC-2-Guide-DevOps.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/guides/POC-2-Guide-DevOps.md)
-- **Series index:** [../00-Start-Here.md](../00-Start-Here.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/00-Start-Here.md)
-- **Code folder:** [../../01-docker-poc/](../../01-docker-poc/) · [GitHub](https://github.com/Sunil994923/devops-learning-series/tree/main/01-docker-poc)
+- **Hands-on runbook (same POC):** [../runbooks/POC-1-Runbook-Docker.md](../runbooks/POC-1-Runbook-Docker.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/runbooks/POC-1-Runbook-Docker.md)
+- **Next: POC 2:** [../guides/POC-2-Guide-DevOps.md](../guides/POC-2-Guide-DevOps.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/guides/POC-2-Guide-DevOps.md)
+- **Series index:** [../00-Start-Here.md](../00-Start-Here.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/00-Start-Here.md)
+- **Code folder:** [../../01-docker-poc/](../../01-docker-poc/) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/01-docker-poc)
 
 ## Contents
 
@@ -534,7 +534,7 @@ Create every file below inside `C:\Sunil\devops-labs\01-docker-poc`. The path ab
 
 A small Flask API. All configuration comes from environment variables (12-factor style), exactly how containers are configured in real projects. Redis is imported lazily so the app also runs without it.
 
-**01-docker-poc/app/app.py  →  https://github.com/Sunil994923/devops-learning-series/blob/main/01-docker-poc/app/app.py**
+**01-docker-poc/app/app.py  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/01-docker-poc/app/app.py**
 
 ```
 """
@@ -642,7 +642,7 @@ if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.getenv("PORT", "5000")))
 ```
 
-**01-docker-poc/app/requirements.txt  →  https://github.com/Sunil994923/devops-learning-series/blob/main/01-docker-poc/app/requirements.txt**
+**01-docker-poc/app/requirements.txt  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/01-docker-poc/app/requirements.txt**
 
 ```
 flask==3.1.2
@@ -650,14 +650,14 @@ gunicorn==23.0.0
 redis==6.4.0
 ```
 
-**01-docker-poc/app/requirements-dev.txt  →  https://github.com/Sunil994923/devops-learning-series/blob/main/01-docker-poc/app/requirements-dev.txt**
+**01-docker-poc/app/requirements-dev.txt  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/01-docker-poc/app/requirements-dev.txt**
 
 ```
 -r requirements.txt
 pytest==8.4.2
 ```
 
-**01-docker-poc/app/pytest.ini  →  https://github.com/Sunil994923/devops-learning-series/blob/main/01-docker-poc/app/pytest.ini**
+**01-docker-poc/app/pytest.ini  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/01-docker-poc/app/pytest.ini**
 
 ```
 [pytest]
@@ -671,7 +671,7 @@ testpaths = tests
 
 The tests replace Redis with a fake object and redirect `DATA_DIR` to a temporary folder, so they run anywhere without Docker.
 
-**01-docker-poc/app/tests/test_app.py  →  https://github.com/Sunil994923/devops-learning-series/blob/main/01-docker-poc/app/tests/test_app.py**
+**01-docker-poc/app/tests/test_app.py  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/01-docker-poc/app/tests/test_app.py**
 
 ```
 """Unit tests - run with:  pytest -v   (from the app/ folder)"""
@@ -754,7 +754,7 @@ cd ..
 
 This version works but has four problems you will measure in exercise 6.2: a huge base image, a cache-unfriendly instruction order, running as root, and the development server.
 
-**01-docker-poc/app/Dockerfile.basic  →  https://github.com/Sunil994923/devops-learning-series/blob/main/01-docker-poc/app/Dockerfile.basic**
+**01-docker-poc/app/Dockerfile.basic  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/01-docker-poc/app/Dockerfile.basic**
 
 ```
 # =============================================================================
@@ -783,7 +783,7 @@ CMD ["python", "app.py"]
 
 Read the numbered comments: each one fixes one problem of the naive version. This file is also used by Compose.
 
-**01-docker-poc/app/Dockerfile  →  https://github.com/Sunil994923/devops-learning-series/blob/main/01-docker-poc/app/Dockerfile**
+**01-docker-poc/app/Dockerfile  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/01-docker-poc/app/Dockerfile**
 
 ```
 # =============================================================================
@@ -846,7 +846,7 @@ CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--access-logfile",
 | `HEALTHCHECK ... urlopen(.../health)` | `urlopen` raises on errors → non-zero exit → unhealthy |
 | `CMD ["gunicorn", ...]` (exec form) | Production WSGI server; it is PID 1 and receives SIGTERM |
 
-**01-docker-poc/app/.dockerignore  →  https://github.com/Sunil994923/devops-learning-series/blob/main/01-docker-poc/app/.dockerignore**
+**01-docker-poc/app/.dockerignore  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/01-docker-poc/app/.dockerignore**
 
 ```
 # Files excluded from the build context (smaller, faster, safer builds)
@@ -867,7 +867,7 @@ Dockerfile*
 
 Stage `test` installs pytest and runs the tests; stage `runtime` starts clean and copies only `app.py` from the tested stage. A failing test stops the build.
 
-**01-docker-poc/app/Dockerfile.multistage  →  https://github.com/Sunil994923/devops-learning-series/blob/main/01-docker-poc/app/Dockerfile.multistage**
+**01-docker-poc/app/Dockerfile.multistage  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/01-docker-poc/app/Dockerfile.multistage**
 
 ```
 # =============================================================================
@@ -919,7 +919,7 @@ CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--access-logfile",
 
 ## 5.5 Docker Compose and nginx
 
-**01-docker-poc/compose/docker-compose.yml  →  https://github.com/Sunil994923/devops-learning-series/blob/main/01-docker-poc/compose/docker-compose.yml**
+**01-docker-poc/compose/docker-compose.yml  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/01-docker-poc/compose/docker-compose.yml**
 
 ```
 # =============================================================================
@@ -1004,7 +1004,7 @@ volumes:
 | no `ports:` on `web` | Replicas are reachable only through nginx, so they can scale freely |
 | `./nginx/nginx.conf:...:ro` | Read-only bind mount of the proxy configuration |
 
-**01-docker-poc/compose/nginx/nginx.conf  →  https://github.com/Sunil994923/devops-learning-series/blob/main/01-docker-poc/compose/nginx/nginx.conf**
+**01-docker-poc/compose/nginx/nginx.conf  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/01-docker-poc/compose/nginx/nginx.conf**
 
 ```
 # Reverse proxy in front of the Flask containers.
@@ -1031,7 +1031,7 @@ server {
 
 ## 5.6 The deployment script
 
-**01-docker-poc/scripts/deploy.sh  →  https://github.com/Sunil994923/devops-learning-series/blob/main/01-docker-poc/scripts/deploy.sh**
+**01-docker-poc/scripts/deploy.sh  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/01-docker-poc/scripts/deploy.sh**
 
 ```
 #!/usr/bin/env bash
@@ -1110,7 +1110,7 @@ exit 1
 
 ## 5.7 Configuration and repository hygiene files
 
-**01-docker-poc/.env.example  →  https://github.com/Sunil994923/devops-learning-series/blob/main/01-docker-poc/.env.example**
+**01-docker-poc/.env.example  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/01-docker-poc/.env.example**
 
 ```
 # Copy to compose/.env and adjust:   cp .env.example compose/.env
@@ -1125,7 +1125,7 @@ NGINX_PORT=8080
 DOCKERHUB_USERNAME=your-dockerhub-username
 ```
 
-**01-docker-poc/.gitignore  →  https://github.com/Sunil994923/devops-learning-series/blob/main/01-docker-poc/.gitignore**
+**01-docker-poc/.gitignore  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/01-docker-poc/.gitignore**
 
 ```
 # Secrets / local config
@@ -1155,7 +1155,7 @@ lab-data/
 Thumbs.db
 ```
 
-**01-docker-poc/.gitattributes  →  https://github.com/Sunil994923/devops-learning-series/blob/main/01-docker-poc/.gitattributes**
+**01-docker-poc/.gitattributes  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/01-docker-poc/.gitattributes**
 
 ```
 # Shell scripts and container files must keep LF line endings,

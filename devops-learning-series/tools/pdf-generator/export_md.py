@@ -51,7 +51,7 @@ def pdf_to_md_href(href: str) -> str:
         return href
     # GitHub blob PDF -> MD
     href = re.sub(
-        r"(https://github\.com/Sunil994923/devops-learning-series/blob/main/docs/[^\s\)]+)\.pdf",
+        r"(https://github\.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/[^\s\)]+)\.pdf",
         r"\1.md",
         href,
     )

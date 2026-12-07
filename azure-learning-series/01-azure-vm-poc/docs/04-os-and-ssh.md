@@ -65,7 +65,7 @@ Now `ssh azlab` and `scp file azlab:~` just work.
 cloud-init status --wait            # if created with cloud-init: wait for "status: done"
 sudo apt-get update && sudo apt-get -y upgrade
 # Get the repo's host scripts onto the VM: either upload the POC (doc 06, sync.ps1) or:
-#   git clone https://github.com/Sunil994923/azure-learning-series.git   (private repo: needs a token)
+#   git clone https://github.com/Sunil994923/devops-cloud-labs.git   (private repo: needs a token)
 cd ~/azlab/01-azure-vm-poc          # after sync.ps1
 ./host/os-updates.sh                # unattended security upgrades + reboot-pending check
 ./host/swap.sh                      # 2 GiB swap (essential on 1 GiB sizes, cheap insurance on B2s)

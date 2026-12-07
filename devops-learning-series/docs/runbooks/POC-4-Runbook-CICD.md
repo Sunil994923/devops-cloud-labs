@@ -7,16 +7,16 @@
 - **Machine:** Windows laptop: Docker Desktop + Git Bash + **Jenkins from POC 3** still running on :8080
 - **Working folder:** `C:\Sunil\devops-labs\04-cicd-poc` (+ shared `git-server` from POC 3)
 - **Companion guide:** [POC-4-Guide-CICD.md](../guides/POC-4-Guide-CICD.md) — every stage explained
-- **Code:** [04-cicd-poc](https://github.com/Sunil994923/devops-learning-series/tree/main/04-cicd-poc)
+- **Code:** [04-cicd-poc](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/04-cicd-poc)
 - **Depends on:** POC 3 Jenkins compose stack — this repo does **not** ship its own Jenkins
 
 
 ## Related documents
 
-- **Theory guide (same POC):** [../guides/POC-4-Guide-CICD.md](../guides/POC-4-Guide-CICD.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/guides/POC-4-Guide-CICD.md)
-- **Previous: POC 3:** [../runbooks/POC-3-Runbook-Jenkins.md](../runbooks/POC-3-Runbook-Jenkins.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/runbooks/POC-3-Runbook-Jenkins.md)
-- **Series index:** [../00-Start-Here.md](../00-Start-Here.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/00-Start-Here.md)
-- **Code folder:** [../../04-cicd-poc/](../../04-cicd-poc/) · [GitHub](https://github.com/Sunil994923/devops-learning-series/tree/main/04-cicd-poc)
+- **Theory guide (same POC):** [../guides/POC-4-Guide-CICD.md](../guides/POC-4-Guide-CICD.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/guides/POC-4-Guide-CICD.md)
+- **Previous: POC 3:** [../runbooks/POC-3-Runbook-Jenkins.md](../runbooks/POC-3-Runbook-Jenkins.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/runbooks/POC-3-Runbook-Jenkins.md)
+- **Series index:** [../00-Start-Here.md](../00-Start-Here.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/00-Start-Here.md)
+- **Code folder:** [../../04-cicd-poc/](../../04-cicd-poc/) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/04-cicd-poc)
 
 ## Contents
 
@@ -81,7 +81,7 @@ cd /c/Sunil/devops-labs/04-cicd-poc
 cp .env.example .env
 ```
 
-> **NOTE:** Preferred learning mode: copy the POC folder to `devops-labs` so Jenkins Script Path stays `Jenkinsfile`. If Jenkins checks out the whole monorepo, use Script Path `04-cicd-poc/Jenkinsfile` and wrap work in `dir('04-cicd-poc')`.
+> **NOTE:** Preferred learning mode: copy the POC folder to `devops-labs` so Jenkins Script Path stays `Jenkinsfile`. If Jenkins checks out the whole monorepo, use Script Path `devops-learning-series/04-cicd-poc/Jenkinsfile` and wrap work in `dir('devops-learning-series/04-cicd-poc')`.
 
 
 # Step 2 · Local registry + local Git remote

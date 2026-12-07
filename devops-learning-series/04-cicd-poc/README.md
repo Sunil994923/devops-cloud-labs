@@ -24,8 +24,8 @@ This project is the release pipeline only. Start (or keep) Jenkins from POC 3 at
 
 | Field | Value |
 |-------|--------|
-| Script Path | `04-cicd-poc/Jenkinsfile` |
-| Pipeline steps | Wrap shell/`docker`/`pytest` steps in `dir('04-cicd-poc') { … }` so paths match the POC layout |
+| Script Path | `devops-learning-series/04-cicd-poc/Jenkinsfile` |
+| Pipeline steps | Wrap shell/`docker`/`pytest` steps in `dir('devops-learning-series/04-cicd-poc') { … }` so paths match the POC layout |
 
 POC 3 Jenkins must already be running and able to clone the same SCM URL you configure here.
 
@@ -51,7 +51,7 @@ git push -u local main
 
 # 2) Jenkins: New Item → Pipeline → Pipeline script from SCM
 #    Repository URL: file:///…/cicd-poc.git  (lab copy — preferred)
-#    Script Path: Jenkinsfile   OR   04-cicd-poc/Jenkinsfile if SCM is the monorepo
+#    Script Path: Jenkinsfile   OR   devops-learning-series/04-cicd-poc/Jenkinsfile if SCM is the monorepo
 #    Save → Build Now
 ```
 
@@ -75,7 +75,7 @@ cd app && pip install -r requirements-dev.txt && pytest -v
 ## Troubleshooting
 
 - Guide PDF § health checks & rollback; [docs/06-health-checks-failure-rollback.md](docs/06-health-checks-failure-rollback.md)
-- Wrong working directory in Jenkins when using monorepo SCM — add `dir('04-cicd-poc')`
+- Wrong working directory in Jenkins when using monorepo SCM — add `dir('devops-learning-series/04-cicd-poc')`
 - Registry not reachable from Jenkins agent — confirm `infra/docker-compose.registry.yml` and network
 
 

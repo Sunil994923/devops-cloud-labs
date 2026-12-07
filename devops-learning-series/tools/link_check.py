@@ -4,7 +4,8 @@ from pathlib import Path
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
-GH = "https://github.com/Sunil994923/devops-learning-series"
+GH = "https://github.com/Sunil994923/devops-cloud-labs"
+SUB = "/main/devops-learning-series/"  # this series is a folder of devops-cloud-labs
 checked = []
 failed = []
 md_link = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
@@ -28,8 +29,8 @@ def main():
         text = md.read_text(encoding="utf-8")
         for _label, href in md_link.findall(text):
             if href.startswith("http"):
-                if href.startswith(GH) and "/main/" in href:
-                    path = href.split("/main/", 1)[-1].split("#")[0]
+                if href.startswith(GH) and SUB in href:
+                    path = href.split(SUB, 1)[-1].split("#")[0]
                     local = ROOT / unquote(path)
                     ok = local.exists()
                     checked.append(("gh", href, ok))

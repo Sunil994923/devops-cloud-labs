@@ -46,6 +46,6 @@ The `infra/azure-cli/*.sh` scripts are Bash. On Windows run them from **Git Bash
 
 ## Prerequisites
 
-- The [devops-learning-series](https://github.com/Sunil994923/devops-learning-series) Docker POC, or equivalent knowledge of images, containers, volumes, networks and Compose.
+- The [devops-learning-series](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series) Docker POC, or equivalent knowledge of images, containers, volumes, networks and Compose.
 - An Azure subscription (free trial or pay-as-you-go): see [cost guardrails](conventions/cost-guardrails.md) **before** creating it.
 - Full list: [POC-1 requirements](../01-azure-vm-poc/docs/00-requirements.md).

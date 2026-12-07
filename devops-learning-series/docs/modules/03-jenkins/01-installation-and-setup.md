@@ -36,8 +36,8 @@ flowchart LR
 
 ### Step 1 – Configure and start
 ```bash
-git clone https://github.com/Sunil994923/devops-learning-series.git
-cp -r devops-learning-series/03-jenkins-poc /c/Sunil/devops-labs/
+git clone https://github.com/Sunil994923/devops-cloud-labs.git
+cp -r devops-cloud-labs/devops-learning-series/03-jenkins-poc /c/Sunil/devops-labs/
 cd /c/Sunil/devops-labs/03-jenkins-poc
 cp .env.example .env              # Linux hosts: set DOCKER_GID=$(stat -c %g /var/run/docker.sock)
 docker compose up -d --build      # first build ~3-5 min (downloads Jenkins + plugins)

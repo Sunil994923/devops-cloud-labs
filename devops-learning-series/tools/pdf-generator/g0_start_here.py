@@ -1,5 +1,5 @@
 from guide_render import *
-from nav_config import GH, GUIDES, RUNBOOKS, POCS, START_HERE, COMPLETE_GUIDE
+from nav_config import GH, GH_BLOB, GH_TREE, GUIDES, RUNBOOKS, POCS, START_HERE, COMPLETE_GUIDE
 
 KICKER = "DEVOPS LEARNING SERIES · INDEX"
 TITLE = "Start here · DevOps learning series"
@@ -19,7 +19,7 @@ RELATED = {
     "poc_folder": "",
     "pair": None,
     "prev": None,
-    "next": ("First guide: POC 1 Docker", f"guides/{GUIDES[1]}", f"{GH}/blob/main/docs/guides/{GUIDES[1]}"),
+    "next": ("First guide: POC 1 Docker", f"guides/{GUIDES[1]}", f"{GH_BLOB}/docs/guides/{GUIDES[1]}"),
     "start_here": None,
     "code": ("Monorepo root", "../../", f"{GH}"),
 }
@@ -36,7 +36,7 @@ BLOCKS = [
     H1("How to use the series"),
     P(f"New to the series? Open the consolidated walkthrough first: "
       f"{alink(COMPLETE_GUIDE, COMPLETE_GUIDE)} "
-      f"(GitHub: {alink(COMPLETE_GUIDE, GH + '/blob/main/docs/' + COMPLETE_GUIDE)}). "
+      f"(GitHub: {alink(COMPLETE_GUIDE, GH_BLOB + '/docs/' + COMPLETE_GUIDE)}). "
       "It covers prerequisites, every POC in order, validation, troubleshooting, and links to all Guides/Runbooks."),
     N(["**Read the Guide** for that POC (theory, architecture, every file explained).",
        "**Follow the Runbook** step by step (commands, expected results, CHECK boxes).",
@@ -50,25 +50,25 @@ BLOCKS = [
       [["1 Docker",
         alink(GUIDES[1], f"guides/{GUIDES[1]}"),
         alink(RUNBOOKS[1], f"runbooks/{RUNBOOKS[1]}"),
-        alink(POCS[1], f"{GH}/tree/main/{POCS[1]}"),
+        alink(POCS[1], f"{GH_TREE}/{POCS[1]}"),
         "Images, Compose, registry, deploy + rollback"],
        ["2 DevOps",
         alink(GUIDES[2], f"guides/{GUIDES[2]}"),
         alink(RUNBOOKS[2], f"runbooks/{RUNBOOKS[2]}"),
-        alink(POCS[2], f"{GH}/tree/main/{POCS[2]}"),
+        alink(POCS[2], f"{GH_TREE}/{POCS[2]}"),
         "Local Git + CI gate, env config, Terraform, monitoring, K8s manifests"],
        ["3 Jenkins",
         alink(GUIDES[3], f"guides/{GUIDES[3]}"),
         alink(RUNBOOKS[3], f"runbooks/{RUNBOOKS[3]}"),
-        alink(POCS[3], f"{GH}/tree/main/{POCS[3]}"),
+        alink(POCS[3], f"{GH_TREE}/{POCS[3]}"),
         "Jenkins in Docker, Freestyle chain, local push hook (GitHub optional)"],
        ["4 CI/CD",
         alink(GUIDES[4], f"guides/{GUIDES[4]}"),
         alink(RUNBOOKS[4], f"runbooks/{RUNBOOKS[4]}"),
-        alink(POCS[4], f"{GH}/tree/main/{POCS[4]}"),
+        alink(POCS[4], f"{GH_TREE}/{POCS[4]}"),
         "12-stage pipeline, registry, health checks, auto + manual rollback"]],
       [0.12, 0.22, 0.22, 0.18, 0.26]),
-    P(f"GitHub fallback for this index: {alink(START_HERE, GH + '/blob/main/docs/' + START_HERE)}. "
+    P(f"GitHub fallback for this index: {alink(START_HERE, GH_BLOB + '/docs/' + START_HERE)}. "
       f"PDF viewers that block relative file links can open the files from the repo instead."),
 
     H1("Prerequisites"),
@@ -87,8 +87,8 @@ BLOCKS = [
 
     H1("Optional: Jenkins Script Path in this monorepo"),
     P("The learning path copies each POC to `devops-labs` so Script Path stays `Jenkinsfile`. "
-      "If you point Jenkins at this monorepo instead, use Script Path `04-cicd-poc/Jenkinsfile` "
-      "(and wrap pipeline work in `dir('04-cicd-poc')`), or the equivalent for POC 3."),
+      "If you point Jenkins at this monorepo instead, use Script Path `devops-learning-series/04-cicd-poc/Jenkinsfile` "
+      "(and wrap pipeline work in `dir('devops-learning-series/04-cicd-poc')`), or the equivalent for POC 3."),
 
     CHECK("Start with [POC 1 Guide](guides/" + GUIDES[1] + ") then [POC 1 Runbook](runbooks/" + RUNBOOKS[1] + ")."),
 ]

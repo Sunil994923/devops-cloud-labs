@@ -21,7 +21,7 @@
 
 ## Knowledge
 
-- Docker basics: images, containers, volumes, networks, Compose ([devops-learning-series POC-1](https://github.com/Sunil994923/devops-learning-series)).
+- Docker basics: images, containers, volumes, networks, Compose ([devops-learning-series POC-1](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series)).
 - Basic Linux shell: `cd`, `ls`, `cat`, `nano`, `sudo`, `systemctl`.
 - Basic networking: IP address, port, CIDR (`10.10.1.0/24` = 256 addresses), DNS.
 

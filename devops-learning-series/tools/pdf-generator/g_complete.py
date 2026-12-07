@@ -1,5 +1,5 @@
 from guide_render import *
-from nav_config import GH, GH_TREE, GH_BLOB, GUIDES, RUNBOOKS, POCS, START_HERE
+from nav_config import GH, GH_REPO, GH_TREE, GH_BLOB, GUIDES, RUNBOOKS, POCS, START_HERE
 
 MASTER = "00-Complete-Implementation-Guide.pdf"
 
@@ -71,8 +71,8 @@ BLOCKS = [
 
     H1("3. Clone the monorepo and prepare lab folders"),
     CODE(f"""# PowerShell or Git Bash
-git clone {GH}.git
-cd devops-learning-series
+git clone {GH_REPO}.git
+cd devops-cloud-labs/devops-learning-series
 
 # Create lab root once
 mkdir -p /c/Sunil/devops-labs   # Git Bash
@@ -246,7 +246,7 @@ git push -u local main"""),
     CHECK("Push output includes `post-receive: Jenkins notified…`. Job 01 starts with *SCM change*. "
           "After 06: JSON on `:5001` with `Deployed by Jenkins!`."),
     NOTE("If Jenkins checks out the **whole monorepo** instead of a lab copy, set Script Path to "
-         "`03-jenkins-poc/Jenkinsfile` (learning path prefers the lab copy with Script Path `Jenkinsfile`)."),
+         "`devops-learning-series/03-jenkins-poc/Jenkinsfile` (learning path prefers the lab copy with Script Path `Jenkinsfile`)."),
 
     # ---------- POC 4 ----------
     H1("9. POC 4 · End-to-end CI/CD — what was implemented"),

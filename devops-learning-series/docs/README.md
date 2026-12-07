@@ -2,7 +2,7 @@
 
 Everything you need to learn and reproduce the series lives in this `docs/` tree **and** in each POC folder. Use this page as the map.
 
-**Monorepo:** [Sunil994923/devops-learning-series](https://github.com/Sunil994923/devops-learning-series)
+**Monorepo:** [Sunil994923/devops-cloud-labs › devops-learning-series](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series)
 
 Guides and runbooks are Markdown (readable on GitHub). Screenshots for runbooks live under `tools/pdf-generator/captures/` and are linked from the runbook pages.
 

@@ -4,7 +4,7 @@
 
 **Series:** DEVOPS LEARNING SERIES · INDEX
 
-- **Repository:** [devops-learning-series](https://github.com/Sunil994923/devops-learning-series) (private)
+- **Repository:** [devops-learning-series](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series) (private)
 - **Mode:** Fully local on your Windows laptop. No cloud account. Free tools only.
 - **Labs folder:** `C:\Sunil\devops-labs\` — copy a POC folder here to work; do **not** run `git init` inside this monorepo for the labs.
 - **Time:** POC 1 ≈ 5–6 h · POC 2 ≈ 7–9 h · POC 3 ≈ 5–7 h · POC 4 ≈ 5–6 h
@@ -12,8 +12,8 @@
 
 ## Related documents
 
-- **First guide: POC 1 Docker:** [guides/POC-1-Guide-Docker.md](guides/POC-1-Guide-Docker.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/guides/POC-1-Guide-Docker.md)
-- **Monorepo root:** [../](../) · [GitHub](https://github.com/Sunil994923/devops-learning-series)
+- **First guide: POC 1 Docker:** [guides/POC-1-Guide-Docker.md](guides/POC-1-Guide-Docker.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/guides/POC-1-Guide-Docker.md)
+- **Monorepo root:** [../](../) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series)
 
 ## Contents
 
@@ -45,7 +45,7 @@ Edges:
 
 # How to use the series
 
-New to the series? Open the consolidated walkthrough first: [00-Complete-Implementation-Guide.md](00-Complete-Implementation-Guide.md) (GitHub: [00-Complete-Implementation-Guide.md](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/00-Complete-Implementation-Guide.md)). It covers prerequisites, every POC in order, validation, troubleshooting, and links to all Guides/Runbooks.
+New to the series? Open the consolidated walkthrough first: [00-Complete-Implementation-Guide.md](00-Complete-Implementation-Guide.md) (GitHub: [00-Complete-Implementation-Guide.md](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/00-Complete-Implementation-Guide.md)). It covers prerequisites, every POC in order, validation, troubleshooting, and links to all Guides/Runbooks.
 
 1. **Read the Guide** for that POC (theory, architecture, every file explained).
 2. **Follow the Runbook** step by step (commands, expected results, CHECK boxes).
@@ -59,12 +59,12 @@ New to the series? Open the consolidated walkthrough first: [00-Complete-Impleme
 
 | POC | Guide | Runbook | Code | You will build |
 | --- | --- | --- | --- | --- |
-| 1 Docker | [POC-1-Guide-Docker.md](guides/POC-1-Guide-Docker.md) | [POC-1-Runbook-Docker.md](runbooks/POC-1-Runbook-Docker.md) | [01-docker-poc](https://github.com/Sunil994923/devops-learning-series/tree/main/01-docker-poc) | Images, Compose, registry, deploy + rollback |
-| 2 DevOps | [POC-2-Guide-DevOps.md](guides/POC-2-Guide-DevOps.md) | [POC-2-Runbook-DevOps.md](runbooks/POC-2-Runbook-DevOps.md) | [02-devops-poc](https://github.com/Sunil994923/devops-learning-series/tree/main/02-devops-poc) | Local Git + CI gate, env config, Terraform, monitoring, K8s manifests |
-| 3 Jenkins | [POC-3-Guide-Jenkins.md](guides/POC-3-Guide-Jenkins.md) | [POC-3-Runbook-Jenkins.md](runbooks/POC-3-Runbook-Jenkins.md) | [03-jenkins-poc](https://github.com/Sunil994923/devops-learning-series/tree/main/03-jenkins-poc) | Jenkins in Docker, Freestyle chain, local push hook (GitHub optional) |
-| 4 CI/CD | [POC-4-Guide-CICD.md](guides/POC-4-Guide-CICD.md) | [POC-4-Runbook-CICD.md](runbooks/POC-4-Runbook-CICD.md) | [04-cicd-poc](https://github.com/Sunil994923/devops-learning-series/tree/main/04-cicd-poc) | 12-stage pipeline, registry, health checks, auto + manual rollback |
+| 1 Docker | [POC-1-Guide-Docker.md](guides/POC-1-Guide-Docker.md) | [POC-1-Runbook-Docker.md](runbooks/POC-1-Runbook-Docker.md) | [01-docker-poc](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/01-docker-poc) | Images, Compose, registry, deploy + rollback |
+| 2 DevOps | [POC-2-Guide-DevOps.md](guides/POC-2-Guide-DevOps.md) | [POC-2-Runbook-DevOps.md](runbooks/POC-2-Runbook-DevOps.md) | [02-devops-poc](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/02-devops-poc) | Local Git + CI gate, env config, Terraform, monitoring, K8s manifests |
+| 3 Jenkins | [POC-3-Guide-Jenkins.md](guides/POC-3-Guide-Jenkins.md) | [POC-3-Runbook-Jenkins.md](runbooks/POC-3-Runbook-Jenkins.md) | [03-jenkins-poc](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/03-jenkins-poc) | Jenkins in Docker, Freestyle chain, local push hook (GitHub optional) |
+| 4 CI/CD | [POC-4-Guide-CICD.md](guides/POC-4-Guide-CICD.md) | [POC-4-Runbook-CICD.md](runbooks/POC-4-Runbook-CICD.md) | [04-cicd-poc](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/04-cicd-poc) | 12-stage pipeline, registry, health checks, auto + manual rollback |
 
-GitHub fallback for this index: [00-Start-Here.md](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/00-Start-Here.md).
+GitHub fallback for this index: [00-Start-Here.md](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/00-Start-Here.md).
 
 
 # Prerequisites
@@ -89,6 +89,6 @@ devops-learning-series/
 
 # Optional: Jenkins Script Path in this monorepo
 
-The learning path copies each POC to `devops-labs` so Script Path stays `Jenkinsfile`. If you point Jenkins at this monorepo instead, use Script Path `04-cicd-poc/Jenkinsfile` (and wrap pipeline work in `dir('04-cicd-poc')`), or the equivalent for POC 3.
+The learning path copies each POC to `devops-labs` so Script Path stays `Jenkinsfile`. If you point Jenkins at this monorepo instead, use Script Path `devops-learning-series/04-cicd-poc/Jenkinsfile` (and wrap pipeline work in `dir('devops-learning-series/04-cicd-poc')`), or the equivalent for POC 3.
 
 > **CHECK:** Start with [POC 1 Guide](guides/POC-1-Guide-Docker.md) then [POC 1 Runbook](runbooks/POC-1-Runbook-Docker.md).

@@ -67,8 +67,9 @@ MAX_CODE_COLS = 140    # hard limit; wider blocks are shrunk down to this
 # Monorepo root: tools/pdf-generator -> ../..
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 REF_ROOT = REPO_ROOT   # FILE("01-docker-poc", "app/Dockerfile") reads from the POC folder
-GH = "https://github.com/Sunil994923/devops-learning-series"
-GH_BLOB = GH + "/blob/main"
+GH_REPO = "https://github.com/Sunil994923/devops-cloud-labs"
+GH = GH_REPO + "/tree/main/devops-learning-series"   # this series inside the devops-cloud-labs repo
+GH_BLOB = GH_REPO + "/blob/main/devops-learning-series"
 LINK = "#2F6FDE"        # visible link colour (blue)
 
 

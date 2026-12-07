@@ -12,10 +12,10 @@
 
 ## Related documents
 
-- **Theory guide (same POC):** [../guides/POC-1-Guide-Docker.md](../guides/POC-1-Guide-Docker.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/guides/POC-1-Guide-Docker.md)
-- **Next: POC 2:** [../runbooks/POC-2-Runbook-DevOps.md](../runbooks/POC-2-Runbook-DevOps.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/runbooks/POC-2-Runbook-DevOps.md)
-- **Series index:** [../00-Start-Here.md](../00-Start-Here.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/00-Start-Here.md)
-- **Code folder:** [../../01-docker-poc/](../../01-docker-poc/) · [GitHub](https://github.com/Sunil994923/devops-learning-series/tree/main/01-docker-poc)
+- **Theory guide (same POC):** [../guides/POC-1-Guide-Docker.md](../guides/POC-1-Guide-Docker.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/guides/POC-1-Guide-Docker.md)
+- **Next: POC 2:** [../runbooks/POC-2-Runbook-DevOps.md](../runbooks/POC-2-Runbook-DevOps.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/runbooks/POC-2-Runbook-DevOps.md)
+- **Series index:** [../00-Start-Here.md](../00-Start-Here.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/00-Start-Here.md)
+- **Code folder:** [../../01-docker-poc/](../../01-docker-poc/) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/01-docker-poc)
 
 ## Contents
 
@@ -178,7 +178,7 @@ $ find . -type f | sort
 
 - The key file: the optimized Dockerfile:
 
-**01-docker-poc/app/Dockerfile  →  https://github.com/Sunil994923/devops-learning-series/blob/main/01-docker-poc/app/Dockerfile**
+**01-docker-poc/app/Dockerfile  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/01-docker-poc/app/Dockerfile**
 
 ```
 # =============================================================================
@@ -459,7 +459,7 @@ ping: bad address 'redis'
 
 # Step 9 · Multi-container application with Docker Compose
 
-**01-docker-poc/compose/docker-compose.yml  →  https://github.com/Sunil994923/devops-learning-series/blob/main/01-docker-poc/compose/docker-compose.yml**
+**01-docker-poc/compose/docker-compose.yml  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/01-docker-poc/compose/docker-compose.yml**
 
 ```
 # =============================================================================
@@ -684,7 +684,7 @@ no pytest in the runtime image
 
 # Step 12 · Deploy, upgrade and automatic rollback
 
-**01-docker-poc/scripts/deploy.sh  →  https://github.com/Sunil994923/devops-learning-series/blob/main/01-docker-poc/scripts/deploy.sh**
+**01-docker-poc/scripts/deploy.sh  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/01-docker-poc/scripts/deploy.sh**
 
 ```
 #!/usr/bin/env bash

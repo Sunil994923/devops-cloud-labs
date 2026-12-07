@@ -48,9 +48,9 @@ The [`Jenkinsfile`](../Jenkinsfile) uses `isDeployable()` → `BRANCH_NAME == 'm
 
 | Section | Setting |
 |---|---|
-| Branch Sources → Add source → **GitHub** | Credentials: `github-pat` · Repository HTTPS URL: `https://github.com/Sunil994923/devops-learning-series` → **Validate** ("Credentials ok. Connected to …") |
+| Branch Sources → Add source → **GitHub** | Credentials: `github-pat` · Repository HTTPS URL: `https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series` → **Validate** ("Credentials ok. Connected to …") |
 | Behaviours | *Discover branches*: All branches · *Discover pull requests from origin*: **Merging the pull request with the current target branch revision** · (Fork PRs: "From users with Admin or Write permission" – safety: never build untrusted fork code with secrets) |
-| Build Configuration | Mode: by Jenkinsfile · Script Path: `03-jenkins-poc/Jenkinsfile` |
+| Build Configuration | Mode: by Jenkinsfile · Script Path: `devops-learning-series/03-jenkins-poc/Jenkinsfile` |
 | Scan Repository Triggers | ✅ Periodically if not otherwise run: 1 hour (safety net if a webhook is missed) |
 | Orphaned Item Strategy | Discard old items: days to keep 7 |
 

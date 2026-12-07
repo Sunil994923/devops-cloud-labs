@@ -31,8 +31,8 @@ Placeholders: `<PUBLIC_IP>`, `<LABEL>` (your DNS label), `<you@example.com>`. Ti
 **PC**
 
 ```powershell
-git clone https://github.com/Sunil994923/azure-learning-series.git
-cd azure-learning-series\01-azure-vm-poc
+git clone https://github.com/Sunil994923/devops-cloud-labs.git
+cd devops-cloud-labs\azure-learning-series\01-azure-vm-poc
 Copy-Item .env.example .env
 notepad .env        # set POSTGRES_PASSWORD and REDIS_PASSWORD to long random hex values
                     # (e.g. run in Git Bash: openssl rand -hex 24)
@@ -132,7 +132,7 @@ exit                          # (only needed if docker said "permission denied")
 **PC**: upload the POC (this also brings the `host/` scripts):
 
 ```powershell
-cd azure-learning-series\01-azure-vm-poc
+cd devops-cloud-labs\azure-learning-series\01-azure-vm-poc
 .\ops\sync.ps1 -VmHost <PUBLIC_IP> -KeyPath "$HOME\.ssh\azlab_ed25519"
 ```
 

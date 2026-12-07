@@ -9,7 +9,7 @@ META = [
     ("Machine", "Windows laptop: Docker Desktop + Git Bash + **Jenkins from POC 3** still running on :8080"),
     ("Working folder", "`C:\\Sunil\\devops-labs\\04-cicd-poc` (+ shared `git-server` from POC 3)"),
     ("Companion guide", "[POC-4-Guide-CICD.pdf](../guides/POC-4-Guide-CICD.pdf) — every stage explained"),
-    ("Code", "[04-cicd-poc](https://github.com/Sunil994923/devops-learning-series/tree/main/04-cicd-poc)"),
+    ("Code", "[04-cicd-poc](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/04-cicd-poc)"),
     ("Depends on", "POC 3 Jenkins compose stack — this repo does **not** ship its own Jenkins"),
 ]
 HEADER = "Hands-on runbook · POC 4"
@@ -43,8 +43,8 @@ cp -r /c/Sunil/my_github/devops-learning-series/04-cicd-poc /c/Sunil/devops-labs
 cd /c/Sunil/devops-labs/04-cicd-poc
 cp .env.example .env"""),
     NOTE("Preferred learning mode: copy the POC folder to `devops-labs` so Jenkins Script Path stays `Jenkinsfile`. "
-         "If Jenkins checks out the whole monorepo, use Script Path `04-cicd-poc/Jenkinsfile` and wrap work in "
-         "`dir('04-cicd-poc')`."),
+         "If Jenkins checks out the whole monorepo, use Script Path `devops-learning-series/04-cicd-poc/Jenkinsfile` and wrap work in "
+         "`dir('devops-learning-series/04-cicd-poc')`."),
 
     H1("Step 2 · Local registry + local Git remote"),
     CODE("""cd /c/Sunil/devops-labs/04-cicd-poc

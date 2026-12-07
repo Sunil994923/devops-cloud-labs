@@ -4,7 +4,7 @@ Four hands-on proof-of-concepts in one monorepo: Docker → DevOps practices →
 
 | Item | Details |
 |------|---------|
-| Remote | [github.com/Sunil994923/devops-learning-series](https://github.com/Sunil994923/devops-learning-series) (private) |
+| Remote | [github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series) (private) |
 | Lab workspace | Copy each POC to `C:\Sunil\devops-labs\` — **do not** run `git init` inside the monorepo clone for hands-on labs |
 
 ## Start here
@@ -29,8 +29,8 @@ Guides and runbooks are Markdown under `docs/`. Regenerate with [tools/pdf-gener
 
 ```powershell
 # 1) Clone the monorepo (read-only reference + docs)
-git clone https://github.com/Sunil994923/devops-learning-series.git
-cd devops-learning-series
+git clone https://github.com/Sunil994923/devops-cloud-labs.git
+cd devops-cloud-labs/devops-learning-series
 
 # 2) Copy the POC you are working on into your lab folder (preferred for learning)
 mkdir C:\Sunil\devops-labs -Force

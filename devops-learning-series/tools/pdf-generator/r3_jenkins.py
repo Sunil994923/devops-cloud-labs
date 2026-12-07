@@ -9,7 +9,7 @@ META = [
     ("Machine", "Windows laptop: Docker Desktop + Git Bash. Jenkins in Docker. Fully local."),
     ("Working folder", "`C:\\Sunil\\devops-labs\\03-jenkins-poc` (+ `git-server`)"),
     ("Companion guide", "[POC-3-Guide-Jenkins.pdf](../guides/POC-3-Guide-Jenkins.pdf) — theory and every file"),
-    ("Code", f"[03-jenkins-poc](https://github.com/Sunil994923/devops-learning-series/tree/main/{POC})"),
+    ("Code", f"[03-jenkins-poc](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/{POC})"),
     ("Evidence", "Terminal captures and Jenkins screenshots from 2026-11-24. IDs and times differ on your machine."),
 ]
 HEADER = "Hands-on runbook · POC 3"

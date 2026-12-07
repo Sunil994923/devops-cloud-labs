@@ -13,11 +13,11 @@
 
 ## Related documents
 
-- **Hands-on runbook (same POC):** [../runbooks/POC-3-Runbook-Jenkins.md](../runbooks/POC-3-Runbook-Jenkins.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/runbooks/POC-3-Runbook-Jenkins.md)
-- **Previous: POC 2:** [../guides/POC-2-Guide-DevOps.md](../guides/POC-2-Guide-DevOps.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/guides/POC-2-Guide-DevOps.md)
-- **Next: POC 4:** [../guides/POC-4-Guide-CICD.md](../guides/POC-4-Guide-CICD.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/guides/POC-4-Guide-CICD.md)
-- **Series index:** [../00-Start-Here.md](../00-Start-Here.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/00-Start-Here.md)
-- **Code folder:** [../../03-jenkins-poc/](../../03-jenkins-poc/) · [GitHub](https://github.com/Sunil994923/devops-learning-series/tree/main/03-jenkins-poc)
+- **Hands-on runbook (same POC):** [../runbooks/POC-3-Runbook-Jenkins.md](../runbooks/POC-3-Runbook-Jenkins.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/runbooks/POC-3-Runbook-Jenkins.md)
+- **Previous: POC 2:** [../guides/POC-2-Guide-DevOps.md](../guides/POC-2-Guide-DevOps.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/guides/POC-2-Guide-DevOps.md)
+- **Next: POC 4:** [../guides/POC-4-Guide-CICD.md](../guides/POC-4-Guide-CICD.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/guides/POC-4-Guide-CICD.md)
+- **Series index:** [../00-Start-Here.md](../00-Start-Here.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/00-Start-Here.md)
+- **Code folder:** [../../03-jenkins-poc/](../../03-jenkins-poc/) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/03-jenkins-poc)
 
 ## Contents
 
@@ -345,7 +345,7 @@ devops-labs/
 
 The custom image extends the official LTS image. Python builds the app, the Docker CLI talks to the host daemon, kubectl is used by POC 4, and `safe.directory` lets Git read the mounted local repositories.
 
-**03-jenkins-poc/jenkins/Dockerfile  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/jenkins/Dockerfile**
+**03-jenkins-poc/jenkins/Dockerfile  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/jenkins/Dockerfile**
 
 ```
 # =============================================================================
@@ -391,7 +391,7 @@ COPY --chown=jenkins:jenkins plugins.txt /usr/share/jenkins/ref/plugins.txt
 RUN jenkins-plugin-cli --plugin-file /usr/share/jenkins/ref/plugins.txt
 ```
 
-**03-jenkins-poc/jenkins/plugins.txt  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/jenkins/plugins.txt**
+**03-jenkins-poc/jenkins/plugins.txt  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/jenkins/plugins.txt**
 
 ```
 # Pipelines
@@ -428,7 +428,7 @@ build-timeout
 | junit, coverage, warnings-ng | Test, coverage and lint reports (coverage/warnings used in POC 4) |
 | timestamper, ws-cleanup, build-timeout, pipeline-utility-steps | Console timestamps, cleanup, timeouts, helpers |
 
-**03-jenkins-poc/jenkins/agent/Dockerfile  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/jenkins/agent/Dockerfile**
+**03-jenkins-poc/jenkins/agent/Dockerfile  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/jenkins/agent/Dockerfile**
 
 ```
 # Jenkins inbound agent with Python 3 - runs build steps on behalf of the controller.
@@ -445,7 +445,7 @@ USER jenkins
 
 ### Compose file
 
-**03-jenkins-poc/docker-compose.yml  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/docker-compose.yml**
+**03-jenkins-poc/docker-compose.yml  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/docker-compose.yml**
 
 ```
 # =============================================================================
@@ -536,7 +536,7 @@ volumes:
 | `extra_hosts: host.docker.internal` | Pipelines reach apps published on the host (health checks) |
 | profiles `agent`, `webhook` | Optional services started only on request |
 
-**03-jenkins-poc/.env.example  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/.env.example**
+**03-jenkins-poc/.env.example  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/.env.example**
 
 ```
 # Copy to .env (git-ignored):   cp .env.example .env
@@ -563,7 +563,7 @@ SMEE_URL=
 
 ## 5.2 The sample application
 
-**03-jenkins-poc/app/app.py  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/app/app.py**
+**03-jenkins-poc/app/app.py  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/app/app.py**
 
 ```
 """
@@ -646,7 +646,7 @@ if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.getenv("PORT", "5000")))
 ```
 
-**03-jenkins-poc/app/tests/test_app.py  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/app/tests/test_app.py**
+**03-jenkins-poc/app/tests/test_app.py  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/app/tests/test_app.py**
 
 ```
 import pytest
@@ -694,7 +694,7 @@ def test_api_rejects_non_numbers(client):
     assert client.get("/api/add?a=x&b=1").status_code == 400
 ```
 
-**03-jenkins-poc/app/pytest.ini  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/app/pytest.ini**
+**03-jenkins-poc/app/pytest.ini  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/app/pytest.ini**
 
 ```
 [pytest]
@@ -702,14 +702,14 @@ pythonpath = .
 testpaths = tests
 ```
 
-**03-jenkins-poc/app/requirements.txt  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/app/requirements.txt**
+**03-jenkins-poc/app/requirements.txt  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/app/requirements.txt**
 
 ```
 flask==3.1.2
 gunicorn==23.0.0
 ```
 
-**03-jenkins-poc/app/requirements-dev.txt  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/app/requirements-dev.txt**
+**03-jenkins-poc/app/requirements-dev.txt  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/app/requirements-dev.txt**
 
 ```
 -r requirements.txt
@@ -718,7 +718,7 @@ pytest-cov==7.0.0
 flake8==7.3.0
 ```
 
-**03-jenkins-poc/app/Dockerfile  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/app/Dockerfile**
+**03-jenkins-poc/app/Dockerfile  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/app/Dockerfile**
 
 ```
 FROM python:3.12-slim
@@ -739,7 +739,7 @@ HEALTHCHECK --interval=10s --timeout=3s --retries=3 \
 CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "app:app"]
 ```
 
-**03-jenkins-poc/app/.dockerignore  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/app/.dockerignore**
+**03-jenkins-poc/app/.dockerignore  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/app/.dockerignore**
 
 ```
 __pycache__/
@@ -755,7 +755,7 @@ Dockerfile
 
 ## 5.3 The main Jenkinsfile
 
-**03-jenkins-poc/Jenkinsfile  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/Jenkinsfile**
+**03-jenkins-poc/Jenkinsfile  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/Jenkinsfile**
 
 ```
 // =============================================================================
@@ -910,7 +910,7 @@ pipeline {
 
 ## 5.4 Scripts
 
-**03-jenkins-poc/scripts/create-local-repo.sh  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/scripts/create-local-repo.sh**
+**03-jenkins-poc/scripts/create-local-repo.sh  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/scripts/create-local-repo.sh**
 
 ```
 #!/usr/bin/env bash
@@ -956,7 +956,7 @@ echo "Installed post-receive hook -> ${JENKINS_URL}/git/notifyCommit"
 echo "Jenkins repository URL for this repo: file:///git/${NAME}.git"
 ```
 
-**03-jenkins-poc/scripts/deploy_local.sh  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/scripts/deploy_local.sh**
+**03-jenkins-poc/scripts/deploy_local.sh  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/scripts/deploy_local.sh**
 
 ```
 #!/usr/bin/env bash
@@ -982,7 +982,7 @@ echo "==> Deployed. Running containers:"
 docker ps --filter "name=${NAME}" --format '    {{.Names}}  {{.Image}}  {{.Status}}'
 ```
 
-**03-jenkins-poc/scripts/health_check.sh  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/scripts/health_check.sh**
+**03-jenkins-poc/scripts/health_check.sh  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/scripts/health_check.sh**
 
 ```
 #!/usr/bin/env bash
@@ -1007,7 +1007,7 @@ exit 1
 
 Each file is pasted into a Pipeline job's *Pipeline script* box in exercise 6.3.
 
-**03-jenkins-poc/pipelines/01-hello-world.groovy  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/pipelines/01-hello-world.groovy**
+**03-jenkins-poc/pipelines/01-hello-world.groovy  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/pipelines/01-hello-world.groovy**
 
 ```
 // 01 - Hello World: the smallest useful Declarative Pipeline.
@@ -1040,7 +1040,7 @@ pipeline {
 }
 ```
 
-**03-jenkins-poc/pipelines/02-parameters-and-environment.groovy  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/pipelines/02-parameters-and-environment.groovy**
+**03-jenkins-poc/pipelines/02-parameters-and-environment.groovy  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/pipelines/02-parameters-and-environment.groovy**
 
 ```
 // 02 - Parameters, environment variables and conditions.
@@ -1086,7 +1086,7 @@ pipeline {
 }
 ```
 
-**03-jenkins-poc/pipelines/03-agents-and-labels.groovy  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/pipelines/03-agents-and-labels.groovy**
+**03-jenkins-poc/pipelines/03-agents-and-labels.groovy  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/pipelines/03-agents-and-labels.groovy**
 
 ```
 // 03 - Agents, labels, stash/unstash.
@@ -1117,7 +1117,7 @@ pipeline {
 }
 ```
 
-**03-jenkins-poc/pipelines/04-parallel-retry-post.groovy  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/pipelines/04-parallel-retry-post.groovy**
+**03-jenkins-poc/pipelines/04-parallel-retry-post.groovy  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/pipelines/04-parallel-retry-post.groovy**
 
 ```
 // 04 - Parallel stages, retry, timeout and post conditions.
@@ -1165,7 +1165,7 @@ pipeline {
 }
 ```
 
-**03-jenkins-poc/pipelines/05-credentials.groovy  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/pipelines/05-credentials.groovy**
+**03-jenkins-poc/pipelines/05-credentials.groovy  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/pipelines/05-credentials.groovy**
 
 ```
 // 05 - Using credentials safely.
@@ -1214,7 +1214,7 @@ pipeline {
 //   Hard-coding tokens in the Jenkinsfile -> stored in Git forever
 ```
 
-**03-jenkins-poc/pipelines/06-manual-approval.groovy  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/pipelines/06-manual-approval.groovy**
+**03-jenkins-poc/pipelines/06-manual-approval.groovy  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/pipelines/06-manual-approval.groovy**
 
 ```
 // 06 - Manual approval gate before "production".
@@ -1254,7 +1254,7 @@ pipeline {
 
 ## 5.6 Repository files
 
-**03-jenkins-poc/.gitignore  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/.gitignore**
+**03-jenkins-poc/.gitignore  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/.gitignore**
 
 ```
 # Secrets / local settings
@@ -1284,7 +1284,7 @@ app/docs/
 Thumbs.db
 ```
 
-**03-jenkins-poc/.gitattributes  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/.gitattributes**
+**03-jenkins-poc/.gitattributes  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/.gitattributes**
 
 ```
 * text=auto

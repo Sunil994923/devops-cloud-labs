@@ -7,17 +7,17 @@
 - **Machine:** Windows laptop: Docker Desktop + Git Bash. Jenkins in Docker. Fully local.
 - **Working folder:** `C:\Sunil\devops-labs\03-jenkins-poc` (+ `git-server`)
 - **Companion guide:** [POC-3-Guide-Jenkins.md](../guides/POC-3-Guide-Jenkins.md) — theory and every file
-- **Code:** [03-jenkins-poc](https://github.com/Sunil994923/devops-learning-series/tree/main/03-jenkins-poc)
+- **Code:** [03-jenkins-poc](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/03-jenkins-poc)
 - **Evidence:** Terminal captures and Jenkins screenshots from 2026-11-24. IDs and times differ on your machine.
 
 
 ## Related documents
 
-- **Theory guide (same POC):** [../guides/POC-3-Guide-Jenkins.md](../guides/POC-3-Guide-Jenkins.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/guides/POC-3-Guide-Jenkins.md)
-- **Previous: POC 2:** [../runbooks/POC-2-Runbook-DevOps.md](../runbooks/POC-2-Runbook-DevOps.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/runbooks/POC-2-Runbook-DevOps.md)
-- **Next: POC 4:** [../runbooks/POC-4-Runbook-CICD.md](../runbooks/POC-4-Runbook-CICD.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/runbooks/POC-4-Runbook-CICD.md)
-- **Series index:** [../00-Start-Here.md](../00-Start-Here.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/00-Start-Here.md)
-- **Code folder:** [../../03-jenkins-poc/](../../03-jenkins-poc/) · [GitHub](https://github.com/Sunil994923/devops-learning-series/tree/main/03-jenkins-poc)
+- **Theory guide (same POC):** [../guides/POC-3-Guide-Jenkins.md](../guides/POC-3-Guide-Jenkins.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/guides/POC-3-Guide-Jenkins.md)
+- **Previous: POC 2:** [../runbooks/POC-2-Runbook-DevOps.md](../runbooks/POC-2-Runbook-DevOps.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/runbooks/POC-2-Runbook-DevOps.md)
+- **Next: POC 4:** [../runbooks/POC-4-Runbook-CICD.md](../runbooks/POC-4-Runbook-CICD.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/runbooks/POC-4-Runbook-CICD.md)
+- **Series index:** [../00-Start-Here.md](../00-Start-Here.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/00-Start-Here.md)
+- **Code folder:** [../../03-jenkins-poc/](../../03-jenkins-poc/) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/03-jenkins-poc)
 
 ## Contents
 
@@ -140,7 +140,7 @@ and the repository exists.
 
 > **NOTE:** The post-receive hook calls `http://localhost:8080/git/notifyCommit?url=file:///git/jenkins-poc.git`. Job 01 must use that exact URL and **Poll SCM** with an empty schedule.
 
-**03-jenkins-poc/scripts/create-local-repo.sh  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/scripts/create-local-repo.sh**
+**03-jenkins-poc/scripts/create-local-repo.sh  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/scripts/create-local-repo.sh**
 
 ```
 #!/usr/bin/env bash
@@ -204,7 +204,7 @@ Create the jobs in order. Paste each shell script from `freestyle-jobs/` into **
 | Build Steps | Add build step → **Execute shell** → content of `freestyle-jobs/01-validate-and-lint.sh` |
 | Post-build Actions | **Build other projects** → `02-UnitTesting` → *Trigger only if build is stable* |
 
-**03-jenkins-poc/freestyle-jobs/01-validate-and-lint.sh  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/freestyle-jobs/01-validate-and-lint.sh**
+**03-jenkins-poc/freestyle-jobs/01-validate-and-lint.sh  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/freestyle-jobs/01-validate-and-lint.sh**
 
 ```
 # Job 01-Validate-and-Lint  ->  Build Steps -> Execute shell
@@ -236,7 +236,7 @@ flake8 --max-line-length 120 --exclude .venv .   # static checks
 | Post-build Actions | **Publish JUnit test result report** → `app/reports/junit.xml` |
 | Post-build Actions | **Build other projects** → `03-CodeCoverage` → *Trigger only if build is stable* |
 
-**03-jenkins-poc/freestyle-jobs/02-unit-testing.sh  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/freestyle-jobs/02-unit-testing.sh**
+**03-jenkins-poc/freestyle-jobs/02-unit-testing.sh  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/freestyle-jobs/02-unit-testing.sh**
 
 ```
 # Job 02-UnitTesting  ->  Build Steps -> Execute shell
@@ -268,7 +268,7 @@ python -m pytest -v --junitxml=reports/junit.xml
 | Post-build Actions | **Archive the artifacts** → `app/reports/htmlcov/**` |
 | Post-build Actions | **Build other projects** → `04-Documentation` → *Trigger only if build is stable* |
 
-**03-jenkins-poc/freestyle-jobs/03-code-coverage.sh  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/freestyle-jobs/03-code-coverage.sh**
+**03-jenkins-poc/freestyle-jobs/03-code-coverage.sh  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/freestyle-jobs/03-code-coverage.sh**
 
 ```
 # Job 03-CodeCoverage  ->  Build Steps -> Execute shell
@@ -301,7 +301,7 @@ python -m pytest -q --cov=app --cov-report=term \
 | Post-build Actions | **Archive the artifacts** → `app/docs/*.html` |
 | Post-build Actions | **Build other projects** → `05-BuildImage` → *Trigger only if build is stable* |
 
-**03-jenkins-poc/freestyle-jobs/04-documentation.sh  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/freestyle-jobs/04-documentation.sh**
+**03-jenkins-poc/freestyle-jobs/04-documentation.sh  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/freestyle-jobs/04-documentation.sh**
 
 ```
 # Job 04-Documentation  ->  Build Steps -> Execute shell
@@ -334,7 +334,7 @@ ls -l docs
 | Build Steps | Add build step → **Execute shell** → content of `freestyle-jobs/05-build-image.sh` |
 | Post-build Actions | **Build other projects** → `06-DeployAndVerify` → *Trigger only if build is stable* |
 
-**03-jenkins-poc/freestyle-jobs/05-build-image.sh  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/freestyle-jobs/05-build-image.sh**
+**03-jenkins-poc/freestyle-jobs/05-build-image.sh  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/freestyle-jobs/05-build-image.sh**
 
 ```
 # Job 05-BuildImage  ->  Build Steps -> Execute shell
@@ -365,7 +365,7 @@ docker images jenkins-demo-app
 | Build Triggers | none (started by the upstream job) |
 | Build Steps | Add build step → **Execute shell** → content of `freestyle-jobs/06-deploy-and-verify.sh` |
 
-**03-jenkins-poc/freestyle-jobs/06-deploy-and-verify.sh  →  https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/freestyle-jobs/06-deploy-and-verify.sh**
+**03-jenkins-poc/freestyle-jobs/06-deploy-and-verify.sh  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/freestyle-jobs/06-deploy-and-verify.sh**
 
 ```
 # Job 06-DeployAndVerify  ->  Build Steps -> Execute shell

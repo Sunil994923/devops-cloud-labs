@@ -12,11 +12,11 @@
 
 ## Related documents
 
-- **Theory guide (same POC):** [../guides/POC-2-Guide-DevOps.md](../guides/POC-2-Guide-DevOps.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/guides/POC-2-Guide-DevOps.md)
-- **Previous: POC 1:** [../runbooks/POC-1-Runbook-Docker.md](../runbooks/POC-1-Runbook-Docker.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/runbooks/POC-1-Runbook-Docker.md)
-- **Next: POC 3:** [../runbooks/POC-3-Runbook-Jenkins.md](../runbooks/POC-3-Runbook-Jenkins.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/runbooks/POC-3-Runbook-Jenkins.md)
-- **Series index:** [../00-Start-Here.md](../00-Start-Here.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/00-Start-Here.md)
-- **Code folder:** [../../02-devops-poc/](../../02-devops-poc/) · [GitHub](https://github.com/Sunil994923/devops-learning-series/tree/main/02-devops-poc)
+- **Theory guide (same POC):** [../guides/POC-2-Guide-DevOps.md](../guides/POC-2-Guide-DevOps.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/guides/POC-2-Guide-DevOps.md)
+- **Previous: POC 1:** [../runbooks/POC-1-Runbook-Docker.md](../runbooks/POC-1-Runbook-Docker.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/runbooks/POC-1-Runbook-Docker.md)
+- **Next: POC 3:** [../runbooks/POC-3-Runbook-Jenkins.md](../runbooks/POC-3-Runbook-Jenkins.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/runbooks/POC-3-Runbook-Jenkins.md)
+- **Series index:** [../00-Start-Here.md](../00-Start-Here.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/00-Start-Here.md)
+- **Code folder:** [../../02-devops-poc/](../../02-devops-poc/) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/02-devops-poc)
 
 ## Contents
 

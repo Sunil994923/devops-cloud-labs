@@ -4,7 +4,7 @@
 
 **Series:** DEVOPS LEARNING SERIES · COMPLETE IMPLEMENTATION GUIDE
 
-- **Repository:** [https://github.com/Sunil994923/devops-learning-series](https://github.com/Sunil994923/devops-learning-series) (private monorepo)
+- **Repository:** [https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series) (private monorepo)
 - **Who this is for:** Someone cloning for the first time who wants to reproduce every hands-on POC locally
 - **Lab workspace:** `C:\Sunil\devops-labs\` — copy each POC here; do **not** `git init` inside the monorepo for labs
 - **Companion index:** [00-Start-Here.md](00-Start-Here.md) — short learning-path map
@@ -13,10 +13,10 @@
 
 ## Related documents
 
-- **Short index:** [00-Start-Here.md](00-Start-Here.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/00-Start-Here.md)
-- **Start POC 1 Guide:** [guides/POC-1-Guide-Docker.md](guides/POC-1-Guide-Docker.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/guides/POC-1-Guide-Docker.md)
-- **Series index:** [00-Start-Here.md](00-Start-Here.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/00-Start-Here.md)
-- **Monorepo root:** [../](../) · [GitHub](https://github.com/Sunil994923/devops-learning-series)
+- **Short index:** [00-Start-Here.md](00-Start-Here.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/00-Start-Here.md)
+- **Start POC 1 Guide:** [guides/POC-1-Guide-Docker.md](guides/POC-1-Guide-Docker.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/guides/POC-1-Guide-Docker.md)
+- **Series index:** [00-Start-Here.md](00-Start-Here.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/00-Start-Here.md)
+- **Monorepo root:** [../](../) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series)
 
 ## Contents
 
@@ -67,7 +67,7 @@ This guide is the **single entry point** for reproducing the DevOps Learning Ser
 4. For each POC: skim purpose here → open the **Guide** for theory → follow the **Runbook** for commands → run the validation checklist.
 5. If something fails, jump to **section 9 Troubleshooting**.
 
-> **NOTE:** Archived standalone repos (`docker-hands-on-poc`, etc.) are read-only history. **All current work lives in** [https://github.com/Sunil994923/devops-learning-series](https://github.com/Sunil994923/devops-learning-series).
+> **NOTE:** Archived standalone repos (`docker-hands-on-poc`, etc.) are read-only history. **All current work lives in** [https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series).
 
 
 # 2. Prerequisites and one-time local setup
@@ -108,15 +108,15 @@ This guide is the **single entry point** for reproducing the DevOps Learning Ser
 
 ```
 # PowerShell or Git Bash
-git clone https://github.com/Sunil994923/devops-learning-series.git
-cd devops-learning-series
+git clone https://github.com/Sunil994923/devops-cloud-labs.git
+cd devops-cloud-labs/devops-learning-series
 
 # Create lab root once
 mkdir -p /c/Sunil/devops-labs   # Git Bash
 # mkdir C:\Sunil\devops-labs   # PowerShell
 ```
 
-Browse the code on GitHub: [devops-learning-series](https://github.com/Sunil994923/devops-learning-series). Root README: [README.md](https://github.com/Sunil994923/devops-learning-series/blob/main/README.md).
+Browse the code on GitHub: [devops-learning-series](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series). Root README: [README.md](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/README.md).
 
 > **CHECK:** You can open `docs/` and see this master guide plus `guides/` and `runbooks/`.
 
@@ -148,21 +148,21 @@ Edges:
 
 # 5. Document map (guides, runbooks, modules)
 
-Full hub on GitHub: [docs/README.md](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/README.md) — lists every guide, runbook, and Markdown module. Browse notes under [docs/modules/](https://github.com/Sunil994923/devops-learning-series/tree/main/docs/modules) (same content as each POC’s `docs/` folder, gathered in one place).
+Full hub on GitHub: [docs/README.md](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/README.md) — lists every guide, runbook, and Markdown module. Browse notes under [docs/modules/](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/docs/modules) (same content as each POC’s `docs/` folder, gathered in one place).
 
 | POC | Code folder | Guide (theory) | Runbook (do it) | Markdown modules |
 | --- | --- | --- | --- | --- |
-| 1 Docker | [01-docker-poc](https://github.com/Sunil994923/devops-learning-series/tree/main/01-docker-poc) | [POC-1-Guide-Docker.md](guides/POC-1-Guide-Docker.md) | [POC-1-Runbook-Docker.md](runbooks/POC-1-Runbook-Docker.md) | [01-docker/](https://github.com/Sunil994923/devops-learning-series/tree/main/docs/modules/01-docker) |
-| 2 DevOps | [02-devops-poc](https://github.com/Sunil994923/devops-learning-series/tree/main/02-devops-poc) | [POC-2-Guide-DevOps.md](guides/POC-2-Guide-DevOps.md) | [POC-2-Runbook-DevOps.md](runbooks/POC-2-Runbook-DevOps.md) | [02-devops/](https://github.com/Sunil994923/devops-learning-series/tree/main/docs/modules/02-devops) |
-| 3 Jenkins | [03-jenkins-poc](https://github.com/Sunil994923/devops-learning-series/tree/main/03-jenkins-poc) | [POC-3-Guide-Jenkins.md](guides/POC-3-Guide-Jenkins.md) | [POC-3-Runbook-Jenkins.md](runbooks/POC-3-Runbook-Jenkins.md) | [03-jenkins/](https://github.com/Sunil994923/devops-learning-series/tree/main/docs/modules/03-jenkins) |
-| 4 CI/CD | [04-cicd-poc](https://github.com/Sunil994923/devops-learning-series/tree/main/04-cicd-poc) | [POC-4-Guide-CICD.md](guides/POC-4-Guide-CICD.md) | [POC-4-Runbook-CICD.md](runbooks/POC-4-Runbook-CICD.md) | [04-cicd/](https://github.com/Sunil994923/devops-learning-series/tree/main/docs/modules/04-cicd) |
+| 1 Docker | [01-docker-poc](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/01-docker-poc) | [POC-1-Guide-Docker.md](guides/POC-1-Guide-Docker.md) | [POC-1-Runbook-Docker.md](runbooks/POC-1-Runbook-Docker.md) | [01-docker/](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/docs/modules/01-docker) |
+| 2 DevOps | [02-devops-poc](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/02-devops-poc) | [POC-2-Guide-DevOps.md](guides/POC-2-Guide-DevOps.md) | [POC-2-Runbook-DevOps.md](runbooks/POC-2-Runbook-DevOps.md) | [02-devops/](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/docs/modules/02-devops) |
+| 3 Jenkins | [03-jenkins-poc](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/03-jenkins-poc) | [POC-3-Guide-Jenkins.md](guides/POC-3-Guide-Jenkins.md) | [POC-3-Runbook-Jenkins.md](runbooks/POC-3-Runbook-Jenkins.md) | [03-jenkins/](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/docs/modules/03-jenkins) |
+| 4 CI/CD | [04-cicd-poc](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/04-cicd-poc) | [POC-4-Guide-CICD.md](guides/POC-4-Guide-CICD.md) | [POC-4-Runbook-CICD.md](runbooks/POC-4-Runbook-CICD.md) | [04-cicd/](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/docs/modules/04-cicd) |
 
-Short index: [00-Start-Here.md](00-Start-Here.md). Example — the POC 4 notes you saw in the archived repo (`00-requirements.md` … `08-github-actions-and-secrets.md`) are here: [docs/modules/04-cicd/](https://github.com/Sunil994923/devops-learning-series/tree/main/docs/modules/04-cicd).
+Short index: [00-Start-Here.md](00-Start-Here.md). Example — the POC 4 notes you saw in the archived repo (`00-requirements.md` … `08-github-actions-and-secrets.md`) are here: [docs/modules/04-cicd/](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/docs/modules/04-cicd).
 
 
 # 6. POC 1 · Docker — what was implemented
 
-Folder: [01-docker-poc](https://github.com/Sunil994923/devops-learning-series/tree/main/01-docker-poc). Guide: [POC-1-Guide-Docker.md](guides/POC-1-Guide-Docker.md). Runbook: [POC-1-Runbook-Docker.md](runbooks/POC-1-Runbook-Docker.md).
+Folder: [01-docker-poc](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/01-docker-poc). Guide: [POC-1-Guide-Docker.md](guides/POC-1-Guide-Docker.md). Runbook: [POC-1-Runbook-Docker.md](runbooks/POC-1-Runbook-Docker.md).
 
 
 ## 6.1 Purpose
@@ -172,11 +172,11 @@ Teach Docker from first principles: images vs containers, layers, volumes, netwo
 
 ## 6.2 What you build
 
-- Flask API — [app/app.py](https://github.com/Sunil994923/devops-learning-series/blob/main/01-docker-poc/app/app.py)
-- Dockerfiles basic / optimized / multi-stage — [app/](https://github.com/Sunil994923/devops-learning-series/tree/main/01-docker-poc/app)
-- Compose stack nginx + app replicas + Redis — [compose/](https://github.com/Sunil994923/devops-learning-series/tree/main/01-docker-poc/compose)
-- Deploy + rollback — [scripts/deploy.sh](https://github.com/Sunil994923/devops-learning-series/blob/main/01-docker-poc/scripts/deploy.sh)
-- Eight labs — [labs/](https://github.com/Sunil994923/devops-learning-series/tree/main/01-docker-poc/labs)
+- Flask API — [app/app.py](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/01-docker-poc/app/app.py)
+- Dockerfiles basic / optimized / multi-stage — [app/](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/01-docker-poc/app)
+- Compose stack nginx + app replicas + Redis — [compose/](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/01-docker-poc/compose)
+- Deploy + rollback — [scripts/deploy.sh](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/01-docker-poc/scripts/deploy.sh)
+- Eight labs — [labs/](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/01-docker-poc/labs)
 
 
 ## 6.3 Step sequence
@@ -215,7 +215,7 @@ docker compose down -v
 
 # 7. POC 2 · DevOps practices — what was implemented
 
-Folder: [02-devops-poc](https://github.com/Sunil994923/devops-learning-series/tree/main/02-devops-poc). Guide: [POC-2-Guide-DevOps.md](guides/POC-2-Guide-DevOps.md). Runbook: [POC-2-Runbook-DevOps.md](runbooks/POC-2-Runbook-DevOps.md).
+Folder: [02-devops-poc](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/02-devops-poc). Guide: [POC-2-Guide-DevOps.md](guides/POC-2-Guide-DevOps.md). Runbook: [POC-2-Runbook-DevOps.md](runbooks/POC-2-Runbook-DevOps.md).
 
 
 ## 7.1 Purpose
@@ -225,12 +225,12 @@ Practice the DevOps loop locally: Git with a bare remote, a pre-push CI gate, bu
 
 ## 7.2 What you build
 
-- Task Tracker API + config/metrics — [app/](https://github.com/Sunil994923/devops-learning-series/tree/main/02-devops-poc/app)
-- `scripts/ci.sh` + install-git-hooks — [scripts/](https://github.com/Sunil994923/devops-learning-series/tree/main/02-devops-poc/scripts)
-- Environments — [environments/](https://github.com/Sunil994923/devops-learning-series/tree/main/02-devops-poc/environments)
-- Terraform — [infra/terraform/](https://github.com/Sunil994923/devops-learning-series/tree/main/02-devops-poc/infra/terraform)
-- Monitoring — [monitoring/](https://github.com/Sunil994923/devops-learning-series/tree/main/02-devops-poc/monitoring)
-- Kubernetes base + overlays — [k8s/](https://github.com/Sunil994923/devops-learning-series/tree/main/02-devops-poc/k8s)
+- Task Tracker API + config/metrics — [app/](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/02-devops-poc/app)
+- `scripts/ci.sh` + install-git-hooks — [scripts/](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/02-devops-poc/scripts)
+- Environments — [environments/](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/02-devops-poc/environments)
+- Terraform — [infra/terraform/](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/02-devops-poc/infra/terraform)
+- Monitoring — [monitoring/](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/02-devops-poc/monitoring)
+- Kubernetes base + overlays — [k8s/](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/02-devops-poc/k8s)
 
 
 ## 7.3 Step sequence
@@ -268,7 +268,7 @@ bash scripts/install-git-hooks.sh
 
 # 8. POC 3 · Jenkins + local Git — what was implemented
 
-Folder: [03-jenkins-poc](https://github.com/Sunil994923/devops-learning-series/tree/main/03-jenkins-poc). Guide: [POC-3-Guide-Jenkins.md](guides/POC-3-Guide-Jenkins.md). Runbook: [POC-3-Runbook-Jenkins.md](runbooks/POC-3-Runbook-Jenkins.md).
+Folder: [03-jenkins-poc](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/03-jenkins-poc). Guide: [POC-3-Guide-Jenkins.md](guides/POC-3-Guide-Jenkins.md). Runbook: [POC-3-Runbook-Jenkins.md](runbooks/POC-3-Runbook-Jenkins.md).
 
 
 ## 8.1 Purpose
@@ -278,11 +278,11 @@ Run Jenkins in Docker with plugins as code, connect a **local bare Git repo** wh
 
 ## 8.2 What you build
 
-- Jenkins image — [jenkins/Dockerfile](https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/jenkins/Dockerfile)
-- Compose — [docker-compose.yml](https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/docker-compose.yml)
-- Local Git helper — [scripts/create-local-repo.sh](https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/scripts/create-local-repo.sh)
-- Six Freestyle scripts — [freestyle-jobs/](https://github.com/Sunil994923/devops-learning-series/tree/main/03-jenkins-poc/freestyle-jobs)
-- Declarative Jenkinsfile + pipeline examples — [Jenkinsfile](https://github.com/Sunil994923/devops-learning-series/blob/main/03-jenkins-poc/Jenkinsfile)
+- Jenkins image — [jenkins/Dockerfile](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/jenkins/Dockerfile)
+- Compose — [docker-compose.yml](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/docker-compose.yml)
+- Local Git helper — [scripts/create-local-repo.sh](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/scripts/create-local-repo.sh)
+- Six Freestyle scripts — [freestyle-jobs/](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/03-jenkins-poc/freestyle-jobs)
+- Declarative Jenkinsfile + pipeline examples — [Jenkinsfile](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/03-jenkins-poc/Jenkinsfile)
 
 
 ## 8.3 Step sequence
@@ -319,12 +319,12 @@ git push -u local main
 
 > **CHECK:** Push output includes `post-receive: Jenkins notified…`. Job 01 starts with *SCM change*. After 06: JSON on `:5001` with `Deployed by Jenkins!`.
 
-> **NOTE:** If Jenkins checks out the **whole monorepo** instead of a lab copy, set Script Path to `03-jenkins-poc/Jenkinsfile` (learning path prefers the lab copy with Script Path `Jenkinsfile`).
+> **NOTE:** If Jenkins checks out the **whole monorepo** instead of a lab copy, set Script Path to `devops-learning-series/03-jenkins-poc/Jenkinsfile` (learning path prefers the lab copy with Script Path `Jenkinsfile`).
 
 
 # 9. POC 4 · End-to-end CI/CD — what was implemented
 
-Folder: [04-cicd-poc](https://github.com/Sunil994923/devops-learning-series/tree/main/04-cicd-poc). Guide: [POC-4-Guide-CICD.md](guides/POC-4-Guide-CICD.md). Runbook: [POC-4-Runbook-CICD.md](runbooks/POC-4-Runbook-CICD.md).
+Folder: [04-cicd-poc](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/04-cicd-poc). Guide: [POC-4-Guide-CICD.md](guides/POC-4-Guide-CICD.md). Runbook: [POC-4-Runbook-CICD.md](runbooks/POC-4-Runbook-CICD.md).
 
 
 ## 9.1 Purpose
@@ -334,10 +334,10 @@ Capstone pipeline on **the same Jenkins**: dependencies → build → tests + co
 
 ## 9.2 What you build
 
-- 12-stage Jenkinsfile — [Jenkinsfile](https://github.com/Sunil994923/devops-learning-series/blob/main/04-cicd-poc/Jenkinsfile)
-- Local registry compose — [infra/docker-compose.registry.yml](https://github.com/Sunil994923/devops-learning-series/blob/main/04-cicd-poc/infra/docker-compose.registry.yml)
-- Deploy / health / rollback scripts — [scripts/](https://github.com/Sunil994923/devops-learning-series/tree/main/04-cicd-poc/scripts)
-- Optional K8s manifests — [k8s/](https://github.com/Sunil994923/devops-learning-series/tree/main/04-cicd-poc/k8s)
+- 12-stage Jenkinsfile — [Jenkinsfile](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/04-cicd-poc/Jenkinsfile)
+- Local registry compose — [infra/docker-compose.registry.yml](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/04-cicd-poc/infra/docker-compose.registry.yml)
+- Deploy / health / rollback scripts — [scripts/](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/04-cicd-poc/scripts)
+- Optional K8s manifests — [k8s/](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/04-cicd-poc/k8s)
 
 
 ## 9.3 Step sequence
@@ -430,7 +430,7 @@ cd /c/Sunil/devops-labs/01-docker-poc/compose && docker compose down -v
 
 - Short map: [00-Start-Here.md](00-Start-Here.md)
 - Begin hands-on: [POC 1 Runbook](runbooks/POC-1-Runbook-Docker.md) (theory: [POC 1 Guide](guides/POC-1-Guide-Docker.md))
-- Series README: [README.md](https://github.com/Sunil994923/devops-learning-series/blob/main/README.md)
-- Regenerate Markdown docs: [tools/pdf-generator](https://github.com/Sunil994923/devops-learning-series/tree/main/tools/pdf-generator) → `python export_md.py`
+- Series README: [README.md](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/README.md)
+- Regenerate Markdown docs: [tools/pdf-generator](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/tools/pdf-generator) → `python export_md.py`
 
 > **CHECK:** You can clone the monorepo, copy POC folders to `devops-labs`, and complete POCs 1–4 using only this guide plus the linked Guides and Runbooks — no external course required.

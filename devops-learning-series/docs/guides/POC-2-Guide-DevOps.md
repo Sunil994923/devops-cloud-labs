@@ -13,11 +13,11 @@
 
 ## Related documents
 
-- **Hands-on runbook (same POC):** [../runbooks/POC-2-Runbook-DevOps.md](../runbooks/POC-2-Runbook-DevOps.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/runbooks/POC-2-Runbook-DevOps.md)
-- **Previous: POC 1:** [../guides/POC-1-Guide-Docker.md](../guides/POC-1-Guide-Docker.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/guides/POC-1-Guide-Docker.md)
-- **Next: POC 3:** [../guides/POC-3-Guide-Jenkins.md](../guides/POC-3-Guide-Jenkins.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/guides/POC-3-Guide-Jenkins.md)
-- **Series index:** [../00-Start-Here.md](../00-Start-Here.md) · [GitHub](https://github.com/Sunil994923/devops-learning-series/blob/main/docs/00-Start-Here.md)
-- **Code folder:** [../../02-devops-poc/](../../02-devops-poc/) · [GitHub](https://github.com/Sunil994923/devops-learning-series/tree/main/02-devops-poc)
+- **Hands-on runbook (same POC):** [../runbooks/POC-2-Runbook-DevOps.md](../runbooks/POC-2-Runbook-DevOps.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/runbooks/POC-2-Runbook-DevOps.md)
+- **Previous: POC 1:** [../guides/POC-1-Guide-Docker.md](../guides/POC-1-Guide-Docker.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/guides/POC-1-Guide-Docker.md)
+- **Next: POC 3:** [../guides/POC-3-Guide-Jenkins.md](../guides/POC-3-Guide-Jenkins.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/guides/POC-3-Guide-Jenkins.md)
+- **Series index:** [../00-Start-Here.md](../00-Start-Here.md) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/docs/00-Start-Here.md)
+- **Code folder:** [../../02-devops-poc/](../../02-devops-poc/) · [GitHub](https://github.com/Sunil994923/devops-cloud-labs/tree/main/devops-learning-series/02-devops-poc)
 
 ## Contents
 
@@ -483,7 +483,7 @@ Create the following files in `C:\Sunil\devops-labs\02-devops-poc`. Save scripts
 
 `config.py` reads every setting from environment variables, converts types and validates them. In prod it requires a real `SECRET_KEY` and forbids the debug endpoints.
 
-**02-devops-poc/app/config.py  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/app/config.py**
+**02-devops-poc/app/config.py  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/app/config.py**
 
 ```
 """
@@ -555,7 +555,7 @@ class Config:
 
 `logging_config.py` writes one JSON object per log line to stdout, the format log platforms (Loki, ELK, Splunk) index best.
 
-**02-devops-poc/app/logging_config.py  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/app/logging_config.py**
+**02-devops-poc/app/logging_config.py  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/app/logging_config.py**
 
 ```
 """
@@ -602,7 +602,7 @@ def setup_logging(level: str = "INFO", fmt: str = "json") -> logging.Logger:
     return logging.getLogger("devops-poc")
 ```
 
-**02-devops-poc/app/metrics.py  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/app/metrics.py**
+**02-devops-poc/app/metrics.py  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/app/metrics.py**
 
 ```
 """
@@ -634,7 +634,7 @@ APP_INFO = Info("app", "Application build information")
 
 Hooks around every request measure the duration, count the request, log it with a request ID and return that ID in the `X-Request-ID` header. Failure-simulation endpoints exist only when `ENABLE_DEBUG_ENDPOINTS=true`.
 
-**02-devops-poc/app/app.py  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/app/app.py**
+**02-devops-poc/app/app.py  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/app/app.py**
 
 ```
 """
@@ -795,7 +795,7 @@ if __name__ == "__main__":
 
 ### Tests and dependencies
 
-**02-devops-poc/app/tests/test_config.py  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/app/tests/test_config.py**
+**02-devops-poc/app/tests/test_config.py  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/app/tests/test_config.py**
 
 ```
 import pytest
@@ -836,7 +836,7 @@ def test_valid_prod_config():
     assert "x" * 32 not in str(cfg.public_dict())  # secret never exposed
 ```
 
-**02-devops-poc/app/tests/test_app.py  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/app/tests/test_app.py**
+**02-devops-poc/app/tests/test_app.py  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/app/tests/test_app.py**
 
 ```
 import pytest
@@ -919,7 +919,7 @@ def test_config_endpoint_hides_secret():
     assert "super-secret-value-123" not in str(body)
 ```
 
-**02-devops-poc/app/pytest.ini  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/app/pytest.ini**
+**02-devops-poc/app/pytest.ini  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/app/pytest.ini**
 
 ```
 [pytest]
@@ -927,7 +927,7 @@ pythonpath = .
 testpaths = tests
 ```
 
-**02-devops-poc/app/requirements.txt  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/app/requirements.txt**
+**02-devops-poc/app/requirements.txt  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/app/requirements.txt**
 
 ```
 flask==3.1.2
@@ -935,7 +935,7 @@ gunicorn==23.0.0
 prometheus-client==0.23.1
 ```
 
-**02-devops-poc/app/requirements-dev.txt  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/app/requirements-dev.txt**
+**02-devops-poc/app/requirements-dev.txt  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/app/requirements-dev.txt**
 
 ```
 -r requirements.txt
@@ -948,7 +948,7 @@ flake8==7.3.0
 
 Stage `test` runs flake8 and pytest; if either fails, no image is built. The runtime uses **one gunicorn worker with threads** because `prometheus_client` keeps metrics in process memory.
 
-**02-devops-poc/app/Dockerfile  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/app/Dockerfile**
+**02-devops-poc/app/Dockerfile  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/app/Dockerfile**
 
 ```
 # Same pattern as docker-hands-on-poc Lab 08: tests run inside the build.
@@ -981,7 +981,7 @@ HEALTHCHECK --interval=15s --timeout=3s --start-period=5s --retries=3 \
 CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "1", "--threads", "4", "app:create_app()"]
 ```
 
-**02-devops-poc/app/.dockerignore  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/app/.dockerignore**
+**02-devops-poc/app/.dockerignore  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/app/.dockerignore**
 
 ```
 __pycache__/
@@ -998,7 +998,7 @@ Dockerfile
 
 ## 5.2 Environments and Compose
 
-**02-devops-poc/environments/dev.env.example  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/environments/dev.env.example**
+**02-devops-poc/environments/dev.env.example  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/environments/dev.env.example**
 
 ```
 # DEV - developers' playground: verbose logs, debug endpoints, new features on.
@@ -1014,7 +1014,7 @@ MAX_TASKS=1000
 SECRET_KEY=
 ```
 
-**02-devops-poc/environments/qa.env.example  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/environments/qa.env.example**
+**02-devops-poc/environments/qa.env.example  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/environments/qa.env.example**
 
 ```
 # QA - testers verify the release: production-like, but debug endpoints allowed
@@ -1029,7 +1029,7 @@ MAX_TASKS=500
 SECRET_KEY=
 ```
 
-**02-devops-poc/environments/prod.env.example  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/environments/prod.env.example**
+**02-devops-poc/environments/prod.env.example  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/environments/prod.env.example**
 
 ```
 # PROD - real users: quiet logs, no debug endpoints, feature flag OFF until approved.
@@ -1047,7 +1047,7 @@ SECRET_KEY=change-me-to-a-generated-value
 
 One Compose file serves all environments. `--env-file` fills the `${...}` placeholders, `env_file:` injects variables into the container, and `-p devops-<env>` keeps the projects apart.
 
-**02-devops-poc/docker-compose.yml  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/docker-compose.yml**
+**02-devops-poc/docker-compose.yml  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/docker-compose.yml**
 
 ```
 # One Compose file, three environments. The environment is selected at run time:
@@ -1087,7 +1087,7 @@ networks:
     external: true      # shared with the monitoring stack; created by scripts/deploy.sh
 ```
 
-**02-devops-poc/VERSION  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/VERSION**
+**02-devops-poc/VERSION  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/VERSION**
 
 ```
 1.0.0
@@ -1098,7 +1098,7 @@ networks:
 
 `build.sh` builds **one** image per commit with three tags; `deploy.sh` runs a given tag in an environment and smoke-tests it; `status.sh` shows what runs where.
 
-**02-devops-poc/scripts/build.sh  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/scripts/build.sh**
+**02-devops-poc/scripts/build.sh  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/scripts/build.sh**
 
 ```
 #!/usr/bin/env bash
@@ -1132,7 +1132,7 @@ echo "==> Built ${IMAGE}:${TAG}"
 echo "    Deploy it with:  bash scripts/deploy.sh dev ${TAG}"
 ```
 
-**02-devops-poc/scripts/deploy.sh  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/scripts/deploy.sh**
+**02-devops-poc/scripts/deploy.sh  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/scripts/deploy.sh**
 
 ```
 #!/usr/bin/env bash
@@ -1179,7 +1179,7 @@ PORT="$(grep -E '^HOST_PORT=' "$ENV_FILE" | cut -d= -f2)"
 bash scripts/smoke_test.sh "http://localhost:${PORT}"
 ```
 
-**02-devops-poc/scripts/smoke_test.sh  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/scripts/smoke_test.sh**
+**02-devops-poc/scripts/smoke_test.sh  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/scripts/smoke_test.sh**
 
 ```
 #!/usr/bin/env bash
@@ -1216,7 +1216,7 @@ curl -s -m 5 "${BASE_URL}/" ; echo
 exit "$fail"
 ```
 
-**02-devops-poc/scripts/status.sh  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/scripts/status.sh**
+**02-devops-poc/scripts/status.sh  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/scripts/status.sh**
 
 ```
 #!/usr/bin/env bash
@@ -1235,7 +1235,7 @@ done
 
 `ci.sh` performs the same checks a CI server would; `install-git-hooks.sh` makes Git run it before every push and rejects the push if it fails, the local equivalent of a required status check.
 
-**02-devops-poc/scripts/ci.sh  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/scripts/ci.sh**
+**02-devops-poc/scripts/ci.sh  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/scripts/ci.sh**
 
 ```
 #!/usr/bin/env bash
@@ -1273,7 +1273,7 @@ bash scripts/smoke_test.sh "http://localhost:${PORT}"
 echo "==> CI PASSED"
 ```
 
-**02-devops-poc/scripts/install-git-hooks.sh  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/scripts/install-git-hooks.sh**
+**02-devops-poc/scripts/install-git-hooks.sh  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/scripts/install-git-hooks.sh**
 
 ```
 #!/usr/bin/env bash
@@ -1306,7 +1306,7 @@ echo "Installed .git/hooks/pre-push -> scripts/ci.sh"
 
 ## 5.4 Infrastructure as code
 
-**02-devops-poc/infra/terraform/main.tf  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/infra/terraform/main.tf**
+**02-devops-poc/infra/terraform/main.tf  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/infra/terraform/main.tf**
 
 ```
 # =============================================================================
@@ -1376,7 +1376,7 @@ resource "docker_container" "app" {
 }
 ```
 
-**02-devops-poc/infra/terraform/variables.tf  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/infra/terraform/variables.tf**
+**02-devops-poc/infra/terraform/variables.tf  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/infra/terraform/variables.tf**
 
 ```
 variable "docker_host" {
@@ -1419,7 +1419,7 @@ variable "log_level" {
 }
 ```
 
-**02-devops-poc/infra/terraform/outputs.tf  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/infra/terraform/outputs.tf**
+**02-devops-poc/infra/terraform/outputs.tf  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/infra/terraform/outputs.tf**
 
 ```
 output "urls" {
@@ -1432,7 +1432,7 @@ output "network" {
 }
 ```
 
-**02-devops-poc/infra/terraform/terraform.tfvars.example  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/infra/terraform/terraform.tfvars.example**
+**02-devops-poc/infra/terraform/terraform.tfvars.example  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/infra/terraform/terraform.tfvars.example**
 
 ```
 # Copy to terraform.tfvars (git-ignored) and adjust.
@@ -1451,7 +1451,7 @@ base_port   = 9101
 
 ## 5.5 Monitoring
 
-**02-devops-poc/monitoring/docker-compose.monitoring.yml  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/monitoring/docker-compose.monitoring.yml**
+**02-devops-poc/monitoring/docker-compose.monitoring.yml  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/monitoring/docker-compose.monitoring.yml**
 
 ```
 # Monitoring stack: Prometheus (metrics database + alert rules) and Grafana (dashboards).
@@ -1501,7 +1501,7 @@ volumes:
   grafana-data:
 ```
 
-**02-devops-poc/monitoring/prometheus/prometheus.yml  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/monitoring/prometheus/prometheus.yml**
+**02-devops-poc/monitoring/prometheus/prometheus.yml  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/monitoring/prometheus/prometheus.yml**
 
 ```
 global:
@@ -1528,7 +1528,7 @@ scrape_configs:
       - targets: ["localhost:9090"]
 ```
 
-**02-devops-poc/monitoring/prometheus/alert-rules.yml  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/monitoring/prometheus/alert-rules.yml**
+**02-devops-poc/monitoring/prometheus/alert-rules.yml  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/monitoring/prometheus/alert-rules.yml**
 
 ```
 groups:
@@ -1562,7 +1562,7 @@ groups:
           summary: "p95 latency above 1s in {{ $labels.environment }}"
 ```
 
-**02-devops-poc/monitoring/grafana/provisioning/datasources/prometheus.yml  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/monitoring/grafana/provisioning/datasources/prometheus.yml**
+**02-devops-poc/monitoring/grafana/provisioning/datasources/prometheus.yml  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/monitoring/grafana/provisioning/datasources/prometheus.yml**
 
 ```
 apiVersion: 1
@@ -1575,7 +1575,7 @@ datasources:
     isDefault: true
 ```
 
-**02-devops-poc/monitoring/grafana/provisioning/dashboards/dashboards.yml  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/monitoring/grafana/provisioning/dashboards/dashboards.yml**
+**02-devops-poc/monitoring/grafana/provisioning/dashboards/dashboards.yml  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/monitoring/grafana/provisioning/dashboards/dashboards.yml**
 
 ```
 apiVersion: 1
@@ -1589,7 +1589,7 @@ providers:
 
 The dashboard is provisioned from JSON, so it exists as soon as Grafana starts (dashboards as code):
 
-**02-devops-poc/monitoring/grafana/dashboards/devops-poc-app.json  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/monitoring/grafana/dashboards/devops-poc-app.json**
+**02-devops-poc/monitoring/grafana/dashboards/devops-poc-app.json  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/monitoring/grafana/dashboards/devops-poc-app.json**
 
 ```
 {
@@ -1728,7 +1728,7 @@ The dashboard is provisioned from JSON, so it exists as soon as Grafana starts (
 }
 ```
 
-**02-devops-poc/monitoring/.env.example  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/monitoring/.env.example**
+**02-devops-poc/monitoring/.env.example  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/monitoring/.env.example**
 
 ```
 # Copy to monitoring/.env (git-ignored) and set your own Grafana admin password.
@@ -1736,7 +1736,7 @@ GRAFANA_ADMIN_USER=admin
 GRAFANA_ADMIN_PASSWORD=choose-a-local-password
 ```
 
-**02-devops-poc/monitoring/generate_traffic.sh  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/monitoring/generate_traffic.sh**
+**02-devops-poc/monitoring/generate_traffic.sh  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/monitoring/generate_traffic.sh**
 
 ```
 #!/usr/bin/env bash
@@ -1762,7 +1762,7 @@ echo "done"
 
 The **base** holds what every environment shares; each **overlay** sets the namespace, replica count, NodePort and configuration values with small JSON patches.
 
-**02-devops-poc/k8s/base/kustomization.yaml  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/k8s/base/kustomization.yaml**
+**02-devops-poc/k8s/base/kustomization.yaml  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/k8s/base/kustomization.yaml**
 
 ```
 # Kustomize (built into kubectl: `kubectl apply -k`) composes YAML without templates:
@@ -1775,7 +1775,7 @@ resources:
   - service.yaml
 ```
 
-**02-devops-poc/k8s/base/deployment.yaml  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/k8s/base/deployment.yaml**
+**02-devops-poc/k8s/base/deployment.yaml  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/k8s/base/deployment.yaml**
 
 ```
 # Deployment = desired state for a set of identical Pods.
@@ -1837,7 +1837,7 @@ spec:
             failureThreshold: 2
 ```
 
-**02-devops-poc/k8s/base/service.yaml  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/k8s/base/service.yaml**
+**02-devops-poc/k8s/base/service.yaml  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/k8s/base/service.yaml**
 
 ```
 # Service = stable virtual IP + DNS name in front of a changing set of Pods.
@@ -1859,7 +1859,7 @@ spec:
       # nodePort is set per environment in the overlays
 ```
 
-**02-devops-poc/k8s/base/configmap.yaml  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/k8s/base/configmap.yaml**
+**02-devops-poc/k8s/base/configmap.yaml  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/k8s/base/configmap.yaml**
 
 ```
 # ConfigMap = non-secret configuration, injected as environment variables.
@@ -1877,7 +1877,7 @@ data:
   MAX_TASKS: "100"
 ```
 
-**02-devops-poc/k8s/overlays/dev/kustomization.yaml  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/k8s/overlays/dev/kustomization.yaml**
+**02-devops-poc/k8s/overlays/dev/kustomization.yaml  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/k8s/overlays/dev/kustomization.yaml**
 
 ```
 apiVersion: kustomize.config.k8s.io/v1beta1
@@ -1913,7 +1913,7 @@ patches:
         value: 30081
 ```
 
-**02-devops-poc/k8s/overlays/dev/namespace.yaml  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/k8s/overlays/dev/namespace.yaml**
+**02-devops-poc/k8s/overlays/dev/namespace.yaml  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/k8s/overlays/dev/namespace.yaml**
 
 ```
 apiVersion: v1
@@ -1922,7 +1922,7 @@ metadata:
   name: devops-dev
 ```
 
-**02-devops-poc/k8s/overlays/qa/kustomization.yaml  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/k8s/overlays/qa/kustomization.yaml**
+**02-devops-poc/k8s/overlays/qa/kustomization.yaml  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/k8s/overlays/qa/kustomization.yaml**
 
 ```
 apiVersion: kustomize.config.k8s.io/v1beta1
@@ -1958,7 +1958,7 @@ patches:
         value: 30082
 ```
 
-**02-devops-poc/k8s/overlays/qa/namespace.yaml  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/k8s/overlays/qa/namespace.yaml**
+**02-devops-poc/k8s/overlays/qa/namespace.yaml  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/k8s/overlays/qa/namespace.yaml**
 
 ```
 apiVersion: v1
@@ -1967,7 +1967,7 @@ metadata:
   name: devops-qa
 ```
 
-**02-devops-poc/k8s/overlays/prod/kustomization.yaml  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/k8s/overlays/prod/kustomization.yaml**
+**02-devops-poc/k8s/overlays/prod/kustomization.yaml  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/k8s/overlays/prod/kustomization.yaml**
 
 ```
 apiVersion: kustomize.config.k8s.io/v1beta1
@@ -2003,7 +2003,7 @@ patches:
 #     --from-literal=SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
 ```
 
-**02-devops-poc/k8s/overlays/prod/namespace.yaml  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/k8s/overlays/prod/namespace.yaml**
+**02-devops-poc/k8s/overlays/prod/namespace.yaml  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/k8s/overlays/prod/namespace.yaml**
 
 ```
 apiVersion: v1
@@ -2015,7 +2015,7 @@ metadata:
 
 ## 5.7 Repository files
 
-**02-devops-poc/.gitignore  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/.gitignore**
+**02-devops-poc/.gitignore  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/.gitignore**
 
 ```
 # Secrets & real environment files (only *.example files are committed)
@@ -2053,7 +2053,7 @@ venv/
 Thumbs.db
 ```
 
-**02-devops-poc/.gitattributes  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/.gitattributes**
+**02-devops-poc/.gitattributes  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/.gitattributes**
 
 ```
 * text=auto
@@ -2070,7 +2070,7 @@ Dockerfile text eol=lf
 
 These two files do nothing locally. They show how the same CI would run on GitHub Actions and how a pull request template guides reviews. Keep them for reference or skip them.
 
-**02-devops-poc/.github/workflows/ci.yml  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/.github/workflows/ci.yml**
+**02-devops-poc/.github/workflows/ci.yml  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/.github/workflows/ci.yml**
 
 ```
 # Continuous Integration with GitHub Actions.
@@ -2135,7 +2135,7 @@ jobs:
           ./scripts/smoke_test.sh http://localhost:5000
 ```
 
-**02-devops-poc/.github/pull_request_template.md  →  https://github.com/Sunil994923/devops-learning-series/blob/main/02-devops-poc/.github/pull_request_template.md**
+**02-devops-poc/.github/pull_request_template.md  →  https://github.com/Sunil994923/devops-cloud-labs/blob/main/devops-learning-series/02-devops-poc/.github/pull_request_template.md**
 
 ```
 ## What does this change?
