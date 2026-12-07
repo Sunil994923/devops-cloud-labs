@@ -1,0 +1,12 @@
+$ docker build -f Dockerfile.multistage -t docker-poc:2.0.0 --build-arg APP_VERSION=2.0.0 --progress=plain --no-cache . 2>&1 | grep -E 'pytest|passed|naming to' | tail -4
+#11 5.910 Successfully installed blinker-1.9.0 click-8.5.1 flask-3.1.2 gunicorn-23.0.0 iniconfig-2.3.1 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-8.4.2 redis-6.4.0 werkzeug-3.1.9
+#13 [test 6/6] RUN python -m pytest -q
+#13 0.639 6 passed in 0.12s
+#15 naming to docker.io/library/docker-poc:2.0.0 done
+$ docker build -f Dockerfile.multistage -t docker-poc:broken --progress=plain . 2>&1 | grep -E 'FAILED|failed|ERROR' | head -4
+#10 0.675 FAILED tests/test_app.py::test_health - AssertionError: assert {'status': 'ok...
+#10 0.675 1 failed, 5 passed in 0.18s
+#10 ERROR: process "/bin/sh -c python -m pytest -q" did not complete successfully: exit code: 1
+0.675 FAILED tests/test_app.py::test_health - AssertionError: assert {'status': 'ok...
+$ docker run --rm docker-poc:2.0.0 sh -c "pip list 2>/dev/null | grep -i pytest || echo 'no pytest in the runtime image'"
+no pytest in the runtime image

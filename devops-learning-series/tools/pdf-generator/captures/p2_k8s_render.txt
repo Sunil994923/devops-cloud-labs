@@ -1,0 +1,13 @@
+$ kubectl kustomize k8s/overlays/prod | grep -E '^kind:|namespace:|replicas:|image:|nodePort:|APP_ENV|LOG_LEVEL'
+kind: Namespace
+  APP_ENV: prod
+  LOG_LEVEL: WARNING
+kind: ConfigMap
+  namespace: devops-prod
+kind: Service
+  namespace: devops-prod
+    nodePort: 30083
+kind: Deployment
+  namespace: devops-prod
+  replicas: 3
+        image: devops-poc-app:1.0.0

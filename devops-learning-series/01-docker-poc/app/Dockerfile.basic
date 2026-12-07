@@ -1,0 +1,19 @@
+# =============================================================================
+# Lab 02 - the "naive" Dockerfile.  It WORKS, but has 4 problems we fix later:
+#   1. Large base image (python:3.12 is ~1 GB; python:3.12-slim is ~130 MB)
+#   2. COPY . . before pip install -> any code change invalidates the pip layer
+#   3. Runs as root inside the container
+#   4. Uses Flask's development server instead of a production WSGI server
+# Build:  docker build -f Dockerfile.basic -t docker-poc:basic .
+# =============================================================================
+FROM python:3.12
+
+WORKDIR /app
+
+COPY . .
+
+RUN pip install -r requirements.txt
+
+EXPOSE 5000
+
+CMD ["python", "app.py"]

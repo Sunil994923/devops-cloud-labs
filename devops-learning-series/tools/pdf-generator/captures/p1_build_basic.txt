@@ -1,0 +1,13 @@
+$ docker build -f Dockerfile.basic -t docker-poc:basic . 2>&1 | grep -E '^#[0-9]+ \[|DONE|naming' | tail -12
+#3 DONE 1.3s
+#4 [internal] load .dockerignore
+#4 DONE 0.0s
+#5 [1/4] FROM docker.io/library/python:3.12@sha256:5411fa1b302c43f510324381162b5f5d0d93b9ee2af538f09d944f0d290ee3cb
+#5 DONE 0.1s
+#6 [internal] load build context
+#6 DONE 0.0s
+#7 [3/4] COPY . .
+#8 [2/4] WORKDIR /app
+#9 [4/4] RUN pip install -r requirements.txt
+#10 naming to docker.io/library/docker-poc:basic done
+#10 DONE 13.2s

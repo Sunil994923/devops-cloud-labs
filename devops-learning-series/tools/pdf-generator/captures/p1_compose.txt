@@ -1,0 +1,41 @@
+$ docker compose up -d --build 2>&1 | grep -E 'Network|Volume|Container' 
+ Network docker-poc_frontend Creating 
+ Volume docker-poc_redis-data Creating 
+ Volume docker-poc_redis-data Creating 
+ Volume docker-poc_notes-data Creating 
+ Volume docker-poc_notes-data Creating 
+ Network docker-poc_frontend Creating 
+ Network docker-poc_backend Creating 
+ Network docker-poc_backend Creating 
+ Volume docker-poc_notes-data Created 
+ Volume docker-poc_notes-data Created 
+ Volume docker-poc_redis-data Created 
+ Volume docker-poc_redis-data Created 
+ Network docker-poc_frontend Created 
+ Network docker-poc_frontend Created 
+ Network docker-poc_backend Created 
+ Network docker-poc_backend Created 
+ Container docker-poc-redis-1 Creating 
+ Container docker-poc-redis-1 Created 
+ Container docker-poc-web-1 Creating 
+ Container docker-poc-web-1 Created 
+ Container docker-poc-nginx-1 Creating 
+ Container docker-poc-nginx-1 Created 
+ Container docker-poc-redis-1 Starting 
+ Container docker-poc-redis-1 Started 
+ Container docker-poc-redis-1 Waiting 
+ Container docker-poc-redis-1 Healthy 
+ Container docker-poc-web-1 Starting 
+ Container docker-poc-web-1 Started 
+ Container docker-poc-nginx-1 Starting 
+ Container docker-poc-nginx-1 Started 
+$ sleep 10; docker compose ps --format 'table {{.Name}}\t{{.Status}}'
+NAME                 STATUS
+docker-poc-nginx-1   Up 11 seconds
+docker-poc-redis-1   Up 17 seconds (healthy)
+docker-poc-web-1     Up 11 seconds (healthy)
+$ curl -s localhost:8080/visits; echo; curl -s localhost:8080/visits; echo
+{"served_by":"0a18c80a7cc1","visits":1}
+
+{"served_by":"0a18c80a7cc1","visits":2}
+

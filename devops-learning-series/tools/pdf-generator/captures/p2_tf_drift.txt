@@ -1,0 +1,11 @@
+$ tf plan 2>&1 | grep -E 'No changes|Plan:'
+No changes. Your infrastructure matches the configuration.
+$ docker rm -f devops-iac-dev-1
+devops-iac-dev-1
+$ tf plan 2>&1 | grep -E 'will be created|Plan:'
+  # docker_container.app[0] will be created
+Plan: 1 to add, 0 to change, 0 to destroy.
+$ tf apply -auto-approve 2>&1 | grep -E 'Apply complete'
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+$ tf destroy -auto-approve 2>&1 | grep -E 'Destroy complete'
+Destroy complete! Resources: 4 destroyed.

@@ -1,0 +1,35 @@
+# One Compose file, three environments. The environment is selected at run time:
+#
+#   docker compose -p devops-dev  --env-file environments/dev.env  up -d
+#   docker compose -p devops-qa   --env-file environments/qa.env   up -d
+#   docker compose -p devops-prod --env-file environments/prod.env up -d
+#
+# --env-file  -> values used to fill ${...} placeholders in THIS file
+# env_file:   -> variables injected INTO the container
+# -p          -> project name, keeps the three environments separate
+# (scripts/deploy.sh wraps these commands.)
+
+services:
+  app:
+    image: devops-poc-app:${IMAGE_TAG:-latest}
+    build:
+      context: ./app
+      args:
+        APP_VERSION: ${APP_VERSION:-1.0.0}
+    env_file:
+      - environments/${APP_ENV:-dev}.env
+    environment:
+      APP_VERSION: ${APP_VERSION:-1.0.0}
+    ports:
+      - "${HOST_PORT:-8001}:5000"
+    networks:
+      devops-net:
+        aliases: ["app-${APP_ENV:-dev}"]   # Prometheus scrapes app-dev / app-qa / app-prod
+    restart: unless-stopped
+    logging:                              # rotate container logs (avoid filling the disk)
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+networks:
+  devops-net:
+    external: true      # shared with the monitoring stack; created by scripts/deploy.sh

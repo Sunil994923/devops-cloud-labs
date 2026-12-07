@@ -1,0 +1,26 @@
+$ git switch -c feature/break-greeting
+Switched to a new branch 'feature/break-greeting'
+$ sed -i 's/"Task Tracker API"/"Broken"/' app/app.py && git commit -qam 'feat: change greeting'
+warning: in the working copy of 'app/app.py', LF will be replaced by CRLF the next time Git touches it
+$ git push origin feature/break-greeting 2>&1
+pre-push: running local CI (scripts/ci.sh) ...
+pre-push: CI FAILED - push blocked. Last lines of .git/last-ci.log:
+1.235 =========================== short test summary info ============================
+1.235 FAILED tests/test_app.py::test_index - AssertionError: assert 'Broken' == 'Ta...
+1.235 1 failed, 16 passed in 0.27s
+------
+Dockerfile:9
+--------------------
+   7 |     RUN pip install --no-cache-dir -r requirements-dev.txt
+   8 |     COPY . .
+   9 | >>> RUN flake8 --max-line-length 120 . && python -m pytest -q
+  10 |     
+  11 |     FROM python:${PYTHON_VERSION}-slim AS runtime
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c flake8 --max-line-length 120 . && python -m pytest -q" did not complete successfully: exit code: 1
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/n749i272f4g0qvf45kkuwdlqk
+error: failed to push some refs to '../git-server/devops-poc.git'
+$ git ls-remote origin
+7531edf6c7a0540f7dc69c738d7e2dd8f7e91187	HEAD
+7531edf6c7a0540f7dc69c738d7e2dd8f7e91187	refs/heads/main

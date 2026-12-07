@@ -1,0 +1,8 @@
+# Shell scripts and container files must keep LF line endings,
+# otherwise they fail inside Linux containers with "$'\r': command not found".
+* text=auto
+*.sh text eol=lf
+Dockerfile* text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.conf text eol=lf

@@ -1,0 +1,15 @@
+# Final step of the journey: monitor what the pipeline deployed.
+#   docker compose -f monitoring/docker-compose.monitoring.yml up -d
+#   Prometheus: http://localhost:9091  (Status -> Targets)
+# (Repo 2 contains the full Prometheus + Grafana stack with dashboards and alerts.)
+name: cicd-monitoring
+
+services:
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    ports: ["9091:9090"]
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped

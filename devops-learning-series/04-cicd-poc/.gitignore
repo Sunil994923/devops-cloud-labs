@@ -1,0 +1,30 @@
+# Secrets / local settings
+.env
+*.env
+!.env.example
+*.pem
+*.key
+kubeconfig*
+*.kubeconfig
+
+# Pipeline / deployment state
+.deploy/
+.deploy-k8s-failure.txt
+port-forward.log
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.coverage
+coverage.xml
+reports/
+dist/
+reports-pip-freeze.txt
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

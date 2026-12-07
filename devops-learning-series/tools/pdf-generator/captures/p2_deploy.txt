@@ -1,0 +1,17 @@
+$ bash scripts/deploy.sh dev 2>&1 | grep -vE 'Container|Network|^ *$'
+==> Created environments/dev.env from the example. Review it (git-ignored, never committed).
+==> Deploying devops-poc-app:1.0.0-22027ae to dev
+==> Smoke testing http://localhost:8001
+  PASS  /health -> 200
+  PASS  /ready -> 200
+  PASS  /api/tasks -> 200
+  PASS  /metrics -> 200
+{"environment":"dev","hostname":"b94d07d34199","message":"Welcome to the NEW Task Tracker!","version":"1.0.0"}
+==> Smoke test PASSED
+$ bash scripts/deploy.sh qa 2>&1 | grep -E 'Deploying|PASSED|FAILED'
+==> Deploying devops-poc-app:1.0.0-22027ae to qa
+==> Smoke test PASSED
+$ docker ps --filter name=devops- --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}'
+NAMES              IMAGE                          STATUS
+devops-qa-app-1    devops-poc-app:1.0.0-22027ae   Up 2 seconds (health: starting)
+devops-dev-app-1   devops-poc-app:1.0.0-22027ae   Up 7 seconds (healthy)

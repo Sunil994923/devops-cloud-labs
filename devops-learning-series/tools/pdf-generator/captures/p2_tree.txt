@@ -1,0 +1,31 @@
+$ find . -type f | wc -l
+48
+$ ls app scripts environments k8s/overlays
+app:
+Dockerfile
+app.py
+config.py
+logging_config.py
+metrics.py
+pytest.ini
+requirements-dev.txt
+requirements.txt
+tests
+
+environments:
+dev.env.example
+prod.env.example
+qa.env.example
+
+k8s/overlays:
+dev
+prod
+qa
+
+scripts:
+build.sh
+ci.sh
+deploy.sh
+install-git-hooks.sh
+smoke_test.sh
+status.sh

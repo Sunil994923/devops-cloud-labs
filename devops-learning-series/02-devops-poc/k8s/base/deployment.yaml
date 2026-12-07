@@ -1,0 +1,57 @@
+# Deployment = desired state for a set of identical Pods.
+# Kubernetes continuously reconciles reality with this spec: if a Pod dies,
+# the ReplicaSet created by this Deployment starts a new one.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-poc-app
+  labels:
+    app: devops-poc-app
+spec:
+  replicas: 1                       # overridden per environment by the overlays
+  revisionHistoryLimit: 5           # old ReplicaSets kept for `kubectl rollout undo`
+  selector:
+    matchLabels:
+      app: devops-poc-app           # which Pods belong to this Deployment
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0             # never go below desired capacity during an update
+      maxSurge: 1                   # create at most 1 extra Pod at a time
+  template:                         # ---- the Pod template ----
+    metadata:
+      labels:
+        app: devops-poc-app
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000             # numeric UID of "appuser" in the image (kubelet can verify it)
+      containers:
+        - name: app
+          image: devops-poc-app:1.0.0       # tag replaced per overlay (images:)
+          imagePullPolicy: IfNotPresent      # use the locally built image
+          ports:
+            - name: http
+              containerPort: 5000
+          envFrom:
+            - configMapRef:
+                name: devops-poc-config     # non-secret configuration
+          env:
+            - name: SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: devops-poc-secrets
+                  key: SECRET_KEY
+                  optional: true            # dev/qa run without it; prod fails fast (see docs/08)
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }    # used by the scheduler to place the Pod
+            limits:   { cpu: 250m, memory: 192Mi }  # hard ceiling (OOMKilled above memory limit)
+          livenessProbe:                    # failing -> container is RESTARTED
+            httpGet: { path: /health, port: http }
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          readinessProbe:                   # failing -> Pod removed from Service endpoints
+            httpGet: { path: /ready, port: http }
+            initialDelaySeconds: 2
+            periodSeconds: 5
+            failureThreshold: 2

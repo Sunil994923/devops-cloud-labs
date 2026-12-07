@@ -1,0 +1,15 @@
+$ docker compose -f monitoring/docker-compose.monitoring.yml up -d 2>&1 | grep -E 'Container'
+ Container devops-monitoring-prometheus-1 Creating 
+ Container devops-monitoring-prometheus-1 Created 
+ Container devops-monitoring-grafana-1 Creating 
+ Container devops-monitoring-grafana-1 Created 
+ Container devops-monitoring-prometheus-1 Starting 
+ Container devops-monitoring-prometheus-1 Started 
+ Container devops-monitoring-grafana-1 Starting 
+ Container devops-monitoring-grafana-1 Started 
+$ timeout 150 bash monitoring/generate_traffic.sh http://localhost:8001 140 | head -1
+Sending traffic to http://localhost:8001 for 140s (Ctrl+C to stop)
+$ curl -s localhost:9090/api/v1/targets | python -c "import json,sys; [print(t['labels']['environment'], t['scrapeUrl'], t['health']) for t in json.load(sys.stdin)['data']['activeTargets'] if 'environment' in t['labels']]"
+prod http://app-prod:5000/metrics up
+dev http://app-dev:5000/metrics up
+qa http://app-qa:5000/metrics up

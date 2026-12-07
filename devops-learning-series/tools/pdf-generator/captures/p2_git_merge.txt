@@ -1,0 +1,29 @@
+$ git switch -c feature/more-tasks
+Switched to a new branch 'feature/more-tasks'
+$ sed -i 's/^MAX_TASKS=1000/MAX_TASKS=2000/' environments/dev.env.example && git commit -qam 'feat: allow 2000 tasks in dev'
+$ git push -u origin feature/more-tasks 2>&1 | grep -E 'pre-push|new branch'
+pre-push: running local CI (scripts/ci.sh) ...
+pre-push: CI PASSED - pushing
+ * [new branch]      feature/more-tasks -> feature/more-tasks
+$ git switch main && git merge --no-ff feature/more-tasks -m 'merge: feature/more-tasks'
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+Merge made by the 'ort' strategy.
+ environments/dev.env.example | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git push origin main 2>&1 | grep -E 'pre-push|main'
+pre-push: running local CI (scripts/ci.sh) ...
+pre-push: CI PASSED - pushing
+   7531edf..22027ae  main -> main
+$ git tag -a v1.0.0 -m 'First release' && git push -q origin v1.0.0 2>&1 | grep -v pre-push; git log --oneline --graph -4
+*   22027ae merge: feature/more-tasks
+|\  
+| * fd8aa90 feat: allow 2000 tasks in dev
+|/  
+* 7531edf feat: initial DevOps POC
+$ git ls-remote origin
+22027aed2d46e5ba9b54a3d632393cb0de3c62d5	HEAD
+fd8aa9045b7e1a139e8e22795934fbd0818c3daf	refs/heads/feature/more-tasks
+22027aed2d46e5ba9b54a3d632393cb0de3c62d5	refs/heads/main
+ae81db1713b4125514e93774526423dc6bd7adca	refs/tags/v1.0.0
+22027aed2d46e5ba9b54a3d632393cb0de3c62d5	refs/tags/v1.0.0^{}

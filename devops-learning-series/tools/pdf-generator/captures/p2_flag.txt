@@ -1,0 +1,5 @@
+$ sed -i 's/^FEATURE_NEW_GREETING=false/FEATURE_NEW_GREETING=true/' environments/prod.env
+$ bash scripts/deploy.sh prod 2>&1 | grep PASSED; curl -s localhost:8003/; echo
+==> Smoke test PASSED
+{"environment":"prod","hostname":"6b4e90aa32bc","message":"Welcome to the NEW Task Tracker!","version":"1.0.0"}
+

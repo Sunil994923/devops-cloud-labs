@@ -1,0 +1,17 @@
+$ docker run -d --name registry -p 5050:5000 -v registry-data:/var/lib/registry registry:2 >/dev/null
+$ docker tag docker-poc:1.0 localhost:5050/docker-poc:1.0.0; docker tag docker-poc:1.0 localhost:5050/docker-poc:latest
+$ docker push localhost:5050/docker-poc:1.0.0 2>&1 | tail -3
+c65ec0ecfd3f: Pushed
+9edb9c6f8af6: Pushed
+1.0.0: digest: sha256:554eab3e54b9604aa61baf0327f2b8a43cb6c0f9464e0bdad5cee10b3fecf1a8 size: 856
+$ docker push localhost:5050/docker-poc:latest 2>&1 | tail -3
+191b535ca0ff: Layer already exists
+c65ec0ecfd3f: Layer already exists
+latest: digest: sha256:554eab3e54b9604aa61baf0327f2b8a43cb6c0f9464e0bdad5cee10b3fecf1a8 size: 856
+$ curl -s localhost:5050/v2/_catalog; curl -s localhost:5050/v2/docker-poc/tags/list
+{"repositories":["docker-poc"]}
+{"name":"docker-poc","tags":["latest","1.0.0"]}
+$ docker images --digests localhost:5050/docker-poc --format 'table {{.Tag}}\t{{.Digest}}' | cut -c1-90
+TAG       DIGEST
+1.0.0     sha256:554eab3e54b9604aa61baf0327f2b8a43cb6c0f9464e0bdad5cee10b3fecf1a8
+latest    sha256:554eab3e54b9604aa61baf0327f2b8a43cb6c0f9464e0bdad5cee10b3fecf1a8

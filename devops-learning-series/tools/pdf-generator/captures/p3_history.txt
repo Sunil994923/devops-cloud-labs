@@ -1,0 +1,1 @@
+$ curl -s -g 'http://localhost:8080/api/json?tree=jobs[name,lastBuild[number,result]]' | python -c "import json,sys; [print(f\"{j['name']:22} #{j['lastBuild']['number']}  {j['lastBuild']['result']}\") for j in json.load(sys.stdin)['jobs']]"

@@ -1,0 +1,4 @@
+$ docker compose exec jenkins sh -c "java -version 2>&1 | head -1; python3 --version; docker version --format 'Docker server {{.Server.Version}}'; kubectl version --client | head -1; git --version; ls -ld /git"
+no configuration file provided: not found
+$ docker compose ps --format 'table {{.Name}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'
+no configuration file provided: not found

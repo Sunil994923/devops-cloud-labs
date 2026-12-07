@@ -1,0 +1,24 @@
+# Pipelines
+workflow-aggregator
+pipeline-stage-view
+pipeline-graph-view
+pipeline-utility-steps
+
+# Git & GitHub integration
+git
+github
+github-branch-source
+
+# Credentials & security
+credentials-binding
+matrix-auth
+
+# Build quality & reporting
+junit
+coverage
+warnings-ng
+
+# Convenience
+timestamper
+ws-cleanup
+build-timeout

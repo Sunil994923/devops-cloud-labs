@@ -1,0 +1,6 @@
+$ curl -s -H 'X-Request-ID: trace-me-123' localhost:8001/api/simulate/error; echo
+{"error":"internal server error","request_id":"trace-me-123"}
+
+$ docker logs devops-dev-app-1 2>&1 | grep trace-me-123 | cut -c1-230
+{"timestamp": "2026-11-24T08:46:59.908483+00:00", "level": "ERROR", "logger": "devops-poc", "message": "unhandled error", "request_id": "trace-me-123", "exception": "Traceback (most recent call last):\n  File \"/usr/local/lib/pyth
+{"timestamp": "2026-11-24T08:46:59.909219+00:00", "level": "INFO", "logger": "devops-poc", "message": "request completed", "request_id": "trace-me-123", "method": "GET", "path": "/api/simulate/error", "status": 500, "duration_ms":

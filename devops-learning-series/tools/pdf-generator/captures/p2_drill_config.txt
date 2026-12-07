@@ -1,0 +1,8 @@
+$ sed -i 's/^LOG_LEVEL=.*/LOG_LEVEL=VERBOSE/' environments/dev.env
+$ RETRIES=6 bash scripts/deploy.sh dev 2>&1 | grep -E 'Deploying|FAIL'
+==> Deploying devops-poc-app:1.0.0-22027ae to dev
+FAIL: /health never became healthy
+$ docker logs devops-dev-app-1 2>&1 | grep -m1 'ConfigError:'
+config.ConfigError: Invalid configuration: LOG_LEVEL must be one of ('DEBUG', 'INFO', 'WARNING', 'ERROR'), got 'VERBOSE'
+$ sed -i 's/^LOG_LEVEL=.*/LOG_LEVEL=DEBUG/' environments/dev.env && bash scripts/deploy.sh dev 2>&1 | grep PASSED
+==> Smoke test PASSED
