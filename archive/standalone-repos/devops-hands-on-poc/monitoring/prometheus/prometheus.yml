@@ -1,0 +1,22 @@
+global:
+  scrape_interval: 10s        # how often Prometheus pulls /metrics
+  evaluation_interval: 10s    # how often alert rules are evaluated
+
+rule_files:
+  - /etc/prometheus/alert-rules.yml
+
+scrape_configs:
+  - job_name: devops-poc-app
+    metrics_path: /metrics
+    static_configs:
+      # DNS aliases set in docker-compose.yml (networks.devops-net.aliases)
+      - targets: ["app-dev:5000"]
+        labels: { environment: dev }
+      - targets: ["app-qa:5000"]
+        labels: { environment: qa }
+      - targets: ["app-prod:5000"]
+        labels: { environment: prod }
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]

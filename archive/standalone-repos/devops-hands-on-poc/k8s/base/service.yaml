@@ -1,0 +1,17 @@
+# Service = stable virtual IP + DNS name in front of a changing set of Pods.
+# It load-balances to every READY Pod whose labels match the selector.
+apiVersion: v1
+kind: Service
+metadata:
+  name: devops-poc-app
+  labels:
+    app: devops-poc-app
+spec:
+  type: NodePort          # ClusterIP (internal only) + a port on every node (30000-32767)
+  selector:
+    app: devops-poc-app
+  ports:
+    - name: http
+      port: 80            # Service port (inside the cluster: http://devops-poc-app)
+      targetPort: http    # container port name from the Deployment
+      # nodePort is set per environment in the overlays
