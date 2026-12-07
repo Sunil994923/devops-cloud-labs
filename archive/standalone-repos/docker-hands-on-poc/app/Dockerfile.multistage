@@ -1,0 +1,44 @@
+# =============================================================================
+# Lab 08 - multi-stage build for deployment.
+#   Stage 1 (test):    installs dev dependencies and RUNS THE UNIT TESTS.
+#                      If a test fails, the image build fails -> bad code never ships.
+#   Stage 2 (runtime): starts again from a clean slim image and copies only what
+#                      is needed to run. pytest and tests/ are NOT in the final image.
+# Build:  docker build -f Dockerfile.multistage -t docker-poc:2.0 --build-arg APP_VERSION=2.0.0 .
+# =============================================================================
+
+ARG PYTHON_VERSION=3.12
+
+# ---------- Stage 1: test ----------
+FROM python:${PYTHON_VERSION}-slim AS test
+WORKDIR /src
+COPY requirements.txt requirements-dev.txt ./
+RUN pip install --no-cache-dir -r requirements-dev.txt
+COPY . .
+RUN python -m pytest -q
+
+# ---------- Stage 2: runtime ----------
+FROM python:${PYTHON_VERSION}-slim AS runtime
+
+# ARG declared after FROM is scoped to this stage.
+ARG APP_VERSION=2.0.0
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    APP_VERSION=${APP_VERSION} \
+    DATA_DIR=/data
+
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt \
+ && useradd --create-home --uid 1000 appuser \
+ && mkdir -p /data && chown appuser:appuser /data
+
+# Copy the source from the *test* stage: guarantees we ship exactly what was tested.
+COPY --from=test --chown=appuser:appuser /src/app.py .
+
+USER appuser
+EXPOSE 5000
+HEALTHCHECK --interval=15s --timeout=3s --start-period=5s --retries=3 \
+  CMD python -c "import urllib.request as u; u.urlopen('http://127.0.0.1:5000/health', timeout=2)"
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--access-logfile", "-", "app:app"]
