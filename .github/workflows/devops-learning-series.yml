@@ -38,7 +38,7 @@ jobs:
       poc03: ${{ steps.filter.outputs.poc03 }}
       poc04: ${{ steps.filter.outputs.poc04 }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dorny/paths-filter@v3
         id: filter
         with:
@@ -61,8 +61,8 @@ jobs:
       run:
         working-directory: devops-learning-series/01-docker-poc/app
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -84,8 +84,8 @@ jobs:
       run:
         working-directory: devops-learning-series/02-devops-poc/app
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -104,8 +104,8 @@ jobs:
       run:
         working-directory: devops-learning-series/03-jenkins-poc/app
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -124,8 +124,8 @@ jobs:
       run:
         working-directory: devops-learning-series/04-cicd-poc/app
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip

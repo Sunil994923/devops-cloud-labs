@@ -1,5 +1,7 @@
 # devops-cloud-labs
 
+> 📚 Part of my [knowledge & labs](https://github.com/Sunil994923#knowledge--labs) · projects: [order-integration-hub](https://github.com/Sunil994923/order-integration-hub) · [camel-integration-patterns](https://github.com/Sunil994923/camel-integration-patterns) · [python-order-integration-platform](https://github.com/Sunil994923/python-order-integration-platform) · [all projects](https://github.com/Sunil994923)
+
 Hands-on DevOps and cloud labs: Docker → DevOps practices → Jenkins → end-to-end CI/CD, then the same skills applied on Microsoft Azure.
 
 > **Consolidated repository.** The two series were separate GitHub repositories until December 2026. Full commit history was kept; see [MIGRATION.md](MIGRATION.md).
@@ -8,7 +10,6 @@ Hands-on DevOps and cloud labs: Docker → DevOps practices → Jenkins → end-
 |---|---|---|---|
 | [devops-learning-series](devops-learning-series/) | 4 POCs: Docker, DevOps (Git workflows, Terraform, monitoring, Kubernetes), Jenkins, 12-stage CI/CD pipeline with rollback | Local, free tools only | `devops-learning-series` |
 | [azure-learning-series](azure-learning-series/) | POC-1: application-independent Azure VM end to end (networking, Docker, reverse proxy, HTTPS, monitoring, backup, security, cost, teardown); POCs 2-9 planned | Azure (paid; cost guardrails in every POC) | `azure-learning-series` |
-| [archive/standalone-repos](archive/standalone-repos/) | The four original single-POC repositories that became `devops-learning-series` (their GitHub repos were already deleted; history and PDF guides recovered from local clones) | | local clones only |
 
 ## Learning order
 
@@ -24,8 +25,9 @@ flowchart LR
 
 - Lab instructions still say to copy each DevOps POC to `C:\Sunil\devops-labs\<poc>` before running it. That still applies.
 - **CI:** [.github/workflows](.github/workflows/) has one workflow per series, triggered only when that folder changes. No secrets or cloud credentials needed.
-- `archive/` is read-only history; make changes in `devops-learning-series/`.
+- The four original single-POC repositories that became `devops-learning-series` were removed from the tree in December 2026; their commits are still in this repository's history.
 
 ## Related repositories
 
-- `engineering-portfolio`: projects that these pipelines and containers could deploy.
+- [order-integration-hub](https://github.com/Sunil994923/order-integration-hub): the Spring Boot + Camel + Kafka service these pipelines and containers can deploy.
+- [snowmart-integration-pocs](https://github.com/Sunil994923/snowmart-integration-pocs): Docker capstone with Postgres, Kafka and two services.

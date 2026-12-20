@@ -8,10 +8,10 @@ Created on 2026-12-07 by consolidating 25 GitHub repositories into 7. After revi
 |---|---|
 | `github.com/Sunil994923/devops-learning-series` | [`devops-learning-series/`](devops-learning-series/) |
 | `github.com/Sunil994923/azure-learning-series` | [`azure-learning-series/`](azure-learning-series/) |
-| `github.com/Sunil994923/docker-hands-on-poc` | [`archive/standalone-repos/docker-hands-on-poc/`](archive/standalone-repos/docker-hands-on-poc/) |
-| `github.com/Sunil994923/devops-hands-on-poc` | [`archive/standalone-repos/devops-hands-on-poc/`](archive/standalone-repos/devops-hands-on-poc/) |
-| `github.com/Sunil994923/jenkins-github-integration-poc` | [`archive/standalone-repos/jenkins-github-integration-poc/`](archive/standalone-repos/jenkins-github-integration-poc/) |
-| `github.com/Sunil994923/end-to-end-cicd-pipeline-poc` | [`archive/standalone-repos/end-to-end-cicd-pipeline-poc/`](archive/standalone-repos/end-to-end-cicd-pipeline-poc/) |
+| `github.com/Sunil994923/docker-hands-on-poc` | `archive/standalone-repos/docker-hands-on-poc/` (removed, see history) |
+| `github.com/Sunil994923/devops-hands-on-poc` | `archive/standalone-repos/devops-hands-on-poc/` (removed, see history) |
+| `github.com/Sunil994923/jenkins-github-integration-poc` | `archive/standalone-repos/jenkins-github-integration-poc/` (removed, see history) |
+| `github.com/Sunil994923/end-to-end-cicd-pipeline-poc` | `archive/standalone-repos/end-to-end-cicd-pipeline-poc/` (removed, see history) |
 
 ## How it was migrated
 
@@ -85,3 +85,7 @@ Commit `2013f7d` (*docs: point links at the consolidated repositories*) rewrote 
 - [x] Links and CI badges point at the consolidated repositories (link-fix commit, see *Changes after import*). Clone commands and the `cd`/`cp` lines after them, the Jenkins Script Path for whole-repository checkouts (now `devops-learning-series/0N-…/Jenkinsfile`) and the PDF generator's base URLs were updated too.
 - [x] Old GitHub repositories deleted (2026-12-07).
 - [ ] Remove or archive the old local folders in `C:\Sunil\my_github`.
+
+## December 2026: archive removed
+
+`archive/standalone-repos/` (the four original single-POC repositories) was removed from the working tree to keep the repository focused. Nothing was rewritten: every archived file is still in the commit history before this change.
